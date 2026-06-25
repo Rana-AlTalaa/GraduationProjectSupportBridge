@@ -1,0 +1,475 @@
+import React, { useEffect, useState } from 'react';
+import {
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Loader2,
+  Pencil,
+  Trash2,
+  UserPlus,
+  X,
+} from 'lucide-react';
+import api from '../../lib/api';
+
+const emptyForm = {
+  full_name: '',
+  email: '',
+  phone: '',
+  password: '',
+  region: '',
+  status: 'available',
+};
+
+const AddDelegatePage = () => {
+  const [showDropdown, setShowDropdown] = useState(false);
+  const [regions, setRegions] = useState([]);
+  const [delegates, setDelegates] = useState([]);
+  const [loadingDelegates, setLoadingDelegates] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [deletingId, setDeletingId] = useState(null);
+  const [editingId, setEditingId] = useState(null);
+  const [message, setMessage] = useState('');
+  const [formData, setFormData] = useState(emptyForm);
+  const [errors, setErrors] = useState({});
+
+  useEffect(() => {
+    fetchDelegates();
+  }, []);
+
+  const mapRepresentative = (representative) => ({
+    id: representative.id,
+    full_name: representative.user?.name || '',
+    email: representative.user?.email || '',
+    phone: representative.user?.phone || '',
+    avatar_url: representative.user?.avatar_url || '',
+    region: representative.region || '',
+    status: representative.status || 'available',
+  });
+
+  const fetchDelegates = async () => {
+    try {
+      setLoadingDelegates(true);
+
+      const [response, meResponse] = await Promise.all([
+        api.get('/representatives'),
+        api.get('/auth/me'),
+      ]);
+
+      const rows = (response.data.data || []).map(mapRepresentative);
+
+      setDelegates(rows);
+      setRegions([
+        ...new Set([
+          meResponse.data.user.institution?.city,
+          meResponse.data.user.institution?.address,
+          ...rows.map((representative) => representative.region),
+        ].filter(Boolean)),
+      ]);
+    } catch (error) {
+      setDelegates([]);
+    } finally {
+      setLoadingDelegates(false);
+    }
+  };
+
+  const handleChange = (key, value) => {
+    setFormData((prev) => ({
+      ...prev,
+      [key]: value,
+    }));
+
+    setErrors((prev) => ({
+      ...prev,
+      [key]: '',
+    }));
+  };
+
+  const validateForm = () => {
+    const newErrors = {};
+
+    if (!formData.full_name.trim()) {
+      newErrors.full_name = 'الاسم مطلوب';
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = 'الإيميل مطلوب';
+    }
+
+    if (!editingId && !formData.password.trim()) {
+      newErrors.password = 'كلمة المرور مطلوبة';
+    }
+
+    if (!formData.region) {
+      newErrors.region = 'اختر المنطقة';
+    }
+
+    setErrors(newErrors);
+
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const resetForm = () => {
+    setFormData(emptyForm);
+    setEditingId(null);
+    setErrors({});
+  };
+
+  const startEdit = (delegate) => {
+    setEditingId(delegate.id);
+    setMessage('');
+    setErrors({});
+    setFormData({
+      full_name: delegate.full_name,
+      email: delegate.email,
+      phone: delegate.phone,
+      password: '',
+      region: delegate.region,
+      status: delegate.status || 'available',
+    });
+  };
+
+  const saveDelegate = async () => {
+    if (!validateForm()) return;
+
+    try {
+      setSending(true);
+      setMessage('');
+
+      const payload = {
+        name: formData.full_name,
+        email: formData.email,
+        phone: formData.phone || null,
+        region: formData.region,
+        status: formData.status,
+      };
+
+      if (formData.password) {
+        payload.password = formData.password;
+      }
+
+      const response = editingId
+        ? await api.put(`/representatives/${editingId}`, payload)
+        : await api.post('/representatives', payload);
+      const savedDelegate = mapRepresentative(response.data);
+
+      setDelegates((prev) => editingId
+        ? prev.map((delegate) => (delegate.id === editingId ? savedDelegate : delegate))
+        : [savedDelegate, ...prev]);
+      setRegions((prev) => [...new Set([...prev, savedDelegate.region].filter(Boolean))]);
+      setMessage(editingId ? 'تم تحديث بيانات المندوب بنجاح' : 'تم إنشاء حساب المندوب بنجاح');
+      resetForm();
+    } catch (error) {
+      setMessage(error.response?.data?.message || 'حدث خطأ أثناء حفظ بيانات المندوب');
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const deleteDelegate = async (delegate) => {
+    const confirmed = window.confirm(
+      `هل تريد حذف ${delegate.full_name || 'هذا المندوب'}؟ سيتم حذف حساب الدخول المرتبط به.`,
+    );
+    if (!confirmed) return;
+
+    try {
+      setDeletingId(delegate.id);
+      setMessage('');
+      await api.delete(`/representatives/${delegate.id}`);
+      setDelegates((prev) => prev.filter((item) => item.id !== delegate.id));
+      if (editingId === delegate.id) {
+        resetForm();
+      }
+      setMessage('تم حذف المندوب بنجاح');
+    } catch (error) {
+      setMessage(error.response?.data?.message || 'حدث خطأ أثناء حذف المندوب');
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  const getStatusData = (status) => {
+    switch (status) {
+      case 'busy':
+        return {
+          text: 'في مهمة',
+          color: 'bg-orange-500',
+        };
+      case 'suspended':
+        return {
+          text: 'موقوف',
+          color: 'bg-red-500',
+        };
+      default:
+        return {
+          text: 'متفرغ',
+          color: 'bg-emerald-500',
+        };
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#dee8e7] flex flex-col font-sans" dir="rtl">
+      <div className="bg-[#005c4b] text-white py-6 md:py-8 text-center">
+        <h1 className="text-2xl md:text-3xl font-bold">
+          إدارة مناديب المؤسسة
+        </h1>
+      </div>
+
+      <main className="flex-grow flex items-center justify-center p-3 md:p-6">
+        <div className="bg-[#b9ccc9] w-full max-w-5xl rounded-2xl shadow-2xl flex flex-col md:flex-row overflow-hidden">
+          <div className="w-full md:w-3/5 p-5 md:p-8 flex flex-col border-b md:border-b-0 md:border-l border-gray-300">
+            <div className="flex justify-end mb-4 md:mb-6">
+              <UserPlus className="text-[#005c4b]" size={24} />
+            </div>
+
+            <div className="space-y-4 md:space-y-6">
+              {message && (
+                <div className="rounded-xl bg-white/60 px-4 py-3 text-sm text-[#005c4b]">
+                  {message}
+                </div>
+              )}
+
+              <div className="space-y-1 md:space-y-2">
+                <label className="text-[#005c4b] font-bold block text-base md:text-lg">
+                  الإسم كامل
+                </label>
+                <input
+                  type="text"
+                  value={formData.full_name}
+                  onChange={(e) => handleChange('full_name', e.target.value)}
+                  className="w-full bg-[#c8d8d6] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#005c4b] text-right text-sm md:text-base"
+                />
+                {errors.full_name && <p className="text-red-500 text-xs">{errors.full_name}</p>}
+              </div>
+
+              <div className="space-y-1 md:space-y-2">
+                <label className="text-[#005c4b] font-bold block text-base md:text-lg">
+                  البريد الإلكتروني
+                </label>
+                <input
+                  type="email"
+                  value={formData.email}
+                  onChange={(e) => handleChange('email', e.target.value)}
+                  className="w-full bg-[#c8d8d6] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#005c4b] text-right text-sm md:text-base"
+                />
+                {errors.email && <p className="text-red-500 text-xs">{errors.email}</p>}
+              </div>
+
+              <div className="space-y-1 md:space-y-2">
+                <label className="text-[#005c4b] font-bold block text-base md:text-lg">
+                  رقم التواصل
+                </label>
+                <input
+                  type="tel"
+                  value={formData.phone}
+                  onChange={(e) => handleChange('phone', e.target.value)}
+                  className="w-full bg-[#c8d8d6] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#005c4b] text-right text-sm md:text-base"
+                />
+              </div>
+
+              <div className="space-y-1 md:space-y-2">
+                <label className="text-[#005c4b] font-bold block text-base md:text-lg">
+                  {editingId ? 'كلمة مرور جديدة' : 'كلمة المرور المؤقتة'}
+                </label>
+                <input
+                  type="password"
+                  value={formData.password}
+                  onChange={(e) => handleChange('password', e.target.value)}
+                  placeholder={editingId ? 'اتركها فارغة إذا لم ترغب بتغييرها' : ''}
+                  className="w-full bg-[#c8d8d6] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#005c4b] text-right text-sm md:text-base"
+                />
+                {errors.password && <p className="text-red-500 text-xs">{errors.password}</p>}
+              </div>
+
+              <div className="space-y-1 md:space-y-2 relative">
+                <label className="text-[#005c4b] font-bold block text-base md:text-lg">
+                  المنطقة المخصصة
+                </label>
+                <div
+                  onClick={() => setShowDropdown(!showDropdown)}
+                  className="w-full bg-[#c8d8d6] border border-gray-400/30 rounded-xl p-3 md:p-4 flex justify-between items-center cursor-pointer text-sm md:text-base"
+                >
+                  <span className="text-gray-700">
+                    {formData.region || 'اختر المنطقة'}
+                  </span>
+                  {showDropdown ? (
+                    <ChevronUp className="text-[#005c4b]" size={18} />
+                  ) : (
+                    <ChevronDown className="text-[#005c4b]" size={18} />
+                  )}
+                </div>
+                <input
+                  type="text"
+                  value={formData.region}
+                  onChange={(e) => handleChange('region', e.target.value)}
+                  placeholder="أو أدخل منطقة مخصصة"
+                  className="w-full bg-[#c8d8d6] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#005c4b] text-right text-sm md:text-base"
+                />
+                {showDropdown && (
+                  <div className="bg-[#b9ccc9] w-full rounded-2xl shadow-2xl flex flex-col overflow-visible">
+                    {regions.map((region) => (
+                      <button
+                        type="button"
+                        key={region}
+                        onClick={() => {
+                          handleChange('region', region);
+                          setShowDropdown(false);
+                        }}
+                        className={`py-3 px-4 cursor-pointer text-sm text-right hover:bg-gray-100 transition ${
+                          formData.region === region ? 'bg-[#005c4b] text-white' : ''
+                        }`}
+                      >
+                        {region}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {errors.region && <p className="text-red-500 text-xs">{errors.region}</p>}
+              </div>
+
+              <div className="space-y-1 md:space-y-2">
+                <label className="text-[#005c4b] font-bold block text-base md:text-lg">
+                  حالة المندوب
+                </label>
+                <select
+                  value={formData.status}
+                  onChange={(e) => handleChange('status', e.target.value)}
+                  className="w-full bg-[#c8d8d6] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#005c4b] text-right text-sm md:text-base"
+                >
+                  <option value="available">متفرغ</option>
+                  <option value="busy">في مهمة</option>
+                  <option value="suspended">موقوف</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="mt-8 md:mt-12 flex flex-col sm:flex-row justify-center gap-3">
+              <button
+                onClick={saveDelegate}
+                disabled={sending}
+                className="bg-[#20a494] text-white px-6 md:px-10 py-2.5 md:py-3 rounded-xl font-bold text-sm md:text-lg hover:bg-[#1a8578] transition shadow-lg disabled:opacity-50"
+              >
+                {sending ? (
+                  <span className="flex items-center gap-2">
+                    <Loader2 className="animate-spin" size={18} />
+                    جاري الحفظ...
+                  </span>
+                ) : (
+                  editingId ? 'حفظ التعديلات' : 'إنشاء المندوب'
+                )}
+              </button>
+
+              {editingId && (
+                <button
+                  onClick={resetForm}
+                  disabled={sending}
+                  className="bg-white/70 text-[#005c4b] px-6 md:px-10 py-2.5 md:py-3 rounded-xl font-bold text-sm md:text-lg hover:bg-white transition shadow-lg disabled:opacity-50"
+                >
+                  إلغاء التعديل
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="w-full md:w-2/5 p-5 md:p-8">
+            <h2 className="text-[#005c4b] font-bold text-base md:text-xl mb-4 md:mb-6 text-right">
+              المناديب الملتحقين بالمؤسسة
+            </h2>
+
+            {loadingDelegates ? (
+              <div className="flex justify-center py-10">
+                <Loader2 className="animate-spin text-[#005c4b]" size={30} />
+              </div>
+            ) : (
+              <div className="space-y-3 md:space-y-4">
+                {delegates.length === 0 && (
+                  <div className="text-center text-sm text-gray-600 py-8">
+                    لا توجد بيانات مناديب متاحة
+                  </div>
+                )}
+
+                {delegates.map((delegate, index) => {
+                  const statusData = getStatusData(delegate.status);
+
+                  return (
+                    <div key={delegate.id}>
+                      <div className="flex items-center gap-2 md:gap-3 bg-[#c8d8d6] p-3 md:p-4 rounded-xl shadow-sm hover:bg-white/20 transition">
+                        <div className="w-11 h-11 md:w-14 md:h-14 rounded-full overflow-hidden border-2 border-white shadow-md flex-shrink-0">
+                          {delegate.avatar_url ? (
+                            <img
+                              src={delegate.avatar_url}
+                              alt={delegate.full_name}
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                          <div className="w-full h-full bg-[#005c4b] text-white flex items-center justify-center font-bold">
+                            {delegate.full_name?.charAt(0) || 'م'}
+                          </div>
+                          )}
+                        </div>
+
+                        <div className="flex-grow text-right min-w-0">
+                          <h3 className="font-bold text-black text-sm md:text-base truncate">
+                            {delegate.full_name}
+                          </h3>
+                          <p className="text-gray-500 text-xs md:text-sm truncate">
+                            {delegate.region}
+                          </p>
+                        </div>
+
+                        <span
+                          className={`${statusData.color} text-white text-xs px-2 md:px-3 py-1 rounded-lg font-bold flex-shrink-0`}
+                        >
+                          {statusData.text}
+                        </span>
+
+                        <div className="flex items-center gap-1 flex-shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => startEdit(delegate)}
+                            className="p-2 rounded-lg bg-white/70 text-[#005c4b] hover:bg-white transition"
+                            title="تعديل المندوب"
+                            aria-label="تعديل المندوب"
+                          >
+                            {editingId === delegate.id ? <Check size={16} /> : <Pencil size={16} />}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => deleteDelegate(delegate)}
+                            disabled={deletingId === delegate.id}
+                            className="p-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 transition disabled:opacity-50"
+                            title="حذف المندوب"
+                            aria-label="حذف المندوب"
+                          >
+                            {deletingId === delegate.id ? <Loader2 className="animate-spin" size={16} /> : <Trash2 size={16} />}
+                          </button>
+                          {editingId === delegate.id && (
+                            <button
+                              type="button"
+                              onClick={resetForm}
+                              className="p-2 rounded-lg bg-white/70 text-gray-700 hover:bg-white transition"
+                              title="إلغاء التعديل"
+                              aria-label="إلغاء التعديل"
+                            >
+                              <X size={16} />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      {index !== delegates.length - 1 && (
+                        <div className="h-px bg-gray-400/30 w-3/4 mx-auto mt-3 md:mt-4" />
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default AddDelegatePage;

@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #005c4b;
+  --color-accent: #44b39d;
+  --color-focus-ring: #44b39d;
+}
+
+@theme {
+  --font-sans: "Cairo", sans-serif;
+}
+
+body {
+  font-family: "Cairo", sans-serif;
+}
+
+button,
+[role="button"],
+a,
+label[for],
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+select {
+  cursor: pointer;
+}
+
+button,
+a {
+  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
