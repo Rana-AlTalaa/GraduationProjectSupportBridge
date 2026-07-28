@@ -20,6 +20,7 @@ const BeneficiaryLayout = lazy(() => import('./layouts/BeneficiaryLayout'));
 const RequestSuccess = lazy(() => import('./pages/beneficiary/CRAC/RequestSuccess'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const LoginPage = lazy(() => import('./pages/login/LoginPage'));
+const ChangeInitialPasswordPage = lazy(() => import('./pages/login/ChangeInitialPasswordPage'));
 const ProfilePage = lazy(() => import('./pages/beneficiary/Home/ProfilePage'));
 const FamilyMembers = lazy(() => import('./pages/beneficiary/Home/FamilyMembers'));
 const FamilyMemberDetails = lazy(() => import('./pages/beneficiary/Home/FamilyMemberDetails'));
@@ -66,6 +67,7 @@ const QRScanner = lazy(() => import('./pages/delegate/QRScanner'));
 const BeneficiaryHomePage = lazy(() => import('./pages/beneficiary/Home/BeneficiaryHomePage'));
 const BeneficiaryReport = lazy(() => import('./pages/delegate/BeneficiaryReport'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const NotificationsCenterPage = lazy(() => import('./pages/notifications/NotificationsCenterPage'));
 import ProtectedRoute from './components/common/ProtectedRoute';
 import PageState from './components/common/PageState';
 const AdminLayout = lazy(() => import('./layouts/AdminLayout'));
@@ -105,6 +107,10 @@ export default function App() {
           <Route path="/login/delegate-otp-error" element={<OtpError />} />
         </Route>
 
+        <Route element={<ProtectedRoute allowedRoles={['representative']} />}>
+          <Route path="/login/change-initial-password" element={<ChangeInitialPasswordPage />} />
+        </Route>
+
         <Route element={<ProtectedRoute allowedRoles={['beneficiary']} />}>
           <Route path="/beneficiary/home" element={<BeneficiaryHomePage />} />
         </Route>
@@ -115,7 +121,11 @@ export default function App() {
           <Route path="/beneficiary/family-registration" element={<FamilyRegistration />} />
           <Route path="/beneficiary/family-registration/:id" element={<FamilyRegistration />} />
           <Route path="/beneficiary/request-success" element={<RequestSuccess />} />
-          <Route element={<ProtectedRoute allowedRoles={['beneficiary']} />}>
+          <Route element={<ProtectedRoute allowedRoles={['representative']} />}>
+          <Route path="/login/change-initial-password" element={<ChangeInitialPasswordPage />} />
+        </Route>
+
+        <Route element={<ProtectedRoute allowedRoles={['beneficiary']} />}>
             <Route path="/beneficiary/profile" element={<ProfilePage />} />
             <Route path="/beneficiary/family-members" element={<FamilyMembers />} />
             <Route path="/beneficiary/family-member/:id" element={<FamilyMemberDetails />} />
@@ -124,6 +134,7 @@ export default function App() {
             <Route path="/beneficiary/aid-history/:itemId" element={<AidHistoryDetails />} />
             <Route path="/beneficiary/aid-history/:itemId/feedback" element={<FeedbackPage />} />
             <Route path="/beneficiary/feedback" element={<FeedbackPage />} />
+            <Route path="/beneficiary/notifications" element={<NotificationsCenterPage />} />
           </Route>
         </Route>
 
@@ -171,6 +182,7 @@ export default function App() {
             <Route path="/admin/rejected-requests" element={<AdminRejectedRequests />} />
             <Route path="/admin/delegates" element={<AdminDelegates />} />
             <Route path="/admin/settings" element={<AdminSettings />} />
+            <Route path="/admin/notifications" element={<NotificationsCenterPage />} />
             <Route path="/admin/beneficiaries/:id" element={<AdminBeneficiaryDetails />} />
             <Route path="/admin/associations/:id" element={<AdminAssociationDetails />} />
             <Route path="/admin/delegates/:id" element={<AdminDelegateDetails />} />

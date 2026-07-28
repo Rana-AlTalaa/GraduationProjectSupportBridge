@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import api from '../../lib/api';
+import { gazaRegionLabels } from '../../data/gazaLocations';
 
 const emptyForm = {
   full_name: '',
@@ -62,6 +63,7 @@ const AddDelegatePage = () => {
       setDelegates(rows);
       setRegions([
         ...new Set([
+          ...gazaRegionLabels,
           meResponse.data.user.institution?.city,
           meResponse.data.user.institution?.address,
           ...rows.map((representative) => representative.region),

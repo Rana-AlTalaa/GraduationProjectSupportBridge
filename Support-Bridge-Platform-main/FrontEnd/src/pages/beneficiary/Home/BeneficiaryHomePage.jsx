@@ -21,6 +21,7 @@ import logo from '../../../assets/lego.png';
 import api from '../../../lib/api';
 import useAuthStore from '../../../stores/useAuthStore';
 import BeneficiaryQRCard from '../../../components/BeneficiaryQRCard';
+import NotificationBellButton from '../../../components/NotificationBellButton';
 
 const defaultBeneficiaryData = {
   full_name: '',
@@ -267,11 +268,10 @@ const BeneficiaryHomePage = () => {
         <div className="hidden md:flex items-center gap-2 rounded-full bg-white/10 px-2 py-2 text-sm font-medium shadow-inner">
           <button
             onClick={handleLogout}
-            className="flex items-center gap-2 rounded-full border border-[#f7c1c1] bg-[#fef2f2] px-4 py-2 font-bold text-[#9f1239] text-[0px] shadow-sm transition hover:bg-[#ffe4e6] cursor-pointer"
+            className="flex items-center gap-2 rounded-full border border-[#f7c1c1] bg-[#fef2f2] px-4 py-2 font-bold text-[#9f1239] shadow-sm transition hover:bg-[#ffe4e6] cursor-pointer"
           >
             <LogOut size={16} />
             <span className="text-sm">{'\u062a\u0633\u062c\u064a\u0644 \u062e\u0631\u0648\u062c'}</span>
-            ØªØ³Ø¬ÙŠÙ„ Ø®Ø±ÙˆØ¬
           </button>
 
           <div className="hidden mx-1 h-6 w-px bg-white/20" />
@@ -308,6 +308,10 @@ const BeneficiaryHomePage = () => {
         </div>
 
         <div className="flex items-center gap-2">
+          <NotificationBellButton
+            onClick={() => navigate('/beneficiary/notifications')}
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-white transition hover:bg-white/15"
+          />
           <h1 className="text-xl font-bold">الصفحة الرئيسية</h1>
 
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-black/5">

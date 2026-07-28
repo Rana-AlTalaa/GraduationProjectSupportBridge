@@ -434,15 +434,19 @@ class DashboardController extends Controller
 
     public function unreadMessageCount(Request $request)
     {
-        $unreadMessages = Notification::query()
+        $unreadQuery = Notification::query()
             ->where('user_id', $request->user()->id)
-            ->where('type', 'message')
-            ->whereNull('read_at')
-            ->count();
+            ->whereNull('read_at');
+
+        $unreadCount = (clone $unreadQuery)->count();
+        $unreadMessages = (clone $unreadQuery)->where('type', 'message')->count();
 
         return response()->json([
+            'unread_count' => $unreadCount,
+            'unread_notifications' => $unreadCount,
             'unread_messages' => $unreadMessages,
             'has_unread_messages' => $unreadMessages > 0,
+            'has_unread_notifications' => $unreadCount > 0,
         ]);
     }
 
@@ -829,6 +833,8 @@ class DashboardController extends Controller
                 'address' => $beneficiary->address,
                 'image' => $beneficiary->user?->avatar_url,
                 'avatar_url' => $beneficiary->user?->avatar_url,
+                'status' => $this->statusLabel($beneficiary->status),
+                'raw_status' => $beneficiary->status,
             ],
             'familyMembers' => $this->buildFamilyMembers($beneficiary)->map(fn ($member): array => [
                 'id' => $member['id'],
@@ -880,6 +886,7 @@ class DashboardController extends Controller
             'phone' => $institution->phone,
             'email' => $institution->email,
             'status' => $this->statusLabel($institution->status),
+            'raw_status' => $institution->status,
             'documents' => $institution->documents
                 ->sortByDesc('created_at')
                 ->values()
@@ -917,6 +924,8 @@ class DashboardController extends Controller
                 'phone' => $representative->user->phone,
                 'image' => $representative->user?->avatar_url,
                 'avatar_url' => $representative->user?->avatar_url,
+                'status' => $this->statusLabel($representative->status),
+                'raw_status' => $representative->status,
             ],
             'historyItems' => $representative->projects->map(fn (AidProject $project): array => [
                 'id' => $project->id,

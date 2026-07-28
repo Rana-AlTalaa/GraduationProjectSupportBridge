@@ -23,6 +23,7 @@ import AdminTopNav from '../../components/admin/AdminTopNav';
 import AdminStatCard from '../../components/admin/AdminStatCard';
 import AdminActionModal from '../../components/admin/AdminActionModal';
 import api from '../../lib/api';
+import GazaLocationSelect from '../../components/common/GazaLocationSelect';
 import {
   isAcceptedRequest,
   isRejectedRequest,
@@ -509,7 +510,7 @@ const AdminASO = () => {
 
             {/* HEADER */}
 
-            <div className="bg-gradient-to-l from-[#007565] to-[#18a48e] p-4 text-white shadow-sm shadow-[#007565]/15 font-bold flex justify-between items-center">
+            <div className="bg-gradient-to-l from-[#159a63] to-[#0875d1] p-4 text-white shadow-sm shadow-[#0875d1]/15 font-bold flex justify-between items-center">
 
               <span className="flex items-center gap-1">
                 🗒 قائمة المؤسسات
@@ -600,8 +601,15 @@ const AdminASO = () => {
                 </select>
                 </label>
 
-                <button className="bg-white text-[#0b4f86] rounded-xl font-bold">
-                  تطبيق الفلاتر
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFilters({ status: 'الكل', region: 'الكل', projects: 'الكل' });
+                    setCurrentPage(1);
+                  }}
+                  className="bg-white text-[#0b4f86] rounded-xl font-bold"
+                >
+                  إعادة ضبط
                 </button>
 
               </div>
@@ -924,20 +932,27 @@ const AdminASO = () => {
               ['license_number', 'رقم الترخيص', 'text'],
               ['owner_name', 'اسم المسؤول', 'text'],
               ['owner_email', 'بريد المسؤول', 'email'],
-              ['password', 'كلمة المرور', 'password'],
+              ...(!modal.row ? [['password', 'كلمة المرور', 'password']] : []),
               ['email', 'بريد المؤسسة', 'email'],
               ['phone', 'رقم التواصل', 'text'],
               ['city', 'المدينة', 'text'],
             ].map(([field, label, type]) => (
               <label key={field} className="text-sm font-bold text-gray-700">
                 {label}
-                <input
-                  type={type}
-                  value={form[field]}
-                  onChange={(e) => updateForm(field, e.target.value)}
-                  placeholder={field === 'password' && modal.row ? 'اتركها فارغة دون تغيير' : ''}
-                  className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 font-normal"
-                />
+                {field === 'city' ? (
+                  <GazaLocationSelect
+                    value={form[field]}
+                    onChange={(e) => updateForm(field, e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 font-normal"
+                  />
+                ) : (
+                  <input
+                    type={type}
+                    value={form[field]}
+                    onChange={(e) => updateForm(field, e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 font-normal"
+                  />
+                )}
               </label>
             ))}
 

@@ -10,6 +10,7 @@ import {
 
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import api from '../../lib/api';
+import GazaLocationSelect from '../../components/common/GazaLocationSelect';
 
 const SELECTED_BENEFICIARIES_KEY = 'support_bridge_project_selected_beneficiaries';
 const PROJECT_DRAFT_KEY = 'support_bridge_project_form_draft';
@@ -602,12 +603,12 @@ const CreateProjectPage = () => {
 
                   <div className="relative">
 
-                    <input
-                      type="text"
+                    <GazaLocationSelect
                       name="target_region"
                       value={formData.target_region}
                       onChange={handleChange}
-                      className="w-full h-12 rounded-xl border border-gray-300 px-4 bg-white focus:ring-2 focus:ring-[#0875d1] outline-none"
+                      placeholder="اختر المنطقة المستهدفة"
+                      className="h-12 w-full rounded-xl border border-gray-300 bg-white px-4 outline-none focus:ring-2 focus:ring-[#0875d1]"
                     />
 
                     <MapPin

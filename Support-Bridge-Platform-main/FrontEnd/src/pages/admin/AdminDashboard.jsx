@@ -38,11 +38,11 @@ import {
   requestActionVisibility,
   visibleDashboardRequests,
 } from "../../lib/adminRequestStatus";
+import GazaLocationSelect from '../../components/common/GazaLocationSelect';
 
 const emptyBeneficiaryForm = {
   full_name: "",
   email: "",
-  password: "",
   national_id: "",
   phone: "",
   date_of_birth: "",
@@ -298,7 +298,6 @@ const AdminDashboard = () => {
       setBeneficiaryForm({
         full_name: item.full_name || "",
         email: item.user?.email || "",
-        password: "",
         national_id: item.national_id || "",
         phone: item.phone || "",
         date_of_birth: item.date_of_birth ? String(item.date_of_birth).slice(0, 10) : "",
@@ -346,7 +345,6 @@ const AdminDashboard = () => {
           ...beneficiaryForm,
           family_size: Number(beneficiaryForm.family_size),
         };
-        if (!payload.password) delete payload.password;
 
         if (modal.row) {
           await api.put(`/beneficiaries/${requestNumericId(modal.row)}`, payload);
@@ -857,7 +855,6 @@ const AdminDashboard = () => {
                 {[
                   ["full_name", "الاسم الكامل", "text"],
                   ["email", "البريد الإلكتروني", "email"],
-                  ["password", "كلمة المرور", "password"],
                   ["national_id", "رقم الهوية", "text"],
                   ["phone", "رقم الجوال", "text"],
                   ["date_of_birth", "تاريخ الميلاد", "date"],
@@ -867,18 +864,25 @@ const AdminDashboard = () => {
                 ].map(([field, label, type]) => (
                   <label key={field} className="text-sm font-bold text-gray-700">
                     {label}
-                    <input
-                      type={type}
-                      value={beneficiaryForm[field]}
-                      onChange={(event) =>
-                        setBeneficiaryForm((current) => ({
-                          ...current,
-                          [field]: event.target.value,
-                        }))
-                      }
-                      placeholder={field === "password" && modal.row ? "اتركها فارغة دون تغيير" : ""}
-                      className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 font-normal"
-                    />
+                    {field === "geographic_location" ? (
+                      <GazaLocationSelect
+                        value={beneficiaryForm[field]}
+                        onChange={(event) => setBeneficiaryForm((current) => ({ ...current, [field]: event.target.value }))}
+                        className="mt-1 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 font-normal"
+                      />
+                    ) : (
+                      <input
+                        type={type}
+                        value={beneficiaryForm[field]}
+                        onChange={(event) =>
+                          setBeneficiaryForm((current) => ({
+                            ...current,
+                            [field]: event.target.value,
+                          }))
+                        }
+                        className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 font-normal"
+                      />
+                    )}
                   </label>
                 ))}
 
@@ -900,9 +904,9 @@ const AdminDashboard = () => {
                 </label>
 
                 {[
-                  ["logo_image", "Ø´Ø¹Ø§Ø± Ø§Ù„Ù…Ø¤Ø³Ø³Ø©"],
-                  ["work_license_image", "Ø±Ø®ØµØ© Ø§Ù„Ø¹Ù…Ù„"],
-                  ["commercial_register_image", "Ø§Ù„Ø³Ø¬Ù„ Ø§Ù„ØªØ¬Ø§Ø±ÙŠ"],
+                  ["logo_image", "شعار المؤسسة"],
+                  ["work_license_image", "رخصة العمل"],
+                  ["commercial_register_image", "السجل التجاري"],
                 ].map(([field, label]) => (
                   <label key={field} className="text-sm font-bold text-gray-700">
                     {label}
@@ -932,25 +936,32 @@ const AdminDashboard = () => {
                   ["license_number", "رقم الترخيص", "text"],
                   ["owner_name", "اسم المسؤول", "text"],
                   ["owner_email", "بريد المسؤول", "email"],
-                  ["password", "كلمة المرور", "password"],
+                  ...(!modal.row ? [["password", "كلمة المرور", "password"]] : []),
                   ["email", "بريد المؤسسة", "email"],
                   ["phone", "رقم التواصل", "text"],
                   ["city", "المدينة", "text"],
                 ].map(([field, label, type]) => (
                   <label key={field} className="text-sm font-bold text-gray-700">
                     {label}
-                    <input
-                      type={type}
-                      value={institutionForm[field]}
-                      onChange={(event) =>
-                        setInstitutionForm((current) => ({
-                          ...current,
-                          [field]: event.target.value,
-                        }))
-                      }
-                      placeholder={field === "password" && modal.row ? "اتركها فارغة دون تغيير" : ""}
-                      className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 font-normal"
-                    />
+                    {field === "city" ? (
+                      <GazaLocationSelect
+                        value={institutionForm[field]}
+                        onChange={(event) => setInstitutionForm((current) => ({ ...current, [field]: event.target.value }))}
+                        className="mt-1 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 font-normal"
+                      />
+                    ) : (
+                      <input
+                        type={type}
+                        value={institutionForm[field]}
+                        onChange={(event) =>
+                          setInstitutionForm((current) => ({
+                            ...current,
+                            [field]: event.target.value,
+                          }))
+                        }
+                        className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 font-normal"
+                      />
+                    )}
                   </label>
                 ))}
 

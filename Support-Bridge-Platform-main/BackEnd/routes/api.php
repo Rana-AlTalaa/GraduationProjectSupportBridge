@@ -21,10 +21,12 @@ Route::post('/auth/verify-otp', [AuthController::class, 'verifyOtp'])->middlewar
 Route::post('/auth/resend-otp', [AuthController::class, 'resendOtp'])->middleware('throttle:3,1');
 Route::post('/contact', [SupportRequestController::class, 'store'])->middleware('throttle:10,1');
 
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware(['auth:sanctum', 'password.changed'])->group(function () {
     Route::get('/auth/me', [AuthController::class, 'me']);
     Route::put('/auth/update-profile', [AuthController::class, 'updateProfile'])
         ->middleware('role:platform_admin,institution_admin,representative,beneficiary');
+    Route::post('/auth/change-initial-password', [AuthController::class, 'changeInitialPassword'])
+        ->middleware('role:representative');
     Route::post('/auth/logout', [AuthController::class, 'logout']);
     Route::post('/upload/profile-image', [UploadController::class, 'profileImage'])
         ->middleware('role:platform_admin,institution_admin,representative,beneficiary');
@@ -133,6 +135,8 @@ Route::middleware('auth:sanctum')->group(function () {
         ->middleware('role:platform_admin');
     Route::post('/institutions/{institution}/suspend', [InstitutionController::class, 'suspend'])
         ->middleware('role:platform_admin');
+    Route::patch('/institutions/{institution}/status', [InstitutionController::class, 'updateStatus'])
+        ->middleware('role:platform_admin');
 
     Route::get('/representatives', [RepresentativeController::class, 'index'])
         ->middleware('role:platform_admin,institution_admin');
@@ -141,6 +145,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/representatives/{representative}', [RepresentativeController::class, 'show'])
         ->middleware('role:platform_admin,institution_admin');
     Route::patch('/representatives/{representative}/otp', [RepresentativeController::class, 'updateOtp'])
+        ->middleware('role:platform_admin,institution_admin');
+    Route::patch('/representatives/{representative}/status', [RepresentativeController::class, 'updateStatus'])
         ->middleware('role:platform_admin,institution_admin');
     Route::put('/representatives/{representative}', [RepresentativeController::class, 'update'])
         ->middleware('role:platform_admin,institution_admin');

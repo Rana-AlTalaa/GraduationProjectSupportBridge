@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Institution;
 use App\Models\User;
 use App\Support\Audit;
+use App\Support\AccountStatusNotifier;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -73,6 +74,7 @@ class InstitutionController extends Controller
 
     public function update(Request $request, Institution $institution)
     {
+        $previousStatus = $institution->status;
         $validated = $this->validatedPayload($request, $institution);
 
         DB::transaction(function () use ($request, $institution, $validated): void {
@@ -97,9 +99,6 @@ class InstitutionController extends Controller
                     'status' => $this->ownerStatus($validated['status'] ?? $institution->status),
                 ];
 
-                if (! empty($validated['password'])) {
-                    $ownerPayload['password'] = $validated['password'];
-                }
 
                 $institution->owner->update($ownerPayload);
             }
@@ -111,7 +110,13 @@ class InstitutionController extends Controller
             Audit::record($request, 'institution.updated', $institution);
         });
 
-        return response()->json($institution->fresh(['owner', 'representatives.user', 'projects', 'documents']));
+        $institution = $institution->fresh(['owner', 'representatives.user', 'projects', 'documents']);
+
+        if ($institution->status !== $previousStatus) {
+            AccountStatusNotifier::notify($institution->owner, 'المؤسسة', $institution->status);
+        }
+
+        return response()->json($institution);
     }
 
     public function destroy(Request $request, Institution $institution)
@@ -140,6 +145,7 @@ class InstitutionController extends Controller
         $institution->owner?->update(['status' => 'active']);
 
         Audit::record($request, 'institution.approved', $institution);
+        AccountStatusNotifier::notify($institution->owner, 'المؤسسة', $institution->status);
 
         return response()->json($institution);
     }
@@ -151,6 +157,39 @@ class InstitutionController extends Controller
         $institution->projects()->where('status', 'active')->update(['status' => 'frozen']);
 
         Audit::record($request, 'institution.suspended', $institution);
+        AccountStatusNotifier::notify($institution->owner, 'المؤسسة', $institution->status);
+
+        return response()->json($institution);
+    }
+
+    public function updateStatus(Request $request, Institution $institution)
+    {
+        $validated = $request->validate([
+            'status' => ['required', 'in:pending,active,suspended'],
+        ]);
+
+        DB::transaction(function () use ($request, $institution, $validated): void {
+            $status = $validated['status'];
+
+            $institution->update([
+                'status' => $status,
+                'approved_at' => $status === 'active'
+                    ? ($institution->approved_at ?? now())
+                    : $institution->approved_at,
+            ]);
+            $institution->owner?->update(['status' => $this->ownerStatus($status)]);
+
+            if ($status === 'suspended') {
+                $institution->projects()->where('status', 'active')->update(['status' => 'frozen']);
+            }
+
+            Audit::record($request, 'institution.status_updated', $institution, [
+                'status' => $status,
+            ]);
+        });
+
+        $institution = $institution->fresh(['owner']);
+        AccountStatusNotifier::notify($institution->owner, 'المؤسسة', $institution->status);
 
         return response()->json($institution);
     }
@@ -177,7 +216,7 @@ class InstitutionController extends Controller
                 'max:255',
                 Rule::unique('users', 'email')->ignore($institution?->owner_user_id),
             ],
-            'password' => [$institution ? 'nullable' : 'required', 'string', 'min:8'],
+            'password' => [$institution ? 'prohibited' : 'required', 'string', 'min:8'],
             'logo_image' => ['nullable', 'file', 'mimetypes:image/jpeg,image/png,image/webp', 'max:5120'],
             'work_license_image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:20480'],
             'commercial_register_image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:20480'],

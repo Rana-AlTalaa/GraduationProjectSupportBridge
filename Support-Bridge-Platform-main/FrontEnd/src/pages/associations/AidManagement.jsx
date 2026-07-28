@@ -682,7 +682,7 @@ const AidManagement = () => {
 
         {/* FOOTER */}
 
-        <div className="mt-10 grid grid-cols-2 gap-y-5 rounded-[18px] bg-gradient-to-l from-[#007565] to-[#18a48e] px-5 py-6 text-center text-white shadow-lg shadow-[#007565]/15 sm:grid-cols-4 sm:px-10 sm:py-7">
+        <div className="mt-10 grid grid-cols-2 gap-y-5 rounded-[18px] bg-gradient-to-l from-[#159a63] to-[#0875d1] px-5 py-6 text-center text-white shadow-lg shadow-[#0875d1]/15 sm:grid-cols-4 sm:px-10 sm:py-7">
 
           <div>
 

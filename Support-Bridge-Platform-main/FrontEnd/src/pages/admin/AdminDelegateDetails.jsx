@@ -6,6 +6,7 @@ import AdminSidebar from '../../components/admin/AdminSidebar';
 import AdminTopNav from '../../components/admin/AdminTopNav';
 import api from '../../lib/api';
 import PageState from '../../components/common/PageState';
+import EntityStatusControl from '../../components/admin/EntityStatusControl';
 
 const AdminDelegateDetails = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -15,6 +16,8 @@ const AdminDelegateDetails = () => {
   const [delegate, setDelegate] = useState(null);
 
   const [historyItems, setHistoryItems] = useState([]);
+  const [updatingStatus, setUpdatingStatus] = useState(false);
+  const [statusError, setStatusError] = useState('');
 
   // loading
   const [loading, setLoading] = useState(true);
@@ -37,6 +40,27 @@ const AdminDelegateDetails = () => {
 
     fetchDelegateDetails();
   }, [id]);
+
+  const updateDelegateStatus = async (status) => {
+    try {
+      setUpdatingStatus(true);
+      setStatusError('');
+      const response = await api.patch('/representatives/' + id + '/status', { status });
+      setDelegate((current) => ({
+        ...current,
+        raw_status: response.data.status,
+        status: {
+          available: 'متاح',
+          busy: 'مشغول',
+          suspended: 'موقوف',
+        }[response.data.status] || response.data.status,
+      }));
+    } catch (error) {
+      setStatusError(error.response?.data?.message || 'تعذر تحديث حالة المندوب.');
+    } finally {
+      setUpdatingStatus(false);
+    }
+  };
 
   if (loading) {
     return <PageState title="جاري تحميل التفاصيل..." />;
@@ -94,6 +118,18 @@ const AdminDelegateDetails = () => {
                 <span>{delegate?.region}</span>
                 <MapPin size={15} />
               </div>
+
+              <EntityStatusControl
+                value={delegate?.raw_status || ''}
+                saving={updatingStatus}
+                onSave={updateDelegateStatus}
+                options={[
+                  { value: 'available', label: 'متاح' },
+                  { value: 'busy', label: 'مشغول' },
+                  { value: 'suspended', label: 'موقوف' },
+                ]}
+              />
+              {statusError && <p className="mt-2 text-xs text-red-600">{statusError}</p>}
             </div>
 
           </div>

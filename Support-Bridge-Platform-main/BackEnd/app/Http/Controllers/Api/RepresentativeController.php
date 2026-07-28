@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Representative;
 use App\Models\User;
 use App\Support\Audit;
+use App\Support\AccountStatusNotifier;
 use App\Support\OtpCodeResolver;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -46,12 +47,14 @@ class RepresentativeController extends Controller
                 'role' => User::ROLE_REPRESENTATIVE,
                 'status' => $validated['user_status'] ?? 'active',
                 'institution_id' => $institutionId,
-                'password' => $validated['password'],
+                'password' => $validated['national_id'],
+                'must_change_password' => true,
             ]);
 
             $representative = Representative::create([
                 'user_id' => $user->id,
                 'institution_id' => $institutionId,
+                'national_id' => $validated['national_id'],
                 'region' => $validated['region'] ?? null,
                 'status' => $validated['status'] ?? 'available',
                 'otp_code' => $validated['otp_code'] ?? null,
@@ -77,6 +80,7 @@ class RepresentativeController extends Controller
     public function update(Request $request, Representative $representative)
     {
         $this->authorizeInstitutionAccess($request, $representative);
+        $previousStatus = $representative->status;
 
         $validated = $this->validatedPayload($request, $representative);
         $institutionId = $request->user()->role === User::ROLE_PLATFORM_ADMIN
@@ -86,6 +90,7 @@ class RepresentativeController extends Controller
         DB::transaction(function () use ($request, $representative, $validated, $institutionId): void {
             $representativePayload = [
                 'institution_id' => $institutionId,
+                'national_id' => $validated['national_id'],
                 'region' => $validated['region'] ?? null,
                 'status' => $validated['status'] ?? $representative->status,
             ];
@@ -104,16 +109,19 @@ class RepresentativeController extends Controller
                 'institution_id' => $institutionId,
             ];
 
-            if (! empty($validated['password'])) {
-                $userPayload['password'] = $validated['password'];
-            }
 
             $representative->user?->update($userPayload);
 
             Audit::record($request, 'representative.updated', $representative);
         });
 
-        return response()->json($this->serializeRepresentative($representative->fresh(['user', 'institution'])));
+        $representative = $representative->fresh(['user', 'institution']);
+
+        if ($representative->status !== $previousStatus) {
+            AccountStatusNotifier::notify($representative->user, 'حساب المندوب', $representative->status);
+        }
+
+        return response()->json($this->serializeRepresentative($representative));
     }
 
     public function updateOtp(Request $request, Representative $representative)
@@ -135,6 +143,31 @@ class RepresentativeController extends Controller
         return response()->json(
             $this->serializeRepresentative($representative->fresh(['user', 'institution']))
         );
+    }
+
+    public function updateStatus(Request $request, Representative $representative)
+    {
+        $this->authorizeInstitutionAccess($request, $representative);
+
+        $validated = $request->validate([
+            'status' => ['required', 'in:available,busy,suspended'],
+        ]);
+
+        DB::transaction(function () use ($request, $representative, $validated): void {
+            $representative->update(['status' => $validated['status']]);
+            $representative->user?->update([
+                'status' => $validated['status'] === 'suspended' ? 'suspended' : 'active',
+            ]);
+
+            Audit::record($request, 'representative.status_updated', $representative, [
+                'status' => $validated['status'],
+            ]);
+        });
+
+        $representative = $representative->fresh(['user', 'institution']);
+        AccountStatusNotifier::notify($representative->user, 'حساب المندوب', $representative->status);
+
+        return response()->json($this->serializeRepresentative($representative));
     }
 
     public function destroy(Request $request, Representative $representative)
@@ -170,7 +203,11 @@ class RepresentativeController extends Controller
                 'max:50',
                 Rule::unique('users', 'phone')->ignore($representative?->user_id),
             ],
-            'password' => [$representative ? 'nullable' : 'required', 'string', 'min:8'],
+            'national_id' => [
+                'required',
+                'digits:9',
+                Rule::unique('representatives', 'national_id')->ignore($representative?->id),
+            ],
             'institution_id' => ['nullable', 'exists:institutions,id'],
             'region' => ['nullable', 'string', 'max:100'],
             'status' => ['nullable', 'in:available,busy,suspended'],

@@ -12,6 +12,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import AdminSidebar from '../../components/admin/AdminSidebar';
 import AdminTopNav from '../../components/admin/AdminTopNav';
 import api from '../../lib/api';
+import EntityStatusControl from '../../components/admin/EntityStatusControl';
 
 const emptyAssociation = {
   id: null,
@@ -69,6 +70,8 @@ const AdminAssociationDetails = () => {
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [associationData, setAssociationData] = useState(emptyAssociation);
+  const [updatingStatus, setUpdatingStatus] = useState(false);
+  const [statusError, setStatusError] = useState('');
 
   useEffect(() => {
     const fetchAssociation = async () => {
@@ -90,6 +93,27 @@ const AdminAssociationDetails = () => {
 
     fetchAssociation();
   }, [id]);
+
+  const updateAssociationStatus = async (status) => {
+    try {
+      setUpdatingStatus(true);
+      setStatusError('');
+      const response = await api.patch('/institutions/' + id + '/status', { status });
+      setAssociationData((current) => ({
+        ...current,
+        raw_status: response.data.status,
+        status: {
+          pending: 'قيد المراجعة',
+          active: 'معتمدة',
+          suspended: 'موقوفة',
+        }[response.data.status] || response.data.status,
+      }));
+    } catch (error) {
+      setStatusError(error.response?.data?.message || 'تعذر تحديث حالة المؤسسة.');
+    } finally {
+      setUpdatingStatus(false);
+    }
+  };
 
   const completedAssistance = useMemo(
     () => associationData.assistanceHistory.filter((item) => item.type === 'success').length,
@@ -117,7 +141,7 @@ const AdminAssociationDetails = () => {
           <div className="mx-auto max-w-6xl space-y-6">
             <section className="rounded-[28px] bg-white p-6 shadow-sm">
               <div className="flex flex-col items-center justify-between gap-6 lg:flex-row lg:items-start">
-                <div className="order-2 flex-1 text-right lg:order-1">
+                <div className="order-2 min-w-0 flex-1 text-right">
                   <h1 className="text-3xl font-bold text-[#0f172a]">
                     {associationData.name || 'المؤسسة'}
                   </h1>
@@ -160,9 +184,21 @@ const AdminAssociationDetails = () => {
                       {associationData.status || 'غير محدد'}
                     </div>
                   </div>
+
+                  <EntityStatusControl
+                    value={associationData.raw_status || ''}
+                    saving={updatingStatus}
+                    onSave={updateAssociationStatus}
+                    options={[
+                      { value: 'pending', label: 'قيد المراجعة' },
+                      { value: 'active', label: 'معتمدة' },
+                      { value: 'suspended', label: 'موقوفة' },
+                    ]}
+                  />
+                  {statusError && <p className="mt-2 text-xs text-red-600">{statusError}</p>}
                 </div>
 
-                <div className="order-1 lg:order-2">
+                <div className="order-1 shrink-0">
                   <div className="flex h-36 w-36 items-center justify-center overflow-hidden rounded-full border-[3px] border-[#dfe8e5] bg-white shadow-sm md:h-40 md:w-40">
                     {associationData.logo ? (
                       <img

@@ -19,7 +19,7 @@ const NotificationBellButton = ({
         const response = await api.get('/notifications/unread-count');
 
         if (isMounted) {
-          setUnreadCount(response.data.unread_messages || 0);
+          setUnreadCount(response.data.unread_count ?? response.data.unread_messages ?? 0);
         }
       } catch (error) {
         if (import.meta.env.DEV) {

@@ -7,6 +7,7 @@ import AdminTopNav from '../../components/admin/AdminTopNav';
 import BeneficiaryDocumentsPanel from '../../components/common/BeneficiaryDocumentsPanel';
 import api from '../../lib/api';
 import PageState from '../../components/common/PageState';
+import EntityStatusControl from '../../components/admin/EntityStatusControl';
 
 const AdminBeneficiaryDetails = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -21,6 +22,8 @@ const AdminBeneficiaryDetails = () => {
 
   const [documents, setDocuments] = useState([]);
   const [updatingDocumentId, setUpdatingDocumentId] = useState(null);
+  const [updatingStatus, setUpdatingStatus] = useState(false);
+  const [statusError, setStatusError] = useState('');
 
   // loading
   const [loading, setLoading] = useState(true);
@@ -62,6 +65,28 @@ const AdminBeneficiaryDetails = () => {
       console.error('Failed to update document status', error);
     } finally {
       setUpdatingDocumentId(null);
+    }
+  };
+
+  const updateBeneficiaryStatus = async (status) => {
+    try {
+      setUpdatingStatus(true);
+      setStatusError('');
+      const response = await api.patch('/beneficiaries/' + id + '/status', { status });
+      setBeneficiary((current) => ({
+        ...current,
+        raw_status: response.data.status,
+        status: {
+          ngo_verified: 'موثق من المؤسسة',
+          platform_verified: 'معتمد',
+          rejected: 'مرفوض',
+          suspended: 'موقوف',
+        }[response.data.status] || response.data.status,
+      }));
+    } catch (error) {
+      setStatusError(error.response?.data?.message || 'تعذر تحديث حالة المستفيد.');
+    } finally {
+      setUpdatingStatus(false);
     }
   };
 
@@ -121,6 +146,19 @@ const AdminBeneficiaryDetails = () => {
                 <span>{beneficiary?.address}</span>
                 <MapPin size={15} />
               </div>
+
+              <EntityStatusControl
+                value={beneficiary?.raw_status || ''}
+                saving={updatingStatus}
+                onSave={updateBeneficiaryStatus}
+                options={[
+                  { value: 'ngo_verified', label: 'موثق من المؤسسة' },
+                  { value: 'platform_verified', label: 'معتمد' },
+                  { value: 'rejected', label: 'مرفوض' },
+                  { value: 'suspended', label: 'موقوف' },
+                ]}
+              />
+              {statusError && <p className="mt-2 text-xs text-red-600">{statusError}</p>}
             </div>
 
           </div>

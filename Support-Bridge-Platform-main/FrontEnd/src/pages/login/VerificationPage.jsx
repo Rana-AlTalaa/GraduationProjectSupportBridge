@@ -119,7 +119,7 @@ const VerificationPage = ({
           user: data.user,
         });
 
-        navigate(getHomeForRole(data.user.role), { replace: true });
+        navigate(data.user.must_change_password ? '/login/change-initial-password' : getHomeForRole(data.user.role), { replace: true });
         return;
       }
 

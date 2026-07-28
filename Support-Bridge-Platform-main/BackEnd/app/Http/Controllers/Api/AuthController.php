@@ -406,6 +406,7 @@ class AuthController extends Controller
                 return response()->json(['message' => 'كلمة المرور الحالية غير صحيحة.'], 422);
             }
             $user->password = Hash::make($validated['new_password']);
+            $user->must_change_password = false;
         }
 
         if (isset($validated['name'])) {
@@ -424,6 +425,46 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'تم تحديث البيانات بنجاح.',
+            'user' => $this->userPayload($request, $user),
+        ]);
+    }
+
+    public function changeInitialPassword(Request $request)
+    {
+        $user = $request->user();
+
+        abort_unless(
+            $user->role === User::ROLE_REPRESENTATIVE && $user->must_change_password,
+            403,
+            'لا يوجد تغيير إلزامي لكلمة المرور.'
+        );
+
+        $validated = $request->validate([
+            'current_password' => ['required', 'string'],
+            'new_password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        if (! Hash::check($validated['current_password'], $user->password)) {
+            throw ValidationException::withMessages([
+                'current_password' => ['كلمة المرور الحالية غير صحيحة.'],
+            ]);
+        }
+
+        if (Hash::check($validated['new_password'], $user->password)) {
+            throw ValidationException::withMessages([
+                'new_password' => ['يجب اختيار كلمة مرور مختلفة عن كلمة المرور الأولية.'],
+            ]);
+        }
+
+        $user->forceFill([
+            'password' => Hash::make($validated['new_password']),
+            'must_change_password' => false,
+        ])->save();
+
+        Audit::record($request, 'auth.initial_password_changed', $user);
+
+        return response()->json([
+            'message' => 'تم تغيير كلمة المرور بنجاح.',
             'user' => $this->userPayload($request, $user),
         ]);
     }

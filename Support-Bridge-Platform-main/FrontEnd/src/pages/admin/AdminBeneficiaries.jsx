@@ -23,6 +23,8 @@ import AdminStatCard from '../../components/admin/AdminStatCard';
 import AdminActionModal from '../../components/admin/AdminActionModal';
 import api from '../../lib/api';
 import { requestActionVisibility } from '../../lib/adminRequestStatus';
+import GazaLocationSelect from '../../components/common/GazaLocationSelect';
+import { exportArabicTableToPdf } from '../../lib/exportArabicPdf';
 
 const permissionsData = [
   { id: 1, label: 'تعديل البيانات', enabled: true },
@@ -61,7 +63,6 @@ const AdminBeneficiaries = () => {
   const [form, setForm] = useState({
     full_name: '',
     email: '',
-    password: '',
     national_id: '',
     phone: '',
     date_of_birth: '',
@@ -179,28 +180,17 @@ const AdminBeneficiaries = () => {
   // ================= EXPORT PDF =================
 
   const handleExportPDF = async () => {
-    const { default: jsPDF } = await import('jspdf');
-    const { default: autoTable } = await import('jspdf-autotable');
-    const doc = new jsPDF();
-
-    autoTable(doc, {
-      head: [
-        [
-          'الحالة',
-          'المنطقة',
-          'عدد الأسرة',
-          'اسم المستفيد',
-        ],
+    await exportArabicTableToPdf({
+      title: 'تقرير المستفيدين',
+      fileName: 'تقرير-المستفيدين.pdf',
+      rows: filteredRows,
+      columns: [
+        { label: 'اسم المستفيد', value: 'name' },
+        { label: 'عدد أفراد الأسرة', value: 'family' },
+        { label: 'المنطقة', value: 'region' },
+        { label: 'الحالة', value: 'status' },
       ],
-      body: filteredRows.map((row) => [
-        row.status,
-        row.region,
-        row.family,
-        row.name,
-      ]),
     });
-
-    doc.save('beneficiaries.pdf');
   };
 
   // ================= TOGGLE PERMISSIONS =================
@@ -244,7 +234,6 @@ const AdminBeneficiaries = () => {
     setForm({
       full_name: '',
       email: '',
-      password: '',
       national_id: '',
       phone: '',
       date_of_birth: '',
@@ -265,7 +254,6 @@ const AdminBeneficiaries = () => {
     setForm({
       full_name: item.full_name || '',
       email: item.user?.email || '',
-      password: '',
       national_id: item.national_id || '',
       phone: item.phone || '',
       date_of_birth: item.date_of_birth ? String(item.date_of_birth).slice(0, 10) : '',
@@ -286,9 +274,6 @@ const AdminBeneficiaries = () => {
       family_size: Number(form.family_size),
     };
 
-    if (!payload.password) {
-      delete payload.password;
-    }
 
     try {
       if (modal.row) {
@@ -429,7 +414,7 @@ const AdminBeneficiaries = () => {
 
             {/* HEADER */}
 
-            <div className="flex flex-col gap-3 bg-gradient-to-l from-[#007565] to-[#18a48e] p-3 font-bold text-white shadow-sm shadow-[#007565]/15 sm:flex-row sm:items-center sm:justify-between sm:p-4">
+            <div className="flex flex-col gap-3 bg-gradient-to-l from-[#159a63] to-[#0875d1] p-3 font-bold text-white shadow-sm shadow-[#0875d1]/15 sm:flex-row sm:items-center sm:justify-between sm:p-4">
 
               <span>
                 🗒 قائمة المستفيدين
@@ -527,8 +512,15 @@ const AdminBeneficiaries = () => {
                 </select>
                 </label>
 
-                <button className="bg-white text-[#0b4f86] rounded-xl font-bold">
-                  تطبيق الفلاتر
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFilters({ region: 'الكل', status: 'الكل', family: 'الكل' });
+                    setCurrentPage(1);
+                  }}
+                  className="bg-white text-[#0b4f86] rounded-xl font-bold"
+                >
+                  إعادة ضبط
                 </button>
 
               </div>
@@ -836,25 +828,24 @@ const AdminBeneficiaries = () => {
             ].map(([field, label, type]) => (
               <label key={field} className="text-sm font-bold text-gray-700">
                 {label}
-                <input
-                  type={type}
-                  value={form[field]}
-                  onChange={(e) => updateForm(field, e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 font-normal"
-                />
+                {field === 'geographic_location' ? (
+                  <GazaLocationSelect
+                    value={form[field]}
+                    onChange={(e) => updateForm(field, e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 font-normal"
+                  />
+                ) : (
+                  <input
+                    type={type}
+                    value={form[field]}
+                    onChange={(e) => updateForm(field, e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 font-normal"
+                  />
+                )}
               </label>
             ))}
 
-            <label className="text-sm font-bold text-gray-700">
-              كلمة المرور
-              <input
-                type="password"
-                value={form.password}
-                onChange={(e) => updateForm('password', e.target.value)}
-                placeholder={modal.row ? 'اتركها فارغة دون تغيير' : ''}
-                className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 font-normal"
-              />
-            </label>
+
 
             <label className="text-sm font-bold text-gray-700">
               الجنس

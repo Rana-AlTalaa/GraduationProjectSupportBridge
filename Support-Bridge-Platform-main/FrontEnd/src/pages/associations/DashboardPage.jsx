@@ -260,7 +260,7 @@ const DashboardPage = () => {
 
           {/* PROJECTS */}
 
-          <div className="rounded-[22px] bg-gradient-to-br from-[#007565] to-[#18a48e] p-5 text-white shadow-lg shadow-[#007565]/15">
+          <div className="rounded-[22px] bg-gradient-to-br from-[#159a63] to-[#0875d1] p-5 text-white shadow-lg shadow-[#0875d1]/15">
 
             <div className="flex justify-between items-start mb-5">
 

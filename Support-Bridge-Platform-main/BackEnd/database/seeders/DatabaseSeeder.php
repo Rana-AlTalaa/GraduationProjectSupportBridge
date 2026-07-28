@@ -37,6 +37,7 @@ class DatabaseSeeder extends Seeder
 
             $this->seedNotifications($institutions, $representatives, $beneficiaries);
             $this->seedAuditLogs($projects, $institutions, $beneficiaries);
+            $this->call(ArabicDemoDataSeeder::class);
         });
     }
 

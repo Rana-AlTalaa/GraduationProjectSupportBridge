@@ -5,11 +5,12 @@ import api from '../lib/api';
 import { goBackOrHome } from '../lib/auth';
 import logo from '../assets/lego.png';
 import Breadcrumbs from '../components/common/Breadcrumbs';
+import NotificationBellButton from '../components/NotificationBellButton';
 
 const DEFAULT_SITE_NAME = 'جسر الدعم';
 const DEFAULT_FOOTER = 'بياناتك مشفرة ومحمية بالكامل، نحن نلتزم بأعلى معايير الخصوصية';
 
-const PortalLayout = ({ endpoint, homePath, roleLabel }) => {
+const PortalLayout = ({ endpoint, homePath, roleLabel, notificationPath }) => {
   const navigate = useNavigate();
   const [layoutData, setLayoutData] = useState({
     siteName: DEFAULT_SITE_NAME,
@@ -43,14 +44,22 @@ const PortalLayout = ({ endpoint, homePath, roleLabel }) => {
     <div className="flex h-screen flex-col overflow-hidden bg-[#f3f7fc]" dir="rtl">
       <header className="shrink-0 border-b border-white/15 bg-gradient-to-l from-[#061f3d] via-[#0b4f86] to-[#0875d1] px-4 py-2.5 shadow-lg shadow-[#061f3d]/10 md:px-8" dir="ltr">
         <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between">
-          <button
-            type="button"
-            onClick={() => goBackOrHome(navigate, homePath)}
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-white transition hover:bg-white/15"
-            aria-label="الرجوع للصفحة السابقة"
-          >
-            <ArrowLeft size={22} />
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => goBackOrHome(navigate, homePath)}
+              className="flex h-10 w-10 items-center justify-center rounded-xl text-white transition hover:bg-white/15"
+              aria-label="الرجوع للصفحة السابقة"
+            >
+              <ArrowLeft size={22} />
+            </button>
+            {notificationPath && (
+              <NotificationBellButton
+                onClick={() => navigate(notificationPath)}
+                className="flex h-10 w-10 items-center justify-center rounded-xl text-white transition hover:bg-white/15"
+              />
+            )}
+          </div>
 
           <button
             type="button"

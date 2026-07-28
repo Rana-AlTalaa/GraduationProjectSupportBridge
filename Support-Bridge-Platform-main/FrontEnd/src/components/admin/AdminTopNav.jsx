@@ -3,6 +3,7 @@ import { Search, ArrowLeft, Loader2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { getSession, goBackOrHome } from '../../lib/auth';
 import api from '../../lib/api';
+import NotificationBellButton from '../NotificationBellButton';
 
 const AdminTopNav = ({ theme = 'green' }) => {
   const navigate = useNavigate();
@@ -74,6 +75,10 @@ const AdminTopNav = ({ theme = 'green' }) => {
       </div>
 
       <div className="flex items-center gap-3">
+        <NotificationBellButton
+          onClick={() => navigate('/admin/notifications')}
+          className="flex h-9 w-9 items-center justify-center rounded-xl text-white transition hover:bg-white/15"
+        />
         <form onSubmit={handleSearch} className="relative w-full max-w-72">
           <button
             type="submit"

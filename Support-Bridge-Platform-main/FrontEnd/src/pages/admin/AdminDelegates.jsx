@@ -24,7 +24,7 @@ import {
 import {
   MapContainer,
   TileLayer,
-  Marker,
+  CircleMarker,
   Popup,
 } from 'react-leaflet';
 
@@ -37,6 +37,8 @@ import AdminSidebar from '../../components/admin/AdminSidebar';
 import AdminTopNav from '../../components/admin/AdminTopNav';
 import AdminActionModal from '../../components/admin/AdminActionModal';
 import api from '../../lib/api';
+import { exportArabicTableToPdf } from '../../lib/exportArabicPdf';
+import GazaLocationSelect from '../../components/common/GazaLocationSelect';
 
 const defaultDashboardData = {
   totalDelegates: 0,
@@ -46,6 +48,22 @@ const defaultDashboardData = {
   organizationsFollowUp: [],
   chartData: [],
   performers: [],
+};
+
+const GAZA_MAP_CENTER = [31.416, 34.366];
+const GAZA_REGION_COORDINATES = [
+  { coordinates: [31.5017, 34.4668], aliases: ['gaza', 'غزة', 'مدينة غزة'] },
+  { coordinates: [31.55, 34.5], aliases: ['north_gaza', 'شمال غزة', 'شمال القطاع', 'جباليا', 'بيت لاهيا', 'بيت حانون'] },
+  { coordinates: [31.418, 34.35], aliases: ['middle_area', 'الوسطى', 'المنطقة الوسطى', 'دير البلح', 'النصيرات', 'البريج', 'المغازي', 'الزوايدة'] },
+  { coordinates: [31.3462, 34.3063], aliases: ['khan_younis', 'خان يونس', 'خانيونس', 'بني سهيلا', 'عبسان', 'القرارة', 'خزاعة'] },
+  { coordinates: [31.2969, 34.2435], aliases: ['rafah', 'رفح'] },
+];
+
+const coordinatesForRegion = (regionName = '') => {
+  const normalizedName = String(regionName).trim().toLowerCase();
+  return GAZA_REGION_COORDINATES.find(({ aliases }) =>
+    aliases.some((alias) => normalizedName.includes(alias.toLowerCase()))
+  )?.coordinates;
 };
 
 const AdminDelegates = () => {
@@ -60,7 +78,7 @@ const AdminDelegates = () => {
     name: '',
     email: '',
     phone: '',
-    password: '',
+    national_id: '',
     institution_id: '',
     region: '',
     status: 'available',
@@ -126,28 +144,17 @@ const AdminDelegates = () => {
   // =========================
 
   const exportPDF = async () => {
-    const { default: jsPDF } = await import('jspdf');
-    const { default: autoTable } = await import('jspdf-autotable');
-    const doc = new jsPDF();
-
-    doc.text('Delegates Report', 14, 15);
-
-    autoTable(doc, {
-      startY: 25,
-
-      head: [['Rank', 'Name', 'Area', 'Visits']],
-
-      body: dashboardData.performers.map(
-        (item) => [
-          item.rank,
-          item.name,
-          item.area,
-          item.score,
-        ]
-      ),
+    await exportArabicTableToPdf({
+      title: 'تقرير المناديب',
+      fileName: 'تقرير-المناديب.pdf',
+      rows: dashboardData.performers,
+      columns: [
+        { label: 'الترتيب', value: 'rank' },
+        { label: 'اسم المندوب', value: 'name' },
+        { label: 'المنطقة', value: 'area' },
+        { label: 'عدد الزيارات', value: 'score' },
+      ],
     });
-
-    doc.save('delegates-report.pdf');
   };
 
   // =========================
@@ -190,7 +197,7 @@ const AdminDelegates = () => {
       name: '',
       email: '',
       phone: '',
-      password: '',
+      national_id: '',
       institution_id: institutions[0]?.id || '',
       region: '',
       status: 'available',
@@ -207,7 +214,7 @@ const AdminDelegates = () => {
       name: item.user?.name || '',
       email: item.user?.email || '',
       phone: item.user?.phone || '',
-      password: '',
+      national_id: item.national_id || '',
       institution_id: item.institution_id || '',
       region: item.region || '',
       status: item.status || 'available',
@@ -223,7 +230,6 @@ const AdminDelegates = () => {
   const saveDelegate = async () => {
     setSaving(true);
     const payload = { ...form };
-    if (!payload.password) delete payload.password;
 
     try {
       if (modal.row) {
@@ -294,27 +300,49 @@ const AdminDelegates = () => {
 
               </div>
 
+
               <MapContainer
-                center={[20, 0]}
-                zoom={2}
+                center={GAZA_MAP_CENTER}
+                zoom={10}
                 style={{
                   width: '100%',
                   height: '100%',
                   minHeight: '300px',
                 }}
                 zoomControl={false}
+                scrollWheelZoom={false}
               >
 
-                <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+                <TileLayer
+                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                />
 
-                {dashboardData.chartData.map((region, index) => (
-                  <Marker
-                    key={region.name}
-                    position={[20 + index * 4, -20 + index * 8]}
-                  >
-                    <Popup>{region.name}</Popup>
-                  </Marker>
-                ))}
+                {dashboardData.chartData.map((region) => {
+                  const coordinates = coordinatesForRegion(region.name);
+                  if (!coordinates) return null;
+
+                  return (
+                    <CircleMarker
+                      key={region.name}
+                      center={coordinates}
+                      radius={Math.min(18, 7 + Number(region.value || 0) * 1.5)}
+                      pathOptions={{
+                        color: '#ffffff',
+                        weight: 2,
+                        fillColor: '#0088A5',
+                        fillOpacity: 0.9,
+                      }}
+                    >
+                      <Popup>
+                        <div dir="rtl" className="min-w-28 text-right">
+                          <strong>{region.name}</strong>
+                          <div>عدد المندوبين: {region.value || 0}</div>
+                        </div>
+                      </Popup>
+                    </CircleMarker>
+                  );
+                })}
 
               </MapContainer>
 
@@ -387,11 +415,10 @@ const AdminDelegates = () => {
 
               
               <div
-                className="p-4 rounded-2xl shadow-sm text-[#0b4f86]"
-                style={{ background: '#7BBFB0' }}
+                className="rounded-2xl bg-gradient-to-l from-[#0088A5] to-[#03947C] p-4 text-white shadow-sm"
               >
 
-                <div className="flex items-center justify-end flex-row-reverse gap-2 mb-4 text-blue-800">
+                <div className="mb-4 flex flex-row-reverse items-center justify-end gap-2 text-white">
 
                   <span className="text-xs font-bold">
                     متابعة المؤسسات للمندوب
@@ -415,10 +442,10 @@ const AdminDelegates = () => {
 
                         </div>
 
-                        <div className="w-full bg-gray-100 h-1.5 rounded-full">
+                        <div className="h-1.5 w-full rounded-full bg-white/25">
 
                           <div
-                            className="bg-blue-600 h-1.5 rounded-full"
+                            className="h-1.5 rounded-full bg-white"
                             style={{
                               width: `${item.val}%`,
                             }}
@@ -438,17 +465,16 @@ const AdminDelegates = () => {
 
             {/* PERFORMERS */}
             <div
-              className="col-span-5 p-6 rounded-3xl relative"
-              style={{ background: '#7BBFB0' }}
+              className="relative col-span-5 rounded-3xl bg-gradient-to-l from-[#0088A5] to-[#03947C] p-6 text-white"
             >
 
               <div className="flex justify-between items-center mb-6">
 
-                <h3 className="font-bold text-[#0b4f86] text-lg">
+                <h3 className="text-lg font-bold text-white">
                   أداء المناديب المميزين
                 </h3>
 
-                <button className="text-[10px] text-[#0b4f86] font-bold underline">
+                <button className="text-[10px] font-bold text-white underline">
                   عرض الكل
                 </button>
 
@@ -813,18 +839,27 @@ const AdminDelegates = () => {
               ['name', 'اسم المندوب', 'text'],
               ['email', 'البريد الإلكتروني', 'email'],
               ['phone', 'رقم الجوال', 'text'],
-              ['password', 'كلمة المرور', 'password'],
+              ['national_id', 'رقم الهوية', 'text'],
               ['region', 'المنطقة', 'text'],
             ].map(([field, label, type]) => (
               <label key={field} className="text-sm font-bold text-gray-700">
                 {label}
-                <input
-                  type={type}
-                  value={form[field]}
-                  onChange={(e) => updateForm(field, e.target.value)}
-                  placeholder={field === 'password' && modal.row ? 'اتركها فارغة دون تغيير' : ''}
-                  className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 font-normal"
-                />
+                {field === 'region' ? (
+                  <GazaLocationSelect
+                    value={form[field]}
+                    onChange={(e) => updateForm(field, e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 font-normal"
+                  />
+                ) : (
+                  <input
+                    type={type}
+                    value={form[field]}
+                    onChange={(e) => updateForm(field, e.target.value)}
+                    inputMode={field === 'national_id' ? 'numeric' : undefined}
+                    maxLength={field === 'national_id' ? 9 : undefined}
+                    className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 font-normal"
+                  />
+                )}
               </label>
             ))}
 

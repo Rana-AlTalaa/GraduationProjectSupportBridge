@@ -80,7 +80,7 @@ const LoginPage = () => {
         user: data.user,
       });
 
-      navigate(getHomeForRole(data.user.role));
+      navigate(data.user.must_change_password ? '/login/change-initial-password' : getHomeForRole(data.user.role));
 
     } catch (error) {
       console.log(error);
@@ -173,7 +173,7 @@ const LoginPage = () => {
                 <Motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-center text-xs font-medium text-red-700">{errors.api}</Motion.div>
               )}
 
-              <Motion.button initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.36 }} whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} type="submit" disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#007565] to-[#18a48e] px-5 py-3.5 text-sm font-black text-white shadow-lg shadow-[#007565]/20 transition hover:shadow-xl hover:shadow-[#007565]/25 disabled:cursor-not-allowed disabled:opacity-65">
+              <Motion.button initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.36 }} whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} type="submit" disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#159a63] to-[#0875d1] px-5 py-3.5 text-sm font-black text-white shadow-lg shadow-[#0875d1]/20 transition hover:shadow-xl hover:shadow-[#0875d1]/25 disabled:cursor-not-allowed disabled:opacity-65">
                 {loading ? <><Loader2 className="animate-spin" size={18} />جاري تسجيل الدخول...</> : <>تسجيل الدخول<ArrowLeft size={18} /></>}
               </Motion.button>
 

@@ -15,6 +15,7 @@ import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 import api from "../../lib/api";
+import { gazaCityOptions } from "../../data/gazaLocations";
 
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
@@ -48,6 +49,7 @@ const InputField = ({
   placeholder,
   error,
   icon: Icon,
+  options,
 }) => (
   <div className="flex flex-col gap-2 w-full">
 
@@ -57,30 +59,36 @@ const InputField = ({
 
     <div className="relative">
 
-      <input
-        type={type}
-        name={name}
-        value={value}
-        onChange={onChange}
-        placeholder={placeholder}
-        className={`
-          w-full
-          h-12
-          px-4
-          rounded-xl
-          border
-          bg-white
-          text-right
-          transition-all
-          focus:outline-none
-          focus:ring-2
-          ${
+      {options ? (
+        <select
+          name={name}
+          value={value}
+          onChange={onChange}
+          className={`h-12 w-full rounded-xl border bg-white px-4 text-right transition-all focus:outline-none focus:ring-2 ${
             error
               ? "border-red-500 focus:ring-red-300"
               : "border-gray-400 focus:ring-[var(--color-focus-ring)]"
-          }
-        `}
-      />
+          }`}
+        >
+          <option value="">اختر المدينة أو المحافظة</option>
+          {options.map((option) => (
+            <option key={option.value} value={option.label}>{option.label}</option>
+          ))}
+        </select>
+      ) : (
+        <input
+          type={type}
+          name={name}
+          value={value}
+          onChange={onChange}
+          placeholder={placeholder}
+          className={`h-12 w-full rounded-xl border bg-white px-4 text-right transition-all focus:outline-none focus:ring-2 ${
+            error
+              ? "border-red-500 focus:ring-red-300"
+              : "border-gray-400 focus:ring-[var(--color-focus-ring)]"
+          }`}
+        />
+      )}
 
       {Icon && (
         <div
@@ -120,7 +128,7 @@ const UploadBox = ({
   return (
     <label
       className="
-        bg-gradient-to-br from-[#007565] to-[#18a48e]
+        bg-gradient-to-br from-[#159a63] to-[#0875d1]
         rounded-2xl
         p-6
         flex
@@ -186,7 +194,7 @@ const UploadBox = ({
       ) : (
         <span
           className="
-            bg-gradient-to-br from-[#007565] to-[#18a48e]
+            bg-gradient-to-br from-[#159a63] to-[#0875d1]
             border
             border-white/40
             text-white
@@ -579,6 +587,7 @@ const OrgRegisterPage = () => {
                 value={formData.city}
                 onChange={handleChange}
                 icon={ChevronDown}
+                options={gazaCityOptions}
                 error={errors.city}
               />
 

@@ -8,6 +8,7 @@ use App\Models\Document;
 use App\Models\Household;
 use App\Models\User;
 use App\Support\Audit;
+use App\Support\AccountStatusNotifier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -45,7 +46,7 @@ class BeneficiaryController extends Controller
                 'phone' => $validated['phone'],
                 'role' => User::ROLE_BENEFICIARY,
                 'status' => $validated['user_status'] ?? 'active',
-                'password' => $validated['password'] ?? Str::password(12),
+                'password' => $validated['national_id'] ?? $validated['passport_number'],
             ]);
 
             $household = Household::create([
@@ -130,6 +131,8 @@ class BeneficiaryController extends Controller
 
     public function update(Request $request, Beneficiary $beneficiary)
     {
+        $previousStatus = $beneficiary->status;
+
         if ($request->user()->role === User::ROLE_BENEFICIARY && $beneficiary->user_id !== $request->user()->id) {
             abort(403);
         }
@@ -167,16 +170,19 @@ class BeneficiaryController extends Controller
                 'status' => $validated['user_status'] ?? $beneficiary->user?->status ?? 'active',
             ];
 
-            if (! empty($validated['password'])) {
-                $userPayload['password'] = $validated['password'];
-            }
 
             $beneficiary->user?->update($userPayload);
 
             Audit::record($request, 'beneficiary.updated', $beneficiary);
         });
 
-        return response()->json($beneficiary->fresh(['user', 'household', 'qrCode']));
+        $beneficiary = $beneficiary->fresh(['user', 'household', 'qrCode']);
+
+        if ($beneficiary->status !== $previousStatus) {
+            AccountStatusNotifier::notify($beneficiary->user, 'حساب المستفيد', $beneficiary->status);
+        }
+
+        return response()->json($beneficiary);
     }
 
     public function destroy(Request $request, Beneficiary $beneficiary)
@@ -224,6 +230,7 @@ class BeneficiaryController extends Controller
         Audit::record($request, 'beneficiary.status_updated', $beneficiary, [
             'status' => $beneficiary->status,
         ]);
+        AccountStatusNotifier::notify($beneficiary->user, 'حساب المستفيد', $beneficiary->status);
 
         return response()->json($beneficiary);
     }
@@ -239,7 +246,6 @@ class BeneficiaryController extends Controller
                 'email',
                 Rule::unique('users', 'email')->ignore($userId),
             ],
-            'password' => [$beneficiary ? 'sometimes' : 'nullable', 'string', 'min:8'],
             'user_status' => ['nullable', 'in:active,pending,suspended'],
             'national_id' => [
                 'required_without:passport_number',

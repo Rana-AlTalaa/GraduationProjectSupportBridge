@@ -21,7 +21,7 @@ const InputField = ({
   name,
 }) => (
   <div className="space-y-1 text-right">
-    <label className="text-[10px] font-bold text-[#061f3d] opacity-80">
+    <label className="text-[10px] font-bold text-white/85">
       {label}
     </label>
     <input
@@ -29,7 +29,7 @@ const InputField = ({
       name={name}
       value={value || ''}
       onChange={onChange}
-      className="w-full bg-[#8fb6b1]/40 border-none rounded-xl py-3 px-4 text-sm text-[#061f3d] text-right outline-none"
+      className="w-full rounded-xl border border-white/40 bg-white/90 px-4 py-3 text-right text-sm text-[#143a5c] outline-none"
     />
   </div>
 );
@@ -63,7 +63,6 @@ const AdminSettings = () => {
     currentPassword: '',
     newPassword: '',
     timezone: 'غزة',
-    language: 'العربية',
     twoFactorEnabled: false,
     notifications: {
       email: false,
@@ -90,7 +89,6 @@ const AdminSettings = () => {
         currentPassword: '',
         newPassword: '',
         timezone: data.timezone || 'غزة',
-        language: data.language || 'العربية',
         twoFactorEnabled: data.twoFactorEnabled || false,
         notifications: {
           email: data.notifications?.email || false,
@@ -244,7 +242,7 @@ const AdminSettings = () => {
           <div className="grid grid-cols-12 gap-6">
 
             {/* PROFILE */}
-            <div className="col-span-8 bg-[#e0f2f1] p-8 rounded-3xl shadow-sm border border-white">
+            <div className="col-span-8 rounded-3xl border border-white/30 bg-gradient-to-l from-[#0088A5] to-[#03947C] p-8 text-white shadow-sm">
               <div className="flex items-center gap-6 mb-8">
                 <div className="relative flex-shrink-0">
                   <div className="w-24 h-24 rounded-2xl overflow-hidden border-4 border-white shadow-md bg-[#b8d7d2] flex items-center justify-center">
@@ -260,8 +258,8 @@ const AdminSettings = () => {
                   </label>
                 </div>
                 <div className="text-right">
-                  <h2 className="text-xl font-bold text-[#061f3d]">{formData.fullName}</h2>
-                  <p className="text-[11px] text-gray-500 mt-1">عضو بالنظام</p>
+                  <h2 className="text-xl font-bold text-white">{formData.fullName}</h2>
+                  <p className="mt-1 text-[11px] text-white/70">عضو بالنظام</p>
                 </div>
               </div>
 
@@ -269,12 +267,12 @@ const AdminSettings = () => {
                 <InputField label="الاسم الكامل" name="fullName" value={formData.fullName} onChange={handleChange} />
                 <InputField label="البريد الإلكتروني" name="email" value={formData.email} onChange={handleChange} />
                 <div className="col-span-2 text-right">
-                  <label className="text-xs font-bold text-[#061f3d] mb-2 block">السيرة الذاتية</label>
+                  <label className="mb-2 block text-xs font-bold text-white">السيرة الذاتية</label>
                   <textarea
                     name="bio"
                     value={formData.bio}
                     onChange={handleChange}
-                    className="w-full bg-[#8fb6b1]/40 border-none rounded-xl p-4 text-sm text-[#061f3d] min-h-[100px] text-right outline-none"
+                    className="min-h-[100px] w-full rounded-xl border border-white/40 bg-white/90 p-4 text-right text-sm text-[#143a5c] outline-none"
                   />
                 </div>
               </div>
@@ -308,25 +306,16 @@ const AdminSettings = () => {
                       <ChevronDown className="absolute left-3 top-1/2 -translate-y-1/2 opacity-60" size={14} />
                     </div>
                   </div>
-                  <div className="space-y-1">
-                    <label className="text-[10px] opacity-70 block">اللغة المختارة</label>
-                    <div className="relative">
-                      <select name="language" value={formData.language} onChange={handleChange} className="w-full bg-[#1a5a50] border-none rounded-xl py-2 px-3 text-sm appearance-none cursor-pointer text-white text-right">
-                        <option>العربية</option>
-                        <option>English</option>
-                      </select>
-                      <ChevronDown className="absolute left-3 top-1/2 -translate-y-1/2 opacity-60" size={14} />
-                    </div>
-                  </div>
+
                 </div>
               </div>
             </div>
 
             {/* SECURITY */}
-            <div className="col-span-12 bg-[#e0f2f1] p-8 rounded-3xl shadow-sm border border-white">
+            <div className="col-span-12 rounded-3xl border border-white/30 bg-gradient-to-l from-[#0088A5] to-[#03947C] p-8 text-white shadow-sm">
               <div className="flex items-center gap-2 mb-8">
                 <ShieldCheck size={20} className="text-yellow-600" />
-                <h3 className="font-bold text-[#061f3d]">أمان الحساب</h3>
+                <h3 className="font-bold text-white">أمان الحساب</h3>
               </div>
               <div className="grid grid-cols-2 gap-8 items-end">
                 <InputField label="كلمة المرور الحالية" name="currentPassword" value={formData.currentPassword} onChange={handleChange} type="password" />
@@ -334,8 +323,8 @@ const AdminSettings = () => {
                 <div className="col-span-2 flex flex-row-reverse justify-between items-center bg-white/30 p-4 rounded-xl">
                   <Toggle checked={formData.twoFactorEnabled} onChange={() => setFormData((prev) => ({ ...prev, twoFactorEnabled: !prev.twoFactorEnabled }))} />
                   <div className="text-right">
-                    <p className="text-xs font-bold text-[#061f3d]">المصادقة الثنائية</p>
-                    <p className="text-[10px] text-gray-500">أضف طبقة إضافية من الأمان</p>
+                    <p className="text-xs font-bold text-white">المصادقة الثنائية</p>
+                    <p className="text-[10px] text-white/70">أضف طبقة إضافية من الأمان</p>
                   </div>
                 </div>
               </div>

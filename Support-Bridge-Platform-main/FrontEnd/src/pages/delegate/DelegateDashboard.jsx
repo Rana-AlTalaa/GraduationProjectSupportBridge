@@ -206,7 +206,7 @@ const openBeneficiaryScanner = (beneficiary, event) => {
 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
 
   
-  <div className="bg-gradient-to-br from-[#007565] to-[#18a48e] p-6 rounded-2xl text-white shadow-sm flex flex-col justify-between">
+  <div className="bg-gradient-to-br from-[#159a63] to-[#0875d1] p-6 rounded-2xl text-white shadow-sm flex flex-col justify-between">
     <h3 className="text-xl opacity-90">إجمالي المستفيدين</h3>
 
     <div className="mt-4">

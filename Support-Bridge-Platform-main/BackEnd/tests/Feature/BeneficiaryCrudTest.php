@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Beneficiary;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
@@ -60,7 +61,6 @@ class BeneficiaryCrudTest extends TestCase
         $payload = [
             'full_name' => 'Test Beneficiary',
             'email' => 'beneficiary@example.test',
-            'password' => 'password',
             'national_id' => '123456789',
             'phone' => '0591234567',
             'date_of_birth' => '1990-01-01',
@@ -79,6 +79,9 @@ class BeneficiaryCrudTest extends TestCase
             ->assertJsonPath('household.family_size', 3);
 
         $beneficiaryId = $createResponse->json('id');
+        $beneficiaryUser = User::where('email', 'beneficiary@example.test')->firstOrFail();
+
+        $this->assertTrue(Hash::check('123456789', $beneficiaryUser->password));
 
         $this->getJson("/api/beneficiaries/{$beneficiaryId}")
             ->assertOk()
