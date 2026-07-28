@@ -80,7 +80,7 @@ const AssociationProjectDetailsPage = () => {
 
   return (
     <div dir="rtl" className="min-h-screen bg-[#edf3f1] flex flex-col">
-      <header className="bg-[#005f52] text-white px-6 py-4 flex items-center justify-between" dir="ltr">
+      <header className="bg-[#005c4b] text-white px-6 py-4 flex items-center justify-between" dir="ltr">
         <button onClick={() => navigate('/associations/dashboard')} className="p-2 rounded-full hover:bg-white/10">
           <ArrowLeft size={22} />
         </button>
@@ -89,7 +89,7 @@ const AssociationProjectDetailsPage = () => {
 
       <main className="max-w-4xl w-full mx-auto p-6 flex-1">
         {loading && (
-          <div className="flex justify-center py-16 text-[#005f52]">
+          <div className="flex justify-center py-16 text-[#005c4b]">
             <Loader2 className="animate-spin" size={36} />
           </div>
         )}
@@ -103,7 +103,7 @@ const AssociationProjectDetailsPage = () => {
         {!loading && project && (
           <section className="bg-white rounded-2xl p-6 shadow-sm space-y-5">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <div className="flex items-center gap-3 text-[#005f52]">
+              <div className="flex items-center gap-3 text-[#005c4b]">
                 <ClipboardList size={28} />
                 <h2 className="text-2xl font-bold">{project?.name || 'المشروع'}</h2>
               </div>
@@ -147,7 +147,7 @@ const AssociationProjectDetailsPage = () => {
 
             <div className="rounded-2xl border border-[#d8e5e1] overflow-hidden">
               <div className="flex items-center justify-between bg-[#edf3f1] px-4 py-3">
-                <h3 className="text-lg font-bold text-[#005f52]">حالة المستفيدين</h3>
+                <h3 className="text-lg font-bold text-[#005c4b]">حالة المستفيدين</h3>
                 <div className="flex gap-2 text-sm font-bold">
                   <span className="rounded-full bg-emerald-100 px-3 py-1 text-emerald-700">
                     استلم {distributions}

@@ -220,7 +220,7 @@ const AidManagement = () => {
 
     return (
       <div
-        className="min-h-screen flex items-center justify-center text-2xl font-bold text-[#00695C]"
+        className="min-h-screen flex items-center justify-center text-2xl font-bold text-[#005c4b]"
         dir="rtl"
       >
         جاري تحميل بيانات المشروع...
@@ -231,7 +231,7 @@ const AidManagement = () => {
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-[#F2F2F2] text-[#00695C]"
+      className="min-h-screen bg-[#F2F2F2] text-[#005c4b]"
       style={{ fontFamily: "Tajawal, sans-serif" }}
     >
 
@@ -239,7 +239,7 @@ const AidManagement = () => {
 
       <header className="relative">
 
-        <div className="bg-[#00695C] h-[120px] flex items-center justify-center">
+        <div className="bg-[#005c4b] h-[120px] flex items-center justify-center">
 
           <h1 className="text-white text-[34px] font-bold">
             إدارة برامج المساعدات
@@ -447,7 +447,7 @@ const AidManagement = () => {
               onClick={() =>
                 navigate("/associations/select-beneficiaries")
               }
-              className="h-[42px] px-5 rounded-xl border border-[#00695C] text-[15px] bg-[#C9D8D5] flex items-center gap-2 cursor-pointer"
+              className="h-[42px] px-5 rounded-xl border border-[#005c4b] text-[15px] bg-[#C9D8D5] flex items-center gap-2 cursor-pointer"
             >
               <Filter size={16} />
               تصفية
@@ -506,9 +506,9 @@ const AidManagement = () => {
 
                           toggleBeneficiary(b.id);
                         }}
-                        className={`w-5 h-5 rounded border-2 border-[#00695C] flex items-center justify-center cursor-pointer transition ${
+                        className={`w-5 h-5 rounded border-2 border-[#005c4b] flex items-center justify-center cursor-pointer transition ${
                           isSelected
-                            ? "bg-[#00695C]"
+                            ? "bg-[#005c4b]"
                             : "bg-transparent"
                         }`}
                       >
@@ -650,7 +650,7 @@ const AidManagement = () => {
                   className={`cursor-pointer px-2 ${
                     currentPage === page
                       ? "font-bold text-white"
-                      : "text-[#00695C]/60"
+                      : "text-[#005c4b]/60"
                   }`}
                 >
                   {page}

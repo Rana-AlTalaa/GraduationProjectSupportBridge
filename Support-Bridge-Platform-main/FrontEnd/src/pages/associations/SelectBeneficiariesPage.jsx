@@ -91,7 +91,7 @@ const FilterInput = ({
 }) => (
   <div className="flex flex-col gap-2">
     <label className="text-sm font-medium text-white text-right">
-      {label}
+      فلترة حسب {label}
     </label>
 
     {type === 'select' ? (
@@ -99,7 +99,7 @@ const FilterInput = ({
         <select
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full bg-[#004d44] border border-white/20 rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-[#14b8a6] appearance-none cursor-pointer text-white text-right text-sm"
+          className="w-full bg-[#01463a] border border-white/20 rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-[#14b8a6] appearance-none cursor-pointer text-white text-right text-sm"
         >
           <option value="">{placeholder}</option>
 
@@ -126,7 +126,7 @@ const FilterInput = ({
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full bg-[#004d44] border border-white/20 rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-[#14b8a6] text-white text-right placeholder-white/40 text-sm"
+        className="w-full bg-[#01463a] border border-white/20 rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-[#14b8a6] text-white text-right placeholder-white/40 text-sm"
       />
     )}
   </div>

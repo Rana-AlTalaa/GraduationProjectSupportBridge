@@ -13,7 +13,7 @@ const LogoIcon = () => (
     height="32"
     viewBox="0 0 24 24"
     fill="none"
-    stroke="#00584b"
+    stroke="#005c4b"
     strokeWidth="2"
   >
     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -172,16 +172,16 @@ const OtpVerification = () => {
       className="flex flex-col h-full bg-[#dae5e3] relative overflow-hidden"
       dir="rtl"
     >
-      <div className="absolute top-0 right-0 opacity-10 pointer-events-none text-[#00584b]">
+      <div className="absolute top-0 right-0 opacity-10 pointer-events-none text-[#005c4b]">
         <LogoIcon />
       </div>
 
-      <div className="absolute bottom-0 left-0 opacity-10 pointer-events-none text-[#00584b]">
+      <div className="absolute bottom-0 left-0 opacity-10 pointer-events-none text-[#005c4b]">
         <LogoIcon />
       </div>
 
       <main className="flex-grow flex items-center justify-center p-4 z-10">
-        <div className="bg-[#00584b] w-full max-w-md rounded-2xl p-10 flex flex-col items-center shadow-2xl">
+        <div className="bg-[#005c4b] w-full max-w-md rounded-2xl p-10 flex flex-col items-center shadow-2xl">
           <div className="bg-[#d01a22] p-4 rounded-full mb-6">
             <RotateCcw
               size={40}

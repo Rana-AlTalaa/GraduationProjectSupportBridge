@@ -60,7 +60,7 @@ const BeneficiaryLayout = () => {
       >
 
         
-        <div className="flex gap-3 md:gap-4 items-center text-[#00594C]">
+        <div className="flex gap-3 md:gap-4 items-center text-[#005c4b]">
           <button
             onClick={() => goBackOrHome(navigate, '/beneficiary/home')}
             className="hover:opacity-70 transition-opacity cursor-pointer"
@@ -77,15 +77,15 @@ const BeneficiaryLayout = () => {
           className="flex items-center gap-2 cursor-pointer"
           onClick={() => navigate('/')}
         >
-          <span className="text-base md:text-lg lg:text-xl font-bold text-[#00594C]">
+          <span className="text-base md:text-lg lg:text-xl font-bold text-[#005c4b]">
             {layoutData.siteName}
           </span>
 
-          <div className="w-8 h-8 md:w-9 md:h-9 lg:w-10 lg:h-10 overflow-hidden">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-black/5 md:h-12 md:w-12">
             <img
               src={layoutData.logo}
               alt="Support Bridge Platform"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain drop-shadow-sm"
             />
           </div>
         </div>
@@ -97,7 +97,7 @@ const BeneficiaryLayout = () => {
       </main>
 
       {/* Footer */}
-      <footer className="bg-[#005f52] text-white py-3 md:py-4 text-center text-xs md:text-sm shrink-0">
+      <footer className="bg-[#005c4b] text-white py-3 md:py-4 text-center text-xs md:text-sm shrink-0">
         {layoutData.footerText}
       </footer>
 

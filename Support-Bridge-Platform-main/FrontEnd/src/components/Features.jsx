@@ -1,169 +1,69 @@
-import { useEffect, useState } from 'react';
-import {
-  Shield,
-  MapPin,
-  Users,
-  BarChart3,
-  Zap,
-  Globe,
-  Loader2,
-} from 'lucide-react';
+import { BarChart3, Fingerprint, MapPinned, QrCode, ShieldCheck, Workflow } from 'lucide-react';
+import { motion as Motion } from 'framer-motion';
 
-// ======================================
-// ICONS MAP
-// ======================================
-const iconMap = {
-  shield: <Shield size={28} />,
-  map: <MapPin size={28} />,
-  users: <Users size={28} />,
-  chart: <BarChart3 size={28} />,
-  zap: <Zap size={28} />,
-  globe: <Globe size={28} />,
-};
+const features = [
+  {
+    title: 'خصوصية وأمان',
+    description: 'حماية بيانات الحسابات وإظهار الحد الأدنى اللازم أثناء التحقق.',
+    icon: <ShieldCheck size={24} />,
+  },
+  {
+    title: 'QR فريد',
+    description: 'رمز خاص بكل مستفيد مع تحقق من التفعيل والاعتماد والاستحقاق.',
+    icon: <QrCode size={24} />,
+  },
+  {
+    title: 'منع التكرار',
+    description: 'توثيق عمليات التسليم لمنع تكرار الاستفادة من المشروع نفسه.',
+    icon: <Fingerprint size={24} />,
+  },
+  {
+    title: 'تحقق ميداني',
+    description: 'أدوات سريعة تساعد المندوب على التأكد من المستفيد في الموقع.',
+    icon: <MapPinned size={24} />,
+  },
+  {
+    title: 'إدارة مترابطة',
+    description: 'ربط المؤسسات والمشاريع والمندوبين والمستفيدين في مسار واحد.',
+    icon: <Workflow size={24} />,
+  },
+  {
+    title: 'تقارير دقيقة',
+    description: 'مؤشرات واضحة لمتابعة الإنجاز وقياس أثر المساعدات.',
+    icon: <BarChart3 size={24} />,
+  },
+];
 
-// ======================================
-// MAIN COMPONENT
-// ======================================
-const Features = () => {
+const Features = () => (
+  <section id="features" className="bg-white px-4 py-16 sm:px-6 md:py-20" dir="rtl">
+    <div className="mx-auto max-w-7xl">
+      <div className="mx-auto mb-10 max-w-2xl text-center">
+        <span className="text-xs font-black text-[#0875d1]">لماذا جسر الدعم؟</span>
+        <h2 className="mt-2 text-3xl font-black text-[#092f55] md:text-4xl">منصة واحدة لإدارة رحلة الدعم</h2>
+        <p className="mt-3 text-sm leading-7 text-slate-500">أدوات عملية تقلل الوقت، تحمي البيانات، وتمنح كل جهة رؤية أوضح للعملية.</p>
+      </div>
 
-  // =========================
-  // STATES
-  // =========================
-  const [features, setFeatures] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-
-  // =========================
-  // FETCH FEATURES
-  // =========================
-  const fetchFeatures = async () => {
-    try {
-      setLoading(true);
-
-      // =====================================
-      // BACKEND READY
-      // =====================================
-      /*
-      const response = await axios.get('/api/features');
-
-      setFeatures(response.data.data);
-      */
-
-      const fakeFeatures = [
-        {
-          id: 1,
-          title: "أمان وخصوصية البيانات",
-          desc: "نضمن حماية كاملة لبيانات المستفيدين والجهات المانحة",
-          icon: "shield",
-        },
-        {
-          id: 2,
-          title: "تغطية شاملة للمناطق",
-          desc: "الوصول إلى الفئات الأكثر احتياجاً في مختلف المناطق",
-          icon: "map",
-        },
-        {
-          id: 3,
-          title: "تعزيز روح التكافل",
-          desc: "بناء جسور الثقة بين المتبرعين والمحتاجين",
-          icon: "users",
-        },
-        {
-          id: 4,
-          title: "قياس الأثر الإنساني",
-          desc: "تقارير دقيقة تعكس مدى التطور والنجاح",
-          icon: "chart",
-        },
-        {
-          id: 5,
-          title: "تتبع المساعدات لحظياً",
-          desc: "نظام ذكي لمتابعة حركة المساعدات",
-          icon: "zap",
-        },
-        {
-          id: 6,
-          title: "سرعة الاستجابة",
-          desc: "تقليل وقت الانتظار من خلال نظام QR المبتكر",
-          icon: "globe",
-        },
-      ];
-
-      setTimeout(() => {
-        setFeatures(fakeFeatures);
-        setLoading(false);
-      }, 700);
-
-    } catch (err) {
-      console.log(err);
-
-      setError('حدث خطأ أثناء تحميل المزايا');
-      setLoading(false);
-    }
-  };
-
-  // =========================
-  // AUTO FETCH
-  // =========================
-  useEffect(() => {
-    fetchFeatures();
-  }, []);
-
-  return (
-    <section
-      className="bg-[#004d3f] py-20 px-10 text-white"
-      dir="rtl"
-       id="features"   // ← أضف هاد
-    >
-
-      <h2 className="text-3xl font-bold text-center mb-12">
-        مزايا المنصة
-      </h2>
-
-      {/* LOADING */}
-      {loading && (
-        <div className="flex justify-center py-10">
-          <Loader2 className="animate-spin text-white" size={35} />
-        </div>
-      )}
-
-      {/* ERROR */}
-      {!loading && error && (
-        <div className="bg-red-100 border border-red-300 text-red-600 p-4 rounded-xl text-center max-w-xl mx-auto">
-          {error}
-        </div>
-      )}
-
-      {/* FEATURES */}
-      {!loading && !error && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-
-          {features.map((f) => (
-            <div
-              key={f.id}
-              className="border border-teal-700 p-8 rounded-xl hover:bg-[#005c4b] transition-colors flex items-start justify-between gap-4"
-            >
-
-              <div className="flex-1">
-                <h3 className="text-xl font-bold mb-2">
-                  {f.title}
-                </h3>
-
-                <p className="text-teal-100 text-sm leading-relaxed">
-                  {f.desc}
-                </p>
-              </div>
-
-              <div className="text-[#44b39d] shrink-0">
-                {iconMap[f.icon]}
-              </div>
-
-            </div>
-          ))}
-
-        </div>
-      )}
-    </section>
-  );
-};
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {features.map((feature, index) => (
+          <Motion.article
+            key={feature.title}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ delay: index * 0.06 }}
+            whileHover={{ y: -5 }}
+            className="group rounded-2xl border border-slate-200 bg-[#f8fbff] p-5 transition hover:border-blue-200 hover:bg-white hover:shadow-xl hover:shadow-blue-950/5"
+          >
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#0b4f86] to-[#0875d1] text-white shadow-md shadow-blue-900/10">
+              {feature.icon}
+            </span>
+            <h3 className="mt-4 text-lg font-black text-[#123b59]">{feature.title}</h3>
+            <p className="mt-2 text-sm leading-7 text-slate-500">{feature.description}</p>
+          </Motion.article>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Features;

@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Features from './components/Features';
@@ -8,6 +8,7 @@ import FAQ from './components/FAQ';
 import Footer from './components/Footer';
 import VerificationPage from './pages/login/VerificationPage';
 import PasswordRecovery from './pages/login/PasswordRecovery';
+import ResetPasswordPage from './pages/login/ResetPasswordPage';
 import PasswordRecoveryError from './pages/login/PasswordRecoveryError';
 import OtpError from './pages/login/OtpError';
 import CreateAccount from './pages/beneficiary/CRAC/CreateAccount';
@@ -35,7 +36,7 @@ import DelegateProfile from './pages/delegate/DelegateProfile';
 import DelegateSettings from './pages/delegate/DelegateSettings';
 import FollowedInstitution from './pages/delegate/followedInstitution';
 import AssociationLayout from './layouts/AssociationLayout';
-import OrgLoginPage from './pages/associations/OrgLoginPage';
+
 import OrgRegisterPage from './pages/associations/OrgRegisterPage';
 import RequestStatusPage from './pages/associations/RequestStatusPage';
 import DashboardPage from './pages/associations/DashboardPage';
@@ -48,7 +49,7 @@ import AssociationBeneficiaryDetailsPage from './pages/associations/AssociationB
 import WaitingDelegatePage from './pages/associations/WaitingDelegatePage';
 import AddDelegatePage from './pages/associations/AddDelegatePage';
 import AidManagement from './pages/associations/AidManagement';
-import AdminLoginPage from './pages/admin/AdminLoginPage';
+
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminBeneficiaries from './pages/admin/AdminBeneficiaries';
 import AdminASO from './pages/admin/AdminASO';
@@ -78,8 +79,8 @@ export default function App() {
               <Navbar />
               <Hero />
               <Features />
-              <JoinUs />
               <UserJourney />
+              <JoinUs />
               <FAQ />
               <Footer />
             </div>
@@ -89,12 +90,13 @@ export default function App() {
         <Route path="/contact" element={<ContactPage />} />
         
         <Route element={<LoginLayout />}>
-          <Route path="/associations/login" element={<OrgLoginPage />} />
-          <Route path="/admin/login" element={<AdminLoginPage />} />
+          <Route path="/associations/login" element={<Navigate replace to="/login" />} />
+          <Route path="/admin/login" element={<Navigate replace to="/login" />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/login/verify" element={<VerificationPage />} />
           <Route path="/login/delegate-verify" element={<VerificationPage />} />
           <Route path="/login/forgot-password" element={<PasswordRecovery />} />
+          <Route path="/login/reset-password" element={<ResetPasswordPage />} />
           <Route path="/login/email-error" element={<PasswordRecoveryError />} />
           <Route path="/login/otp-error" element={<OtpError />} />
           <Route path="/login/delegate-otp-error" element={<OtpError />} />
@@ -158,7 +160,7 @@ export default function App() {
           </Route>
         </Route>
 
-        <Route element={<ProtectedRoute allowedRoles={['admin', 'platform_admin']} redirectTo="/admin/login" />}>
+        <Route element={<ProtectedRoute allowedRoles={['admin', 'platform_admin']} redirectTo="/login" />}>
           <Route element={<AdminLayout />}>
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
             <Route path="/admin/beneficiaries" element={<AdminBeneficiaries />} />

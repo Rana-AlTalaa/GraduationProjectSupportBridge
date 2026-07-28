@@ -37,7 +37,7 @@ const AssociationBeneficiaryDetailsPage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-full flex items-center justify-center text-[#00695C]">
+      <div className="min-h-full flex items-center justify-center text-[#005c4b]">
         <Loader2 className="animate-spin" size={36} />
       </div>
     );
@@ -45,7 +45,7 @@ const AssociationBeneficiaryDetailsPage = () => {
 
   if (!beneficiary) {
     return (
-      <div className="min-h-full flex items-center justify-center text-[#00695C] font-bold">
+      <div className="min-h-full flex items-center justify-center text-[#005c4b] font-bold">
         تعذر تحميل بيانات المستفيد.
       </div>
     );
@@ -58,7 +58,7 @@ const AssociationBeneficiaryDetailsPage = () => {
     <div className="min-h-full bg-[#F2F2F2] px-4 py-8 text-[#063B36]" dir="rtl">
       <div className="max-w-5xl mx-auto">
         <section className="bg-white border border-[#D1DEDB] rounded-[18px] overflow-hidden">
-          <div className="bg-[#00695C] px-6 py-6 text-white">
+          <div className="bg-[#005c4b] px-6 py-6 text-white">
             <h1 className="text-2xl md:text-3xl font-bold text-center">
               صفحة المستفيد
             </h1>
@@ -74,14 +74,14 @@ const AssociationBeneficiaryDetailsPage = () => {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <span className="text-4xl font-bold text-[#00695C]">{initial}</span>
+                  <span className="text-4xl font-bold text-[#005c4b]">{initial}</span>
                 )}
               </div>
 
               <div className="text-center md:text-right">
                 <h2 className="text-2xl font-bold text-black">{beneficiary.full_name}</h2>
                 <p className="text-[#6B7280] mt-1">{beneficiary.national_id}</p>
-                <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-3 text-sm text-[#00695C]">
+                <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-3 text-sm text-[#005c4b]">
                   <span className="inline-flex items-center gap-1">
                     <MapPin size={15} />
                     {beneficiary.geographic_location || beneficiary.address || 'غير متوفر'}

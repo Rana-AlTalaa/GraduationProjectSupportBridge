@@ -29,7 +29,7 @@ const AdminDataTable = ({ title, columns, rows, showActions }) => {
 
       {/* Header */}
       <div className="p-3 md:p-4 border-b flex justify-between items-center bg-[#F9FAFB]">
-        <div className="flex items-center gap-2 text-[#005F54] font-bold text-sm md:text-base">
+        <div className="flex items-center gap-2 text-[#005c4b] font-bold text-sm md:text-base">
           <span>{title}</span>
         </div>
       </div>
@@ -38,7 +38,7 @@ const AdminDataTable = ({ title, columns, rows, showActions }) => {
       <div className="overflow-x-auto">
         <table className="w-full text-right border-collapse text-xs md:text-sm">
           <thead>
-            <tr className="bg-[#005F54] text-white">
+            <tr className="bg-[#005c4b] text-white">
               {columns.map((col, i) => (
                 <th key={i} className="p-2 md:p-4 font-semibold whitespace-nowrap">{col}</th>
               ))}
@@ -91,7 +91,7 @@ const AdminDataTable = ({ title, columns, rows, showActions }) => {
           {[1, 2, 3].map(n => (
             <button
               key={n}
-              className={`px-2 md:px-3 py-1 rounded transition ${n === 1 ? 'bg-[#005F54] text-white' : 'hover:bg-gray-100'}`}
+              className={`px-2 md:px-3 py-1 rounded transition ${n === 1 ? 'bg-[#005c4b] text-white' : 'hover:bg-gray-100'}`}
             >
               {n}
             </button>

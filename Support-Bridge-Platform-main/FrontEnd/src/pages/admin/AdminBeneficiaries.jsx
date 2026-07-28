@@ -347,18 +347,18 @@ const AdminBeneficiaries = () => {
     >
       <AdminSidebar />
 
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         <AdminTopNav />
 
-        <main className="flex-1 overflow-y-auto p-6 space-y-6">
+        <main className="flex-1 space-y-4 overflow-x-hidden overflow-y-auto p-3 sm:p-4 lg:space-y-6 lg:p-6">
 
           {/* EXPORT BUTTONS */}
 
-          <div className="flex flex-wrap gap-3">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
 
             <button
               onClick={openCreateModal}
-              className="flex items-center gap-2 bg-[#005F54] hover:bg-[#004d44] text-white px-5 py-2 rounded-xl text-sm font-bold transition"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#005c4b] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#01463a]"
             >
               <Plus size={16} />
               إضافة مستفيد
@@ -366,7 +366,7 @@ const AdminBeneficiaries = () => {
 
             <button
               onClick={handleExportPDF}
-              className="flex items-center gap-2 bg-[#1AB7A1] hover:bg-[#149684] text-white px-5 py-2 rounded-xl text-sm font-bold transition"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1AB7A1] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#149684]"
             >
               <FileText size={16} />
               تصدير PDF
@@ -374,7 +374,7 @@ const AdminBeneficiaries = () => {
 
             <button
               onClick={handleExportExcel}
-              className="flex items-center gap-2 border border-[#1AB7A1] text-[#1AB7A1] hover:bg-[#1AB7A1] hover:text-white px-5 py-2 rounded-xl text-sm font-bold transition"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#1AB7A1] px-4 py-2.5 text-sm font-bold text-[#1AB7A1] transition hover:bg-[#1AB7A1] hover:text-white"
             >
               <FileSpreadsheet size={16} />
               تصدير Excel
@@ -384,7 +384,7 @@ const AdminBeneficiaries = () => {
 
           {/* STATS */}
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4 xl:gap-4">
 
             <AdminStatCard
               label="طلبات الإنضمام"
@@ -429,7 +429,7 @@ const AdminBeneficiaries = () => {
 
             {/* HEADER */}
 
-            <div className="bg-[#7faea2] p-4 text-white font-bold flex justify-between items-center">
+            <div className="flex flex-col gap-3 bg-[#7faea2] p-3 font-bold text-white sm:flex-row sm:items-center sm:justify-between sm:p-4">
 
               <span>
                 🗒 قائمة المستفيدين
@@ -462,9 +462,11 @@ const AdminBeneficiaries = () => {
             {/* FILTER */}
 
             {showFilter && (
-              <div className="bg-[#005F54] p-4 grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div className="bg-[#005c4b] p-4 grid grid-cols-1 md:grid-cols-4 gap-4">
 
-                <select
+                <label className="flex flex-col gap-1.5">
+                  <span className="text-xs font-bold text-white">فلترة حسب المنطقة</span>
+                  <select
                   value={filters.region}
                   onChange={(e) => {
                     setCurrentPage(1);
@@ -481,8 +483,11 @@ const AdminBeneficiaries = () => {
                     <option key={region}>{region}</option>
                   ))}
                 </select>
+                </label>
 
-                <select
+                <label className="flex flex-col gap-1.5">
+                  <span className="text-xs font-bold text-white">فلترة حسب الحالة</span>
+                  <select
                   value={filters.status}
                   onChange={(e) => {
                     setCurrentPage(1);
@@ -499,8 +504,11 @@ const AdminBeneficiaries = () => {
                   <option>جاري</option>
                   <option>ملغي</option>
                 </select>
+                </label>
 
-                <select
+                <label className="flex flex-col gap-1.5">
+                  <span className="text-xs font-bold text-white">فلترة حسب عدد أفراد الأسرة</span>
+                  <select
                   value={filters.family}
                   onChange={(e) => {
                     setCurrentPage(1);
@@ -517,8 +525,9 @@ const AdminBeneficiaries = () => {
                   <option>4-6</option>
                   <option>7+</option>
                 </select>
+                </label>
 
-                <button className="bg-white text-[#005F54] rounded-xl font-bold">
+                <button className="bg-white text-[#005c4b] rounded-xl font-bold">
                   تطبيق الفلاتر
                 </button>
 
@@ -532,7 +541,7 @@ const AdminBeneficiaries = () => {
               <table className="w-full text-right text-sm">
 
                 <thead>
-                  <tr className="bg-[#005F54] text-white">
+                  <tr className="bg-[#005c4b] text-white">
 
                     <th className="p-4">
                       اسم المستفيد
@@ -708,7 +717,7 @@ const AdminBeneficiaries = () => {
                       className={`px-3 py-1 rounded transition ${
                         currentPage ===
                         index + 1
-                          ? 'bg-[#005F54] text-white'
+                          ? 'bg-[#005c4b] text-white'
                           : 'hover:bg-gray-100'
                       }`}
                     >
@@ -740,7 +749,7 @@ const AdminBeneficiaries = () => {
 
           <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
 
-            <div className="bg-[#005F54] text-white p-4 font-bold">
+            <div className="bg-[#005c4b] text-white p-4 font-bold">
               الصلاحيات للمستفيدين
             </div>
 
@@ -800,7 +809,7 @@ const AdminBeneficiaries = () => {
 
         </main>
 
-        <footer className="bg-[#005F54] text-white py-2 text-center text-sm">
+        <footer className="bg-[#005c4b] text-white py-2 text-center text-sm">
           بياناتك مشفرة ومحمية بالكامل،
           نحن نلتزم بأعلى مراحل معايير
           الخصوصية

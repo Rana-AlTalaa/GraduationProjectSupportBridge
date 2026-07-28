@@ -2,18 +2,22 @@
 
 namespace Tests\Feature;
 
+use App\Mail\OtpCodeMail;
 use App\Models\Institution;
 use App\Models\Representative;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class AuthOtpTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_representative_demo_otp_login_returns_session(): void
+    public function test_otp_is_emailed_and_can_only_be_used_once(): void
     {
+        Mail::fake();
+
         $institution = Institution::create([
             'name' => 'Support Association',
             'license_number' => 'LIC-OTP',
@@ -40,20 +44,37 @@ class AuthOtpTest extends TestCase
             'status' => 'available',
         ]);
 
-        $response = $this->postJson('/api/auth/verify-otp', [
+        $this->postJson('/api/auth/resend-otp', [
             'email' => 'representative@example.test',
-            'otp' => '12345',
-            'purpose' => 'login',
-        ]);
+        ])->assertOk()->assertJsonMissingPath('demo_otp');
 
-        $response
+        $code = null;
+        Mail::assertSent(OtpCodeMail::class, function (OtpCodeMail $mail) use (&$code): bool {
+            $code = $mail->code;
+
+            return $mail->hasTo('representative@example.test');
+        });
+
+        $this->postJson('/api/auth/verify-otp', [
+            'email' => 'representative@example.test',
+            'otp' => $code,
+            'purpose' => 'login',
+        ])
             ->assertOk()
             ->assertJsonPath('user.role', User::ROLE_REPRESENTATIVE)
             ->assertJsonStructure(['token']);
+
+        $this->postJson('/api/auth/verify-otp', [
+            'email' => 'representative@example.test',
+            'otp' => $code,
+            'purpose' => 'login',
+        ])->assertStatus(410);
     }
 
-    public function test_yousef_has_custom_demo_otp_code(): void
+    public function test_resend_does_not_expose_the_otp_in_the_response(): void
     {
+        Mail::fake();
+
         $institution = Institution::create([
             'name' => 'Alliance Association',
             'license_number' => 'LIC-OTP-YOUSEF',
@@ -84,21 +105,15 @@ class AuthOtpTest extends TestCase
             'email' => 'yousefelhabil@gmail.com',
             'otp' => '12345',
             'purpose' => 'login',
-        ])->assertUnauthorized();
-
-        $this->postJson('/api/auth/verify-otp', [
-            'email' => 'yousefelhabil@gmail.com',
-            'otp' => '11111',
-            'purpose' => 'login',
-        ])
-            ->assertOk()
-            ->assertJsonPath('user.email', 'yousefelhabil@gmail.com')
-            ->assertJsonStructure(['token']);
+        ])->assertStatus(410);
 
         $this->postJson('/api/auth/resend-otp', [
             'email' => 'yousefelhabil@gmail.com',
         ])
             ->assertOk()
-            ->assertJsonPath('demo_otp', '11111');
+            ->assertJsonMissingPath('demo_otp');
+
+        Mail::assertSent(OtpCodeMail::class, fn (OtpCodeMail $mail): bool => $mail->hasTo('yousefelhabil@gmail.com') && preg_match('/^\d{5}$/', $mail->code) === 1
+        );
     }
 }

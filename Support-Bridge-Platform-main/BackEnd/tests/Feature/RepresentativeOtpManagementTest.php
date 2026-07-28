@@ -2,10 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Mail\OtpCodeMail;
 use App\Models\Institution;
 use App\Models\Representative;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
@@ -13,8 +15,10 @@ class RepresentativeOtpManagementTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_institution_admin_can_assign_otp_to_own_representative_and_it_is_used_for_login(): void
+    public function test_institution_admin_can_manage_representative_and_login_uses_emailed_otp(): void
     {
+        Mail::fake();
+
         $institution = Institution::create([
             'name' => 'Support Association',
             'license_number' => 'LIC-OTP-MGMT',
@@ -59,21 +63,22 @@ class RepresentativeOtpManagementTest extends TestCase
             ->assertJsonPath('otp_code', '24680')
             ->assertJsonPath('has_custom_otp', true);
 
-        $this->postJson('/api/auth/verify-otp', [
-            'email' => 'representative@example.test',
-            'otp' => '12345',
-            'purpose' => 'login',
-        ])->assertUnauthorized();
-
         $this->postJson('/api/auth/resend-otp', [
             'email' => 'representative@example.test',
         ])
             ->assertOk()
-            ->assertJsonPath('demo_otp', '24680');
+            ->assertJsonMissingPath('demo_otp');
+
+        $code = null;
+        Mail::assertSent(OtpCodeMail::class, function (OtpCodeMail $mail) use (&$code): bool {
+            $code = $mail->code;
+
+            return $mail->hasTo('representative@example.test');
+        });
 
         $this->postJson('/api/auth/verify-otp', [
             'email' => 'representative@example.test',
-            'otp' => '24680',
+            'otp' => $code,
             'purpose' => 'login',
         ])
             ->assertOk()

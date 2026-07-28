@@ -7,7 +7,7 @@ import api from '../../../lib/api';
 const DetailItem = ({ label, value }) => (
   <div className="rounded-xl bg-white/70 border border-white p-4">
     <p className="text-xs text-gray-500 mb-1">{label}</p>
-    <p className="text-base font-bold text-[#005E54]">{value || 'غير متوفر'}</p>
+    <p className="text-base font-bold text-[#005c4b]">{value || 'غير متوفر'}</p>
   </div>
 );
 
@@ -43,7 +43,7 @@ const FamilyMemberDetails = () => {
 
   if (loading) {
     return (
-      <div className="h-full flex items-center justify-center text-[#005E54] text-xl font-bold" dir="rtl">
+      <div className="h-full flex items-center justify-center text-[#005c4b] text-xl font-bold" dir="rtl">
         جاري تحميل بيانات الفرد...
       </div>
     );
@@ -53,11 +53,11 @@ const FamilyMemberDetails = () => {
     return (
       <div className="h-full bg-gray-50 flex items-center justify-center p-6" dir="rtl">
         <div className="bg-white rounded-2xl shadow-md p-8 text-center max-w-md w-full">
-          <h1 className="text-2xl font-bold text-[#005E54] mb-3">الفرد غير موجود</h1>
+          <h1 className="text-2xl font-bold text-[#005c4b] mb-3">الفرد غير موجود</h1>
           <p className="text-gray-500 mb-6">تعذر العثور على بيانات هذا الفرد ضمن الأسرة.</p>
           <button
             onClick={() => navigate('/beneficiary/family-members')}
-            className="bg-[#005E54] text-white px-6 py-3 rounded-xl font-bold"
+            className="bg-[#005c4b] text-white px-6 py-3 rounded-xl font-bold"
           >
             العودة لأفراد الأسرة
           </button>
@@ -68,7 +68,7 @@ const FamilyMemberDetails = () => {
 
   return (
     <div className="h-full bg-gray-50 overflow-y-auto" dir="rtl">
-      <div className="bg-[#005E54] text-white px-6 py-8 text-center">
+      <div className="bg-[#005c4b] text-white px-6 py-8 text-center">
         <div className="max-w-4xl mx-auto flex items-center justify-between gap-4">
           <button
             onClick={() => navigate('/beneficiary/family-members')}

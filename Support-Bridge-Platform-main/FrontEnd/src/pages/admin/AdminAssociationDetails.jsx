@@ -199,7 +199,7 @@ const AdminAssociationDetails = () => {
                         }`}
                       >
                         <div className="text-right">
-                          <p className="text-[17px] font-bold text-[#00695C]">
+                          <p className="text-[17px] font-bold text-[#005c4b]">
                             {item.title}
                           </p>
                           <p className="text-[13px] text-[#8A8A8A]">
@@ -252,7 +252,7 @@ const AdminAssociationDetails = () => {
                               href={document.file_url}
                               target="_blank"
                               rel="noreferrer"
-                              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#DCE8E5] text-[#00695C] transition hover:bg-[#cfe0dc]"
+                              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#DCE8E5] text-[#005c4b] transition hover:bg-[#cfe0dc]"
                               title="فتح المستند"
                             >
                               {document.is_image ? <ImageIcon size={18} /> : <FileText size={18} />}
@@ -325,7 +325,7 @@ const AdminAssociationDetails = () => {
                             <p className="text-[11px] text-[#8A8A8A]">
                               تاريخ الانضمام: {delegate.date}
                             </p>
-                            <p className="my-0.5 text-[16px] font-bold text-[#00695C]">
+                            <p className="my-0.5 text-[16px] font-bold text-[#005c4b]">
                               {delegate.name}
                             </p>
                             <p className="text-[12px] text-[#8A8A8A]">
@@ -362,7 +362,7 @@ const AdminAssociationDetails = () => {
                     href={item.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="block rounded-2xl border border-[#D5D5D5] bg-[#F7FAF9] overflow-hidden hover:border-[#00695C] transition"
+                    className="block rounded-2xl border border-[#D5D5D5] bg-[#F7FAF9] overflow-hidden hover:border-[#005c4b] transition"
                   >
                     <div className="aspect-[4/3] bg-white">
                       <img
@@ -372,7 +372,7 @@ const AdminAssociationDetails = () => {
                       />
                     </div>
 
-                    <div className="px-4 py-3 text-right font-bold text-[#00695C]">
+                    <div className="px-4 py-3 text-right font-bold text-[#005c4b]">
                       {item.label}
                     </div>
                   </a>
@@ -389,7 +389,7 @@ const AdminAssociationDetails = () => {
 
         </main>
 
-        <footer className="bg-[#00695C] py-3 text-center text-[15px] text-white">
+        <footer className="bg-[#005c4b] py-3 text-center text-[15px] text-white">
           بياناتك مشفرة ومحمية بالكامل، نحن نلتزم بأعلى مراحل معايير الخصوصية
         </footer>
       </div>

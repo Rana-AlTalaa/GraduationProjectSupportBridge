@@ -274,12 +274,12 @@ const FeedbackPage = () => {
       <footer className="bg-white pt-8 md:pt-12 pb-6 px-4 md:px-6 lg:px-24 mt-8 md:mt-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 border-b border-gray-100 pb-8 md:pb-10">
           <div className="space-y-3 md:space-y-4">
-            <h3 className="text-[#22a699] font-bold text-base md:text-lg">منصة جسر الدعم</h3>
+            <h3 className="text-[#44b39d] font-bold text-base md:text-lg">منصة جسر الدعم</h3>
             <p className="text-gray-500 text-xs md:text-sm leading-relaxed">
               المنصة الرقمية الرائدة في المنطقة العربية لتوحيد جهود العمل الخيري وضمان وصول الأمانة إلى مستحقيها بأفضل السبل الممكنة.
             </p>
 
-            <div className="flex gap-4 text-[#22a699]">
+            <div className="flex gap-4 text-[#44b39d]">
               <button type="button"><Share2 size={18} /></button>
               <button type="button"><Mail size={18} /></button>
               <button type="button"><Phone size={18} /></button>
@@ -287,16 +287,16 @@ const FeedbackPage = () => {
           </div>
 
           <div className="space-y-3 md:space-y-4">
-            <h3 className="text-[#22a699] font-bold text-base md:text-lg">روابط سريعة</h3>
+            <h3 className="text-[#44b39d] font-bold text-base md:text-lg">روابط سريعة</h3>
             <ul className="text-gray-600 space-y-2 text-xs md:text-sm">
-              <li className="hover:text-[#22a699] cursor-pointer">مزايا المنصة</li>
-              <li className="hover:text-[#22a699] cursor-pointer">الأسئلة الشائعة</li>
-              <li className="hover:text-[#22a699] cursor-pointer">تسجيل الدخول</li>
+              <li className="hover:text-[#44b39d] cursor-pointer">مزايا المنصة</li>
+              <li className="hover:text-[#44b39d] cursor-pointer">الأسئلة الشائعة</li>
+              <li className="hover:text-[#44b39d] cursor-pointer">تسجيل الدخول</li>
             </ul>
           </div>
 
           <div className="space-y-3 md:space-y-4">
-            <h3 className="text-[#22a699] font-bold text-base md:text-lg">تواصل معنا</h3>
+            <h3 className="text-[#44b39d] font-bold text-base md:text-lg">تواصل معنا</h3>
             <ul className="text-gray-600 space-y-2 md:space-y-3 text-xs md:text-sm">
               <li className="flex items-center gap-2">
                 <MapPin size={14} className="text-gray-400 flex-shrink-0" />

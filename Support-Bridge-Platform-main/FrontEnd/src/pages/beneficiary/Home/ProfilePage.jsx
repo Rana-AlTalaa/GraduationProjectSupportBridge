@@ -220,14 +220,14 @@ const ProfilePage = () => {
 
           <button
             onClick={() => navigate('/beneficiary/profile')}
-            className="flex-1 py-3 md:py-4 text-gray-500 font-bold text-base md:text-lg hover:text-[#005E54] border-b-4 border-[#005E54] cursor-pointer"
+            className="flex-1 py-3 md:py-4 text-gray-500 font-bold text-base md:text-lg hover:text-[#005c4b] border-b-4 border-[#005c4b] cursor-pointer"
           >
             البيانات الشخصية
           </button>
 
           <button
             onClick={() => navigate('/beneficiary/family-members')}
-            className="flex-1 py-3 md:py-4 text-[#005E54] font-bold text-base md:text-lg cursor-pointer"
+            className="flex-1 py-3 md:py-4 text-[#005c4b] font-bold text-base md:text-lg cursor-pointer"
           >
             أفراد الأسرة
           </button>

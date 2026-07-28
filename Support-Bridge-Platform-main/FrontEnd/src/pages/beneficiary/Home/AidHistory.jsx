@@ -279,7 +279,7 @@ const AidHistory = () => {
         <div className="bg-[#066b5b] rounded-[28px] p-6 shadow-md">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
             <div className="flex flex-col gap-2">
-              <label className="text-white text-sm font-medium pr-1">الحالة</label>
+              <label className="text-white text-sm font-medium pr-1">فلترة حسب حالة الاستلام</label>
               <div className="relative">
                 <select
                   value={status}
@@ -299,7 +299,7 @@ const AidHistory = () => {
             </div>
 
             <div className="flex flex-col gap-2">
-              <label className="text-white text-sm font-medium pr-1">نوع المساعدة</label>
+              <label className="text-white text-sm font-medium pr-1">فلترة حسب نوع المساعدة</label>
               <div className="relative">
                 <select
                   value={aidType}
@@ -321,7 +321,7 @@ const AidHistory = () => {
             </div>
 
             <div className="flex flex-col gap-2">
-              <label className="text-white text-sm font-medium pr-1">بحث</label>
+              <label className="text-white text-sm font-medium pr-1">البحث حسب المساعدة أو الجهة</label>
               <div className="relative">
                 <Search
                   size={18}

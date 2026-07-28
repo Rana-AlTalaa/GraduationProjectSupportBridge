@@ -16,7 +16,7 @@ const InputField = ({ label, value }) => (
 
       <div className="absolute left-3 top-1/2 -translate-y-1/2">
 
-        <Pencil className="w-4 h-4 text-[#5e7a76] cursor-pointer hover:text-[#2eb09c] transition-colors" />
+        <Pencil className="w-4 h-4 text-[#5e7a76] cursor-pointer hover:text-[#44b39d] transition-colors" />
 
       </div>
 
@@ -112,7 +112,7 @@ const DelegateProfile = () => {
               {profile.fullName?.charAt(0) || '؟'}
             </div>
           )}
-          <label className="absolute bottom-1 left-1 bg-[#2eb09c] p-1.5 rounded-full cursor-pointer">
+          <label className="absolute bottom-1 left-1 bg-[#44b39d] p-1.5 rounded-full cursor-pointer">
             <Camera size={14} />
             <input
               type="file"
@@ -148,7 +148,7 @@ const DelegateProfile = () => {
 
           <button
             onClick={() => navigate("/delegate/profile")}
-            className="py-4 text-[#005c4b] font-bold border-b-4 border-[#2eb09c] relative -bottom-[2px] cursor-pointer"
+            className="py-4 text-[#005c4b] font-bold border-b-4 border-[#44b39d] relative -bottom-[2px] cursor-pointer"
           >
             البيانات الشخصية
           </button>
@@ -207,13 +207,13 @@ const DelegateProfile = () => {
         {/* Buttons */}
         <div className="flex gap-4 mt-10 w-full max-w-lg">
 
-          <button className="flex-1 bg-[#2eb09c] hover:bg-[#259181] text-white py-3 rounded-xl font-bold shadow-md transition-all">
+          <button className="flex-1 bg-[#44b39d] hover:bg-[#259181] text-white py-3 rounded-xl font-bold shadow-md transition-all">
 
             حفظ التغييرات
 
           </button>
 
-          <button className="flex-1 border-2 border-[#2eb09c] text-[#2eb09c] hover:bg-[#2eb09c]/10 py-3 rounded-xl font-bold transition-all">
+          <button className="flex-1 border-2 border-[#44b39d] text-[#44b39d] hover:bg-[#44b39d]/10 py-3 rounded-xl font-bold transition-all">
 
             إلغاء
 

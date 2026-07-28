@@ -440,7 +440,7 @@ const AdminASO = () => {
 
             <button
               onClick={openCreateModal}
-              className="flex items-center gap-2 bg-[#005F54] hover:bg-[#004d44] text-white px-5 py-2 rounded-xl text-sm font-bold transition"
+              className="flex items-center gap-2 bg-[#005c4b] hover:bg-[#01463a] text-white px-5 py-2 rounded-xl text-sm font-bold transition"
             >
               <Plus size={16} />
               إضافة مؤسسة
@@ -535,9 +535,11 @@ const AdminASO = () => {
 
             {showFilter && (
 
-              <div className="bg-[#005F54] p-4 grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div className="bg-[#005c4b] p-4 grid grid-cols-1 md:grid-cols-4 gap-4">
 
-                <select
+                <label className="flex flex-col gap-1.5">
+                  <span className="text-xs font-bold text-white">فلترة حسب الحالة</span>
+                  <select
                   value={filters.status}
                   onChange={(e) => {
                     setCurrentPage(1);
@@ -554,8 +556,11 @@ const AdminASO = () => {
                           <option>جاري</option>
                           <option>ملغي</option>
                 </select>
+                </label>
 
-                <select
+                <label className="flex flex-col gap-1.5">
+                  <span className="text-xs font-bold text-white">فلترة حسب المنطقة</span>
+                  <select
                   value={filters.region}
                   onChange={(e) => {
                     setCurrentPage(1);
@@ -572,8 +577,11 @@ const AdminASO = () => {
                     <option key={region}>{region}</option>
                   ))}
                 </select>
+                </label>
 
-                <select
+                <label className="flex flex-col gap-1.5">
+                  <span className="text-xs font-bold text-white">فلترة حسب عدد المشاريع</span>
+                  <select
                   value={filters.projects}
                   onChange={(e) => {
                     setCurrentPage(1);
@@ -590,8 +598,9 @@ const AdminASO = () => {
                   <option>4-6</option>
                   <option>7+</option>
                 </select>
+                </label>
 
-                <button className="bg-white text-[#005F54] rounded-xl font-bold">
+                <button className="bg-white text-[#005c4b] rounded-xl font-bold">
                   تطبيق الفلاتر
                 </button>
 
@@ -607,7 +616,7 @@ const AdminASO = () => {
 
                 <thead>
 
-                  <tr className="bg-[#005F54] text-white">
+                  <tr className="bg-[#005c4b] text-white">
 
                     <th className="p-4">
                       اسم المؤسسة
@@ -802,7 +811,7 @@ const AdminASO = () => {
                       className={`px-3 py-1 rounded transition ${
                         currentPage ===
                         index + 1
-                          ? 'bg-[#005F54] text-white'
+                          ? 'bg-[#005c4b] text-white'
                           : 'hover:bg-gray-100'
                       }`}
                     >
@@ -834,7 +843,7 @@ const AdminASO = () => {
 
           <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
 
-            <div className="bg-[#005F54] text-white p-4 font-bold">
+            <div className="bg-[#005c4b] text-white p-4 font-bold">
               الصلاحيات للمؤسسات
             </div>
 
@@ -896,7 +905,7 @@ const AdminASO = () => {
 
         </main>
 
-        <footer className="bg-[#005F54] text-white py-2 text-center text-sm">
+        <footer className="bg-[#005c4b] text-white py-2 text-center text-sm">
           بياناتك مشفرة ومحمية بالكامل،
           نحن نلتزم بأعلى مراحل معايير الخصوصية
         </footer>

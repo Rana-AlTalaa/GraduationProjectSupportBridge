@@ -228,7 +228,7 @@ const FamilyRegistration = () => {
       nextErrors.nationalId = 'رقم الهوية يجب أن يتكون من ٩ أرقام';
     }
 
-    if (!/^\S+@\S+\.\S+$/.test(formData.email)) {
+    if (formData.email && !/^\S+@\S+\.\S+$/.test(formData.email)) {
       nextErrors.email = 'أدخل بريدًا إلكترونيًا صحيحًا';
     }
 
@@ -253,13 +253,16 @@ const FamilyRegistration = () => {
       nextErrors.birthDate = 'تاريخ الميلاد غير صحيح';
     }
 
-    if (!phonePattern.test(formData.phone)) {
+    if (formData.phone && !phonePattern.test(formData.phone)) {
       nextErrors.phone = 'رقم الجوال غير صحيح';
     }
 
     if (
       formData.alternativePhone &&
-      (!phonePattern.test(formData.alternativePhone) || formData.alternativePhone === formData.phone)
+      (
+        !phonePattern.test(formData.alternativePhone)
+        || (formData.phone && formData.alternativePhone === formData.phone)
+      )
     ) {
       nextErrors.alternativePhone = 'رقم الجوال البديل غير صحيح';
     }
@@ -314,10 +317,10 @@ const FamilyRegistration = () => {
       formData.familyName,
     ].filter(Boolean).join(' '),
     national_id: formData.nationalId,
-    email: formData.email,
+    email: formData.email.trim() || null,
     gender: formData.gender,
     date_of_birth: formData.birthDate,
-    phone: formData.phone,
+    phone: formData.phone.trim() || null,
     alternative_phone: formData.alternativePhone || null,
     relation: formData.relationship,
     has_chronic_disease: formData.hasChronicDisease === 'yes',
@@ -516,7 +519,7 @@ const FamilyRegistration = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-[#005E54] text-xl font-bold" dir="rtl">
+      <div className="min-h-screen flex items-center justify-center text-[#005c4b] text-xl font-bold" dir="rtl">
         جاري تحميل بيانات الفرد...
       </div>
     );
@@ -526,7 +529,7 @@ const FamilyRegistration = () => {
     <div className="bg-[#f1f5f4] min-h-screen flex flex-col" dir="rtl">
 
       {/* Header */}
-      <div className="bg-[#005f52] text-white py-10 px-4 text-center">
+      <div className="bg-[#005c4b] text-white py-10 px-4 text-center">
 
         <h1 className="text-3xl font-bold mb-2">
           {memberId ? 'تعديل بيانات الفرد' : 'تسجيل أفراد الأسرة'}
@@ -562,7 +565,7 @@ const FamilyRegistration = () => {
             <div className={`mx-6 mt-5 rounded-xl px-4 py-3 text-sm text-right ${
               createBlocked
                 ? 'border border-amber-200 bg-amber-50 text-amber-800'
-                : 'border border-[#A8D1CD] bg-[#E6F2F1] text-[#005E54]'
+                : 'border border-[#A8D1CD] bg-[#E6F2F1] text-[#005c4b]'
             }`}>
               {`عدد الأسرة الكلي: ${familySummary.declared_family_size}. تمت إضافة ${familySummary.registered_family_members_count} من أصل ${familySummary.allowed_additional_members} أفراد إضافيين. المتبقي ${familySummary.remaining_member_slots}.`}
             </div>
@@ -598,7 +601,7 @@ const FamilyRegistration = () => {
               <div>
 
                 <label className="block text-sm mb-2 text-right">
-                  الإيميل
+                  الإيميل <span className="text-gray-500">(اختياري)</span>
                 </label>
 
                 <input
@@ -728,7 +731,7 @@ const FamilyRegistration = () => {
               <div>
 
                 <label className="block text-sm mb-2 text-right">
-                  رقم الجوال
+                  رقم الجوال <span className="text-gray-500">(اختياري)</span>
                 </label>
 
                 <input

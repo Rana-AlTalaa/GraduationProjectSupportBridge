@@ -26,7 +26,7 @@ const ProjectCard = ({ title, date, status, progress }) => (
 
       <div className="mt-2 flex items-center gap-3">
 
-        <span className="text-[#2eb09c] font-bold text-xs whitespace-nowrap">
+        <span className="text-[#44b39d] font-bold text-xs whitespace-nowrap">
           {status}
         </span>
 
@@ -135,7 +135,7 @@ const InstitutionDashboard = () => {
 
               <button
                 onClick={() => navigate('/delegate/notifications')}
-                className="bg-[#2eb09c] hover:bg-[#259181] text-white px-5 py-1.5 rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer"
+                className="bg-[#44b39d] hover:bg-[#259181] text-white px-5 py-1.5 rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer"
               >
                 مراسلة
               </button>

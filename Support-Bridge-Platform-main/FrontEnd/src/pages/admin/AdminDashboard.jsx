@@ -377,16 +377,16 @@ const AdminDashboard = () => {
 
   return (
     <div
-      className="flex h-screen bg-[#e8eeec] font-sans"
+      className="flex h-screen bg-[#f3f7fc] font-sans"
       dir="rtl"
     >
       <AdminSidebar />
 
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
 
-        <AdminTopNav />
+        <AdminTopNav theme="blue" />
 
-        <main className="flex-1 overflow-y-auto p-6 space-y-6">
+        <main className="flex-1 space-y-6 overflow-x-hidden overflow-y-auto p-3 sm:p-4 lg:p-6">
           {error && (
             <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
               {error}
@@ -433,15 +433,15 @@ const AdminDashboard = () => {
 
             {/* BAR CHART */}
 
-            <div className="lg:col-span-2 bg-[#dde6e3] rounded-2xl shadow-sm overflow-hidden">
+            <div className="lg:col-span-2 overflow-hidden rounded-2xl border border-[#d9e7f5] bg-white shadow-sm">
 
-              <div className="p-4 flex justify-between items-center text-[#1a3a34] font-bold">
+              <div className="p-4 flex justify-between items-center text-[#143a5c] font-bold">
 
                 <span>
                   إحصائيات المستفيدين
                 </span>
 
-                <span className="text-[10px] bg-[#4e9688] text-white px-3 py-1 rounded-full">
+                <span className="text-[10px] bg-[#0875d1] text-white px-3 py-1 rounded-full">
                   6 أشهر السابقة
                 </span>
 
@@ -469,8 +469,8 @@ const AdminDashboard = () => {
                           key={i}
                           fill={
                             entry.value >= 700
-                              ? "#2d6b5e"
-                              : "#a8c5be"
+                              ? "#0875d1"
+                              : "#9cc7ed"
                           }
                         />
                       ))}
@@ -490,9 +490,9 @@ const AdminDashboard = () => {
 
               {/* ACTIVITIES */}
 
-              <div className="bg-[#dde6e3] rounded-2xl shadow-sm overflow-hidden">
+              <div className="overflow-hidden rounded-2xl border border-[#d9e7f5] bg-white shadow-sm">
 
-                <div className="p-4 font-bold text-[#1a3a34]">
+                <div className="p-4 font-bold text-[#143a5c]">
                   النشاطات الأخيرة
                 </div>
 
@@ -527,9 +527,9 @@ const AdminDashboard = () => {
 
               {/* LINE CHART */}
 
-              <div className="bg-[#dde6e3] rounded-2xl shadow-sm overflow-hidden">
+              <div className="overflow-hidden rounded-2xl border border-[#d9e7f5] bg-white shadow-sm">
 
-                <div className="p-4 font-bold text-[#1a3a34]">
+                <div className="p-4 font-bold text-[#143a5c]">
                   نشاط المتصفح
                 </div>
 
@@ -551,7 +551,7 @@ const AdminDashboard = () => {
                       <Line
                         type="monotone"
                         dataKey="value"
-                        stroke="#2d6b5e"
+                        stroke="#0875d1"
                         strokeWidth={2}
                         dot={false}
                       />
@@ -572,11 +572,11 @@ const AdminDashboard = () => {
               TABLE
           ========================= */}
 
-          <div className="bg-[#dde6e3] rounded-2xl shadow-sm overflow-hidden">
+          <div className="overflow-hidden rounded-2xl border border-[#d9e7f5] bg-white shadow-sm">
 
             {/* HEADER */}
 
-            <div className="p-4 flex justify-between items-center text-[#1a3a34] font-bold">
+            <div className="p-4 flex justify-between items-center text-[#143a5c] font-bold">
 
               <span>
                 طلبات الانضمام للمنصة
@@ -585,7 +585,7 @@ const AdminDashboard = () => {
               <div className="flex items-center gap-2">
                 <button
                   onClick={openCreateModal}
-                  className="flex items-center gap-1 rounded-lg bg-[#2d6b5e] px-3 py-2 text-xs font-bold text-white"
+                  className="flex items-center gap-1 rounded-lg bg-[#0b4f86] px-3 py-2 text-xs font-bold text-white"
                 >
                   <Plus size={16} />
                   إضافة طلب
@@ -600,7 +600,7 @@ const AdminDashboard = () => {
 
                 <button
                   onClick={() => navigate("/admin/rejected-requests")}
-                  className="flex items-center gap-1 rounded-lg border border-[#2d6b5e]/20 bg-white/60 px-3 py-2 text-xs font-bold text-[#1a3a34]"
+                  className="flex items-center gap-1 rounded-lg border border-[#0b4f86]/20 bg-white/60 px-3 py-2 text-xs font-bold text-[#143a5c]"
                 >
                   <XCircle size={16} />
                   الطلبات المرفوضة
@@ -613,9 +613,11 @@ const AdminDashboard = () => {
 
             {showFilter && (
 
-              <div className="bg-[#2d6b5e] p-4 flex flex-wrap gap-4 items-center">
+              <div className="bg-[#0b4f86] p-4 flex flex-wrap gap-4 items-center">
 
-                <select
+                <label className="flex flex-col gap-1.5">
+                  <span className="text-xs font-bold text-white">فلترة حسب نوع الطلب</span>
+                  <select
                   value={filters.type}
                   onChange={(e) =>
                     setFilters({
@@ -638,8 +640,11 @@ const AdminDashboard = () => {
                   </option>
 
                 </select>
+                </label>
 
-                <select
+                <label className="flex flex-col gap-1.5">
+                  <span className="text-xs font-bold text-white">فلترة حسب حالة الطلب</span>
+                  <select
                   value={filters.status}
                   onChange={(e) =>
                     setFilters({
@@ -666,10 +671,11 @@ const AdminDashboard = () => {
                   </option>
 
                 </select>
+                </label>
 
                 <button
                   onClick={applyFilters}
-                  className="bg-white text-[#2d6b5e] px-4 py-2 rounded-lg font-bold text-sm"
+                  className="bg-white text-[#0b4f86] px-4 py-2 rounded-lg font-bold text-sm"
                 >
                   تطبيق الفلاتر
                 </button>
@@ -686,7 +692,7 @@ const AdminDashboard = () => {
 
                 <thead>
 
-                  <tr className="text-[#1a3a34]">
+                  <tr className="text-[#143a5c]">
 
                     <th className="p-4">
                       رقم الطلب
@@ -725,7 +731,7 @@ const AdminDashboard = () => {
 
                     <tr
                       key={i}
-                      className="bg-white/40 hover:bg-[#d0dbd8] border-b"
+                      className="bg-white/40 hover:bg-[#eaf2fb] border-b"
                     >
 
                       <td className="p-4 font-mono">
@@ -820,7 +826,7 @@ const AdminDashboard = () => {
 
         </main>
 
-        <footer className="bg-[#2d6b5e] text-white text-center py-2 text-sm">
+        <footer className="bg-gradient-to-l from-[#061f3d] to-[#0875d1] py-2 text-center text-sm text-white">
           بياناتك مشفرة ومحمية بالكامل
         </footer>
 

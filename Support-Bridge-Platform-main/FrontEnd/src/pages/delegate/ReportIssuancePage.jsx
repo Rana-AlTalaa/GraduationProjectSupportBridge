@@ -68,7 +68,7 @@ const ReportIssuancePage = () => {
         <div className="flex justify-end mb-3 md:mb-4">
           <button
             onClick={handleSend}
-            className="bg-[#2eb09c] hover:bg-[#259181] text-white px-4 md:px-6 py-2 rounded-lg text-xs md:text-sm font-medium transition-all shadow-md cursor-pointer"
+            className="bg-[#44b39d] hover:bg-[#259181] text-white px-4 md:px-6 py-2 rounded-lg text-xs md:text-sm font-medium transition-all shadow-md cursor-pointer"
           >
             إرسال تقرير للمؤسسة
           </button>
@@ -84,7 +84,7 @@ const ReportIssuancePage = () => {
               type="text"
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              className="w-full md:w-1/2 bg-transparent border-2 border-[#9db3b1] rounded-xl px-4 py-2.5 md:py-3 text-sm md:text-base focus:outline-none focus:border-[#2eb09c] transition-all"
+              className="w-full md:w-1/2 bg-transparent border-2 border-[#9db3b1] rounded-xl px-4 py-2.5 md:py-3 text-sm md:text-base focus:outline-none focus:border-[#44b39d] transition-all"
             />
           </div>
 
@@ -96,7 +96,7 @@ const ReportIssuancePage = () => {
               rows="5"
               value={details}
               onChange={(e) => setDetails(e.target.value)}
-              className="w-full bg-transparent border-2 border-[#9db3b1] rounded-2xl px-4 py-3 text-sm md:text-base focus:outline-none focus:border-[#2eb09c] transition-all resize-none"
+              className="w-full bg-transparent border-2 border-[#9db3b1] rounded-2xl px-4 py-3 text-sm md:text-base focus:outline-none focus:border-[#44b39d] transition-all resize-none"
             />
           </div>
 
@@ -112,11 +112,11 @@ const ReportIssuancePage = () => {
             />
 
             <div className="bg-white/70 p-4 rounded-2xl shadow-inner mb-5">
-              <FilePlus className="w-14 h-14 md:w-16 md:h-16 text-[#005f52]" strokeWidth={1.5} />
+              <FilePlus className="w-14 h-14 md:w-16 md:h-16 text-[#005c4b]" strokeWidth={1.5} />
             </div>
 
-            <h2 className="text-[#005f52] text-xl md:text-2xl font-bold mb-2">اسحب وأفلت ملفاتك هنا</h2>
-            <p className="text-[#005f52] mb-5 text-lg">أو</p>
+            <h2 className="text-[#005c4b] text-xl md:text-2xl font-bold mb-2">اسحب وأفلت ملفاتك هنا</h2>
+            <p className="text-[#005c4b] mb-5 text-lg">أو</p>
 
             <button
               onClick={() => fileInputRef.current.click()}
@@ -129,7 +129,7 @@ const ReportIssuancePage = () => {
               <div className="w-full mt-8 space-y-5 max-w-md">
                 {files.map((file) => (
                   <div key={file.id} className="bg-white/60 rounded-xl p-4 shadow-sm">
-                    <div className="flex justify-between items-center mb-2 text-sm font-bold text-[#005f52]">
+                    <div className="flex justify-between items-center mb-2 text-sm font-bold text-[#005c4b]">
                       <span>{file.progress}%</span>
                       <span className="truncate max-w-[220px]">
                         {file.uploaded ? 'تم رفع:' : 'جاري رفع:'} {file.name}
@@ -137,7 +137,7 @@ const ReportIssuancePage = () => {
                     </div>
                     <div className="w-full bg-gray-300 rounded-full h-3 overflow-hidden">
                       <div
-                        className="bg-[#005f52] h-full rounded-full transition-all duration-300"
+                        className="bg-[#005c4b] h-full rounded-full transition-all duration-300"
                         style={{ width: `${file.progress}%` }}
                       />
                     </div>

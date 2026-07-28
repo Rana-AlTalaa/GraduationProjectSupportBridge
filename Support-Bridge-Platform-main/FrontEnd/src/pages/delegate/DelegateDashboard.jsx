@@ -134,7 +134,7 @@ const openBeneficiaryScanner = (beneficiary, event) => {
   return (
     <div className="min-h-screen bg-gray-100 font-sans text-right flex flex-col" dir="rtl">
 
-      <header className="flex justify-between bg-[#005f52] items-center px-4 py-3 md:px-8 md:py-4 lg:px-16 lg:py-4" dir="ltr">
+      <header className="flex justify-between bg-[#005c4b] items-center px-4 py-3 md:px-8 md:py-4 lg:px-16 lg:py-4" dir="ltr">
         <div className="flex gap-3 md:gap-4 items-center text-[#f4f4f4]">
           <button onClick={() => navigate(-1)} className="hover:opacity-70 transition-opacity cursor-pointer">
             <ArrowLeft size={22} className="md:w-6 md:h-6 lg:w-7 lg:h-7" />
@@ -160,8 +160,8 @@ const openBeneficiaryScanner = (beneficiary, event) => {
         </div>
         <div className="flex items-center gap-2">
           <span className="text-base md:text-lg lg:text-xl font-bold text-[#f9f9f9]">الصفحة الرئيسية</span>
-          <div className="w-8 h-8 md:w-9 md:h-9 lg:w-10 lg:h-10 overflow-hidden">
-            <img src={logo} alt="Support Bridge Platform" className="w-full h-full object-cover" />
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-black/5 md:h-12 md:w-12">
+            <img src={logo} alt="Support Bridge Platform" className="h-full w-full object-contain" />
           </div>
         </div>
       </header>
@@ -253,7 +253,7 @@ const openBeneficiaryScanner = (beneficiary, event) => {
         {/* Filter Row */}
         <div className="bg-[#066457] rounded-2xl p-4 flex items-center gap-4 mb-8">
           <div className="flex-1 flex flex-col gap-1">
-            <label className="text-white text-xs text-right">رقم الهوية</label>
+            <label className="text-white text-xs text-right">فلترة حسب رقم الهوية</label>
             <input
               type="number"
               value={idFilter}
@@ -262,7 +262,7 @@ const openBeneficiaryScanner = (beneficiary, event) => {
             />
           </div>
           <div className="flex-1 flex flex-col gap-1">
-            <label className="text-white text-xs text-right">المنطقة الجغرافية</label>
+            <label className="text-white text-xs text-right">فلترة حسب المنطقة الجغرافية</label>
             <div className="relative">
               <select
                 value={areaFilter}
@@ -279,7 +279,7 @@ const openBeneficiaryScanner = (beneficiary, event) => {
             </div>
           </div>
           <div className="flex-1 flex flex-col gap-1">
-            <label className="text-white text-xs text-right">عدد أفراد الأسرة</label>
+            <label className="text-white text-xs text-right">فلترة حسب عدد أفراد الأسرة</label>
             <div className="relative">
               <select
                 value={familyFilter}
@@ -485,7 +485,7 @@ const openBeneficiaryScanner = (beneficiary, event) => {
 
       </main>
 
-      <footer className="bg-[#005f52] text-white py-3 md:py-4 text-center text-xs md:text-sm mt-auto">
+      <footer className="bg-[#005c4b] text-white py-3 md:py-4 text-center text-xs md:text-sm mt-auto">
         بياناتك مشفرة ومحمية بالكامل. نحن نلتزم بأعلى مراحل معايير الخصوصية
       </footer>
     </div>

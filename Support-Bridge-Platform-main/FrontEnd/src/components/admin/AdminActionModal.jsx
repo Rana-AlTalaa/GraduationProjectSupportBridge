@@ -23,9 +23,9 @@ const AdminActionModal = ({
     },
     primary: {
       icon: <CheckCircle2 size={22} />,
-      iconWrap: 'bg-[#E6F7F4] text-[#005F54] ring-[#c9ece6]',
-      title: 'text-[#005F54]',
-      confirm: 'bg-[#005F54] hover:bg-[#004d44] focus-visible:ring-[#005F54]',
+      iconWrap: 'bg-[#E6F7F4] text-[#005c4b] ring-[#c9ece6]',
+      title: 'text-[#005c4b]',
+      confirm: 'bg-[#005c4b] hover:bg-[#01463a] focus-visible:ring-[#005c4b]',
     },
   };
 

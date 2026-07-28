@@ -38,19 +38,19 @@ const Footer = () => {
   }, []);
 
   return (
-    <footer className="bg-white border-t pt-14 text-sm px-6" dir="rtl">
+    <footer className="border-t border-white/10 bg-gradient-to-br from-[#061f3d] via-[#0b4f86] to-[#0875d1] px-6 pt-14 text-sm text-white" dir="rtl">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 pb-12">
 
         <div className="flex flex-col items-end text-right">
-          <h4 className="text-[#005c4b] font-bold text-lg mb-4 w-full">
+          <h4 className="mb-4 w-full text-lg font-bold text-white">
             {footerData.platformName}
           </h4>
 
-          <p className="text-gray-600 text-sm leading-7 mb-6">
+          <p className="mb-6 text-sm leading-7 text-white/65">
             {footerData.description}
           </p>
 
-          <div className="flex gap-5 text-[#005c4b] justify-start w-full">
+          <div className="flex w-full justify-start gap-5 text-sky-100">
             <a href={footerData.socialLinks.facebook}>
               <Share2 size={20} />
             </a>
@@ -66,11 +66,11 @@ const Footer = () => {
         </div>
 
         <div className="flex flex-col items-center text-center">
-          <h4 className="text-[#005c4b] font-bold text-lg mb-4 w-full">
+          <h4 className="mb-4 w-full text-lg font-bold text-white">
             روابط سريعة
           </h4>
 
-          <ul className="space-y-3 text-gray-600 text-sm">
+          <ul className="space-y-3 text-sm text-white/65">
            <li 
   onClick={() => {
     navigate('/');
@@ -78,7 +78,7 @@ const Footer = () => {
       document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' });
     }, 100);
   }} 
-  className="hover:text-[#22a699] cursor-pointer">
+  className="cursor-pointer transition hover:text-white">
   مزايا المنصة
 </li>
 
@@ -91,14 +91,14 @@ const Footer = () => {
                     ?.scrollIntoView({ behavior: 'smooth' });
                 }, 100);
               }}
-              className="hover:text-[#22a699] cursor-pointer"
+              className="cursor-pointer transition hover:text-white"
             >
               الأسئلة الشائعة
             </li>
 
             <li
               onClick={() => navigate('/login')}
-              className="hover:text-[#22a699] cursor-pointer"
+              className="cursor-pointer transition hover:text-white"
             >
               تسجيل الدخول
             </li>
@@ -106,11 +106,11 @@ const Footer = () => {
         </div>
 
         <div className="flex flex-col items-start text-right">
-          <h4 className="text-[#005c4b] font-bold text-lg mb-4 w-full">
+          <h4 className="mb-4 w-full text-lg font-bold text-white">
             التواصل
           </h4>
 
-          <ul className="space-y-4 text-gray-600 text-sm">
+          <ul className="space-y-4 text-sm text-white/65">
 
             <li className="flex items-center gap-2">
               <MapPin size={16} />

@@ -85,7 +85,7 @@ const PasswordRecovery = () => {
         
         <div
           className="
-            bg-[#006053]
+            bg-[#005c4b]
             text-white
             p-10
             rounded-3xl
@@ -209,8 +209,8 @@ const PasswordRecovery = () => {
             onClick={handleSubmit}
             disabled={loading}
             className="
-              bg-[#129d89]
-              hover:bg-[#0f8a78]
+              bg-[#44b39d]
+              hover:bg-[#389482]
               disabled:opacity-50
               transition-all
               duration-300

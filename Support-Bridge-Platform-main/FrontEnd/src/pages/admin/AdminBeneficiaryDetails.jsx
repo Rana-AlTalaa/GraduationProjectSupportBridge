@@ -66,7 +66,7 @@ const AdminBeneficiaryDetails = () => {
 
   if (loading) {
     return (
-      <div className="h-screen flex items-center justify-center text-[#00695C] text-xl font-bold">
+      <div className="h-screen flex items-center justify-center text-[#005c4b] text-xl font-bold">
         جاري تحميل البيانات...
       </div>
     );
@@ -104,7 +104,7 @@ const AdminBeneficiaryDetails = () => {
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <span className="text-4xl font-bold text-[#00695C]">
+                <span className="text-4xl font-bold text-[#005c4b]">
                   {beneficiaryInitial}
                 </span>
               )}
@@ -156,7 +156,7 @@ const AdminBeneficiaryDetails = () => {
 
                     
                     <div className="text-right">
-                      <p className="font-bold text-[#00695C] text-[17px]">
+                      <p className="font-bold text-[#005c4b] text-[17px]">
                         {item.title}
                       </p>
 
@@ -216,7 +216,7 @@ const AdminBeneficiaryDetails = () => {
                       <span>{member.subRole}</span>
                     </div>
 
-                    <p className="font-bold text-[#00695C] text-[16px] text-right">
+                    <p className="font-bold text-[#005c4b] text-[16px] text-right">
                       {member.name}
                     </p>
 
@@ -242,7 +242,7 @@ const AdminBeneficiaryDetails = () => {
         </main>
 
         {/* Footer */}
-        <footer className="bg-[#00695C] text-white py-3 text-center text-[15px]">
+        <footer className="bg-[#005c4b] text-white py-3 text-center text-[15px]">
           بياناتك مشفرة ومحمية بالكامل، نحن نلتزم بأعلى مراحل معايير الخصوصية
         </footer>
 

@@ -315,11 +315,11 @@ const BeneficiaryHomePage = () => {
         <div className="flex items-center gap-2">
           <h1 className="text-xl font-bold">الصفحة الرئيسية</h1>
 
-          <div className="w-10 h-10 rounded-full overflow-hidden">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-black/5">
             <img
               src={logo}
               alt="logo"
-              className="w-full h-full object-cover"
+              className="h-full w-full object-contain"
             />
           </div>
         </div>
@@ -649,7 +649,7 @@ const BeneficiaryHomePage = () => {
         </section>
       </main>
 
-      <footer className="bg-[#005F54] text-white py-5 text-center text-sm">
+      <footer className="bg-[#005c4b] text-white py-5 text-center text-sm">
         بياناتك مشفرة ومحمية بالكامل، نحن نلتزم بأعلى مراحل معايير الخصوصية
       </footer>
     </div>

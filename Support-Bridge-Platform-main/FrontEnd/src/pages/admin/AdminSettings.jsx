@@ -356,7 +356,7 @@ const AdminSettings = () => {
 
         </main>
 
-        <footer className="bg-[#005F54] text-white py-2 text-center text-sm">
+        <footer className="bg-[#005c4b] text-white py-2 text-center text-sm">
           بياناتك مشفرة ومحمية بالكامل، نحن نلتزم بأعلى مراحل معايير الخصوصية
         </footer>
 

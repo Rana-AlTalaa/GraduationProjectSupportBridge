@@ -1,184 +1,73 @@
-import {
-  Building2,
-  UserCheck,
-  MessageSquare,
-  ShieldCheck,
-} from 'lucide-react';
-
+import { Building2, ShieldCheck, UserCheck, Users } from 'lucide-react';
+import { motion as Motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
 
-const iconMap = {
-  beneficiary: <UserCheck className="mx-auto mb-4 opacity-50" size={40} />,
-  delegate: <MessageSquare className="mx-auto mb-4 opacity-50" size={40} />,
-  association: <Building2 className="mx-auto mb-4 opacity-50" size={40} />,
-  admin: <ShieldCheck className="mx-auto mb-4 opacity-50" size={40} />,
-};
+const roles = [
+  {
+    title: 'مستفيد',
+    description: 'قدّم طلب الدعم وتابع حالته وسجل المساعدات الخاص بك.',
+    icon: <UserCheck size={25} />,
+    registerPath: '/beneficiary/create-account',
+    registerLabel: 'إنشاء حساب',
+  },
+  {
+    title: 'مؤسسة',
+    description: 'أدر المشاريع والمندوبين وتابع أثر المساعدات والتسليم.',
+    icon: <Building2 size={25} />,
+    registerPath: '/associations/register',
+    registerLabel: 'تسجيل مؤسسة',
+  },
+  {
+    title: 'مندوب',
+    description: 'تحقق من رموز المستفيدين ووثق عمليات التسليم الميداني.',
+    icon: <Users size={25} />,
+  },
+  {
+    title: 'مدير المنصة',
+    description: 'راجع الطلبات وأدر الصلاحيات ومؤشرات النظام.',
+    icon: <ShieldCheck size={25} />,
+  },
+];
 
 const JoinUs = () => {
-
   const navigate = useNavigate();
 
-  const [joinData, setJoinData] = useState({
-    title: '',
-    subtitle: '',
-    roles: [],
-  });
-
-  useEffect(() => {
-
-    // API CALL
-    // axios.get('/api/public/join-us')
-
-    setJoinData({
-      title: 'انضم إلى مجتمعنا',
-
-      subtitle:
-        'اختر الدور الذي يناسبك للمشاركة في إيصال الدعم',
-
-      roles: [
-        {
-          id: 1,
-          type: 'beneficiary',
-          title: 'مستفيد',
-          description:
-            'قدّم طلبات المساعدة وتتبع حالتها وسجل الاستفادة الخاص بك.',
-          route: '/login',
-          featured: true,
-          featuredLabel: 'الأكثر طلباً',
-        },
-
-        {
-          id: 2,
-          type: 'delegate',
-          title: 'مندوب',
-          description:
-            'تحقق ميدانياً من الحالات وشارك في توزيع المساعدات وإغلاق التقارير.',
-          route: '/login/delegate-verify',
-        },
-
-        {
-          id: 3,
-          type: 'association',
-          title: 'مؤسسة',
-          description:
-            'أدر المشاريع والحملات والمندوبين وتابع أثر المساعدات.',
-          route: '/associations/login',
-        },
-
-        {
-          id: 4,
-          type: 'admin',
-          title: 'أدمن',
-          description:
-            'إدارة النظام ومراجعة الطلبات والصلاحيات.',
-          route: '/admin/login',
-        },
-      ],
-    });
-
-  }, []);
-
   return (
-    <section
-      id="join"
-      className="py-20 px-4 bg-gray-50"
-      dir="rtl"
-    >
-
-      <h2 className="text-3xl font-bold text-center mb-2">
-        {joinData.title}
-      </h2>
-
-      <p className="text-center text-gray-500 mb-12">
-        {joinData.subtitle}
-      </p>
-
-      <div className="max-w-4xl mx-auto flex flex-col items-center gap-6">
-
-        
-        {joinData.roles
-          .filter((role) => role.type === 'beneficiary')
-          .map((role) => (
-            <div
-              key={role.id}
-              onClick={() => navigate(role.route)}
-              className="relative border-4 border-[#d4f00d] bg-[#004d3f] text-white p-8 rounded-xl text-center w-72 cursor-pointer hover:opacity-90 transition"
-            >
-
-              {role.featured && (
-                <span className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#d4f00d] text-black px-4 py-1 rounded-full text-xs font-bold">
-                  {role.featuredLabel}
-                </span>
-              )}
-
-              {iconMap[role.type]}
-
-              <h3 className="text-xl font-bold mb-2">
-                {role.title}
-              </h3>
-
-              <p className="text-sm opacity-80">
-                {role.description}
-              </p>
-
-            </div>
-          ))}
-
-        
-        <div className="flex gap-6 w-full justify-center flex-wrap">
-
-          {joinData.roles
-            .filter(
-              (role) =>
-                role.type === 'delegate' ||
-                role.type === 'association'
-            )
-            .map((role) => (
-              <div
-                key={role.id}
-                onClick={() => navigate(role.route)}
-                className="bg-[#004d3f] text-white p-8 rounded-xl text-center w-72 cursor-pointer hover:opacity-90 transition"
-              >
-
-                {iconMap[role.type]}
-
-                <h3 className="text-xl font-bold mb-2">
-                  {role.title}
-                </h3>
-
-                <p className="text-sm opacity-80">
-                  {role.description}
-                </p>
-
-              </div>
-            ))}
-
+    <section id="join" className="bg-[#f3f7fc] px-4 py-16 sm:px-6 md:py-20" dir="rtl">
+      <div className="mx-auto max-w-7xl">
+        <div className="mx-auto mb-10 max-w-2xl text-center">
+          <span className="text-xs font-black text-[#159a63]">ابدأ من هنا</span>
+          <h2 className="mt-2 text-3xl font-black text-[#092f55] md:text-4xl">واجهة مناسبة لكل دور</h2>
+          <p className="mt-3 text-sm leading-7 text-slate-500">صفحة دخول واحدة تتعرف على دور حسابك وتنقلك تلقائيًا إلى الواجهة الصحيحة.</p>
         </div>
 
-        
-        {joinData.roles
-          .filter((role) => role.type === 'admin')
-          .map((role) => (
-            <div
-              key={role.id}
-              onClick={() => navigate(role.route)}
-              className="bg-[#004d3f] text-white p-8 rounded-xl text-center w-72 cursor-pointer hover:opacity-90 transition"
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {roles.map((role, index) => (
+            <Motion.article
+              key={role.title}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.07 }}
+              className="flex min-h-64 flex-col rounded-2xl border border-blue-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-950/5"
             >
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-[#0875d1]">{role.icon}</span>
+              <h3 className="mt-4 text-lg font-black text-[#123b59]">{role.title}</h3>
+              <p className="mt-2 flex-1 text-sm leading-7 text-slate-500">{role.description}</p>
 
-              {iconMap[role.type]}
-
-              <h3 className="text-xl font-bold mb-2">
-                {role.title}
-              </h3>
-
-              <p className="text-sm opacity-80">
-                {role.description}
-              </p>
-
-            </div>
+              <div className="mt-5 grid gap-2">
+                <button onClick={() => navigate('/login')} className="w-full rounded-xl bg-[#0b4f86] px-4 py-2.5 text-xs font-black text-white transition hover:bg-[#0875d1]">
+                  تسجيل الدخول
+                </button>
+                {role.registerPath && (
+                  <button onClick={() => navigate(role.registerPath)} className="w-full rounded-xl border border-[#0b4f86]/15 px-4 py-2.5 text-xs font-black text-[#0b4f86] transition hover:bg-blue-50">
+                    {role.registerLabel}
+                  </button>
+                )}
+              </div>
+            </Motion.article>
           ))}
-
+        </div>
       </div>
     </section>
   );

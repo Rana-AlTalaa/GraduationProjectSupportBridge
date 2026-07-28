@@ -39,7 +39,7 @@ const AdminDelegateDetails = () => {
 
   if (loading) {
     return (
-      <div className="h-screen flex items-center justify-center text-[#00695C] text-xl font-bold">
+      <div className="h-screen flex items-center justify-center text-[#005c4b] text-xl font-bold">
         جاري تحميل البيانات...
       </div>
     );
@@ -129,7 +129,7 @@ const AdminDelegateDetails = () => {
 
                     {/* Right */}
                     <div className="text-right">
-                      <p className="font-bold text-[#00695C] text-[17px]">
+                      <p className="font-bold text-[#005c4b] text-[17px]">
                         {item.title}
                       </p>
 
@@ -175,12 +175,12 @@ const AdminDelegateDetails = () => {
               {/* Email */}
               <div className="bg-[#DCE8E5] px-4 py-5 border-b border-[#D5D5D5] flex items-center gap-3">
 
-                <div className="w-12 h-12 rounded-xl bg-white border border-[#E2E2E2] flex items-center justify-center text-[#00695C] shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-white border border-[#E2E2E2] flex items-center justify-center text-[#005c4b] shrink-0">
                   <Mail size={24} />
                 </div>
 
                 <div className="text-right">
-                  <p className="font-bold text-[#00695C] text-[16px]">
+                  <p className="font-bold text-[#005c4b] text-[16px]">
                     البريد الإلكتروني
                   </p>
 
@@ -194,12 +194,12 @@ const AdminDelegateDetails = () => {
               {/* Phone */}
               <div className="bg-white px-4 py-5 flex items-center gap-3">
 
-                <div className="w-12 h-12 rounded-xl bg-white border border-[#E2E2E2] flex items-center justify-center text-[#00695C] shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-white border border-[#E2E2E2] flex items-center justify-center text-[#005c4b] shrink-0">
                   <PhoneCall size={24} />
                 </div>
 
                 <div className="text-right">
-                  <p className="font-bold text-[#00695C] text-[16px]">
+                  <p className="font-bold text-[#005c4b] text-[16px]">
                     رقم التواصل
                   </p>
 
@@ -217,7 +217,7 @@ const AdminDelegateDetails = () => {
         </main>
 
         {/* Footer */}
-        <footer className="bg-[#00695C] text-white py-3 text-center text-[15px]">
+        <footer className="bg-[#005c4b] text-white py-3 text-center text-[15px]">
           بياناتك مشفرة ومحمية بالكامل، نحن نلتزم بأعلى مراحل معايير الخصوصية
         </footer>
 

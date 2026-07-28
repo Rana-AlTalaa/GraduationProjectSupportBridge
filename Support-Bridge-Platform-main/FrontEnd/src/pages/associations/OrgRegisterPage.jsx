@@ -30,7 +30,7 @@ const SectionHeader = ({
       className={`w-1.5 h-8 rounded-full ${colorClass}`}
     ></div>
 
-    <h2 className="text-xl font-bold text-[#0a5d52]">
+    <h2 className="text-xl font-bold text-[#005c4b]">
       {title}
     </h2>
   </div>
@@ -450,7 +450,7 @@ const OrgRegisterPage = () => {
       // =======================================
       setTimeout(() => {
 
-        navigate('/associations/login', {
+        navigate('/login', {
           state: {
             email: formData.email,
             message: 'تم إرسال طلب المؤسسة. يجب اعتمادها من مدير المنصة قبل تسجيل الدخول.',
@@ -502,7 +502,7 @@ const OrgRegisterPage = () => {
       {/* Hero */}
       <div
         className="
-          bg-[#0a5d52]
+          bg-[#005c4b]
           text-white
           w-full
           py-16
@@ -830,7 +830,7 @@ const OrgRegisterPage = () => {
       {/* Footer */}
       <footer
         className="
-          bg-[#0a5d52]
+          bg-[#005c4b]
           text-white
           py-4
           text-center

@@ -141,7 +141,7 @@ const DashboardPage = () => {
 
       {/* HEADER */}
 
-      <header className="flex justify-between bg-[#005f52] items-center px-4 py-3 md:px-8 md:py-4 lg:px-16 lg:py-4" dir="ltr">
+      <header className="flex justify-between bg-[#005c4b] items-center px-4 py-3 md:px-8 md:py-4 lg:px-16 lg:py-4" dir="ltr">
 
         <div className="flex gap-3 md:gap-4 items-center text-[#f4f4f4]">
 
@@ -170,8 +170,8 @@ const DashboardPage = () => {
             الصفحة الرئيسية
           </span>
 
-          <div className="w-8 h-8 md:w-9 md:h-9 lg:w-10 lg:h-10 overflow-hidden">
-            <img src={appLogo} alt="" className="w-full h-full object-cover" />
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-black/5 md:h-12 md:w-12">
+            <img src={appLogo} alt="شعار جسر الدعم" className="h-full w-full object-contain" />
           </div>
 
         </div>
@@ -189,7 +189,7 @@ const DashboardPage = () => {
           <button
             onClick={() => {
               clearAuth();
-              navigate('/associations/login');
+              navigate('/login');
             }}
             className="bg-[#2bb3a3] hover:bg-[#249989] transition text-white px-14 py-3 rounded-3xl text-xl shadow-sm cursor-pointer"
           >

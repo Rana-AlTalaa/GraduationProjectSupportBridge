@@ -3,9 +3,9 @@ const AdminStatCard = ({ label, value, unit, color, icon, badge }) => {
   const bgColor = color.replace("border", "bg");
   return (
     <div
-      className={`bg-white px-4 py-3 rounded-2xl border-r-4 ${color} shadow-sm hover:shadow-md transition-all duration-200 relative flex flex-col justify-between`}
+      className={`bg-white w-full min-w-0 min-h-[112px] px-4 py-3 rounded-2xl border-r-4 ${color} shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 relative flex flex-col justify-between`}
       dir="rtl"
-      style={{ width: "280px", height: "120px" }}
+
     >
       {/* Icon */}
       <div className={`absolute top-3 left-3 p-2 rounded-xl ${bgColor} text-white`}>
@@ -13,16 +13,16 @@ const AdminStatCard = ({ label, value, unit, color, icon, badge }) => {
       </div>
 
       {/* Title */}
-      <span className="text-base font-bold text-black leading-tight text-right">
+      <span className="min-w-0 pl-12 text-sm font-bold leading-snug text-gray-900 sm:text-base">
         {label}
       </span>
 
       
-      <div className="flex flex-row items-end justify-end gap-2 w-full">
+      <div className="flex w-full min-w-0 flex-row items-end gap-2 pt-5">
         <span className={`text-xl font-extrabold ${textColor}`}>
           {value}
         </span>
-        <span className="text-sm text-gray-600 font-medium">
+        <span className="min-w-0 truncate text-xs font-medium text-gray-600 sm:text-sm">
           {unit}
         </span>
       </div>

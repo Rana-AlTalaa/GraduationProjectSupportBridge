@@ -1,4 +1,5 @@
-import { ArrowLeft, Eye, EyeOff, Loader2 } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff, HeartHandshake, Loader2, LockKeyhole, Mail, ShieldCheck, Sparkles } from 'lucide-react';
+import { motion as Motion } from 'framer-motion';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../lib/api';
@@ -93,217 +94,97 @@ const LoginPage = () => {
     }
   };
 
+  const inputClass = (field) => [
+    'w-full rounded-xl border bg-slate-50 py-3 pr-11 text-sm text-[#123b35] outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4',
+    field === 'password' ? 'pl-12' : 'pl-4',
+    errors[field]
+      ? 'border-red-400 focus:border-red-400 focus:ring-red-100'
+      : 'border-slate-200 focus:border-[#20a38f] focus:ring-[#20a38f]/10',
+  ].join(' ');
+
   return (
-    <div
-      className="flex flex-col text-right bg-[#cedbd8] h-full"
-      dir="rtl"
-    >
+    <div className="relative min-h-full overflow-hidden bg-[#edf5f3] px-4 py-6 sm:px-6 md:py-8" dir="rtl">
+      <Motion.div aria-hidden="true" className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#1e9a87]/20 blur-3xl" animate={{ x: [0, -18, 0], y: [0, 14, 0], scale: [1, 1.08, 1] }} transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }} />
+      <Motion.div aria-hidden="true" className="absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-[#0875d1]/15 blur-3xl" animate={{ x: [0, 22, 0], y: [0, -16, 0], scale: [1, 1.1, 1] }} transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }} />
 
-      {/* Hero Section */}
-      <section className="relative flex flex-col items-center justify-center pt-6 md:pt-8 lg:pt-10 pb-12 md:pb-16 lg:pb-20 overflow-hidden">
+      <Motion.div initial={{ opacity: 0, y: 24, scale: 0.985 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }} className="relative mx-auto grid w-full max-w-5xl overflow-hidden rounded-[2rem] border border-white/80 bg-white shadow-[0_24px_70px_rgba(0,75,66,0.16)] lg:grid-cols-[0.9fr_1.1fr]">
+        <section className="relative hidden overflow-hidden bg-gradient-to-br from-[#004d43] via-[#006c5d] to-[#0e8f7d] p-10 text-white lg:flex lg:flex-col lg:justify-between">
+          <div className="absolute -left-16 top-16 h-52 w-52 rounded-full border border-white/10" />
+          <div className="absolute -left-8 top-24 h-36 w-36 rounded-full border border-white/10" />
+          <Motion.div aria-hidden="true" className="absolute bottom-12 left-10 h-20 w-20 rounded-3xl bg-white/10" animate={{ rotate: [0, 8, 0], y: [0, -8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }} />
 
-        <div className="absolute inset-0 opacity-15 pointer-events-none overflow-hidden">
-          {[
-            { top: '5%', left: '8%', rotate: '15deg', size: 'w-12 h-12 md:w-24 md:h-24' },
-            { top: '3%', left: '45%', rotate: '-20deg', size: 'w-10 h-10 md:w-16 md:h-16' },
-            { top: '2%', left: '72%', rotate: '10deg', size: 'w-10 h-10 md:w-20 md:h-20' },
-            { top: '50%', left: '3%', rotate: '-15deg', size: 'w-10 h-10 md:w-20 md:h-20' },
-            { top: '50%', left: '80%', rotate: '25deg', size: 'w-10 h-10 md:w-20 md:h-20' },
-          ].map((item, i) => (
-            <div
-              key={i}
-              className="absolute"
-              style={{
-                top: item.top,
-                left: item.left,
-                transform: `rotate(${item.rotate})`,
-              }}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="white"
-                strokeWidth="1.5"
-                className={item.size}
-              >
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-              </svg>
-            </div>
-          ))}
-        </div>
-
-        <div className="text-center z-10 px-4">
-          <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold text-[#0c5c53] mb-1">
-            سجل دخولك
-          </h1>
-
-          <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-[#14a08c] mb-2 md:mb-3">
-            لمنصتنا
-          </h2>
-
-          <p className="text-[#0c5c53] text-xs md:text-sm opacity-75">
-            فريقنا جاهز لمساعدتك
-          </p>
-        </div>
-      </section>
-
-      {/* Form Section */}
-      <section className="bg-[#0c5c53] flex-grow flex justify-center items-start pt-8 md:pt-10 lg:pt-12 pb-12 md:pb-16 lg:pb-24 px-4 md:px-6 relative overflow-hidden">
-
-        <div className="absolute inset-0 opacity-10 pointer-events-none overflow-hidden">
-          {[
-            { top: '5%', left: '10%', rotate: '15deg' },
-            { top: '25%', left: '75%', rotate: '-20deg' },
-            { top: '60%', left: '15%', rotate: '30deg' },
-          ].map((item, i) => (
-            <div
-              key={i}
-              className="absolute"
-              style={{
-                top: item.top,
-                left: item.left,
-                transform: `rotate(${item.rotate})`,
-              }}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="white"
-                strokeWidth="1"
-                className="w-14 h-14 md:w-20 md:h-20"
-              >
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-              </svg>
-            </div>
-          ))}
-        </div>
-
-        {/* FORM */}
-        <form
-          onSubmit={handleLogin}
-          className="bg-[#eff1f0] rounded-3xl p-5 md:p-8 lg:p-12 w-full max-w-sm md:max-w-md lg:max-w-lg shadow-2xl z-10"
-        >
-
-          <div className="flex flex-col gap-4">
-
-            {/* EMAIL */}
-            <div>
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="البريد الالكتروني"
-                className={`w-full bg-transparent border rounded-2xl px-4 md:px-5 py-3 md:py-4 focus:outline-none focus:ring-2 placeholder:text-gray-500 text-right text-sm md:text-base text-[#0c5c53]
-                ${errors.email
-                    ? 'border-red-500 focus:ring-red-300'
-                    : 'border-gray-400 focus:ring-[var(--color-focus-ring)]'
-                  }`}
-              />
-
-              {errors.email && (
-                <p className="text-red-500 text-xs mt-2 pr-2">
-                  {errors.email}
-                </p>
-              )}
-            </div>
-
-            {/* PASSWORD */}
-            <div>
-              <div className="relative">
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  name="password"
-                  value={formData.password}
-                  onChange={handleChange}
-                  placeholder="كلمة المرور"
-                  className={`w-full bg-transparent border rounded-2xl px-4 md:px-5 py-3 md:py-4 pl-12 focus:outline-none focus:ring-2 placeholder:text-gray-500 text-right text-sm md:text-base text-[#0c5c53]
-                  ${errors.password
-                      ? 'border-red-500 focus:ring-red-300'
-                      : 'border-gray-400 focus:ring-[var(--color-focus-ring)]'
-                    }`}
-                />
-
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
-                >
-                  {showPassword ? (
-                    <EyeOff size={20} />
-                  ) : (
-                    <Eye size={20} />
-                  )}
-                </button>
-              </div>
-
-              {errors.password && (
-                <p className="text-red-500 text-xs mt-2 pr-2">
-                  {errors.password}
-                </p>
-              )}
-            </div>
-
-            {/* API ERROR */}
-            {errors.api && (
-              <div className="bg-red-100 border border-red-300 text-red-600 text-sm rounded-xl p-3 text-center">
-                {errors.api}
-              </div>
-            )}
-
-            <div className="flex justify-start text-xs md:text-sm text-[#0c5c53]">
-              <button
-                type="button"
-                onClick={() => navigate('/login/forgot-password')}
-                className="font-semibold underline bg-transparent border-none p-0 text-inherit"
-              >
-                نسيت كلمة المرور؟
-              </button>
-            </div>
-
-            {/* BUTTONS */}
-            <div className="flex flex-col items-center gap-3 md:gap-4 pt-2">
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="bg-[#28a79a] text-white px-6 md:px-8 py-3 rounded-xl font-bold flex items-center gap-2 md:gap-3 hover:bg-[#1f8b80] transition w-full md:w-auto justify-center text-sm md:text-base disabled:opacity-70 cursor-pointer"
-              >
-                {loading ? (
-                  <>
-                    <Loader2 className="animate-spin" size={18} />
-                    جاري تسجيل الدخول...
-                  </>
-                ) : (
-                  <>
-                    <ArrowLeft size={16} className="md:w-5 md:h-5" />
-                    تسجيل دخول
-                  </>
-                )}
-              </button>
-
-              <p className="text-[#0c5c53] text-xs md:text-sm">
-                ليس لدي حساب؟{' '}
-                <button
-                  type="button"
-                  onClick={() => navigate('/beneficiary/create-account')}
-                  className="font-bold cursor-pointer underline bg-transparent border-none p-0 text-inherit"
-                >
-                  إنشاء حساب
-                </button>
-              </p>
-
-            </div>
-
+          <div className="relative">
+            <Motion.div initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.18, duration: 0.45 }} className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold backdrop-blur">
+              <Sparkles size={15} />
+              منصة إنسانية تجمعنا
+            </Motion.div>
+            <Motion.h1 initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.25, duration: 0.48 }} className="max-w-sm text-3xl font-black leading-[1.45]">أهلًا بعودتك إلى جسر الدعم</Motion.h1>
+            <Motion.p initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.32, duration: 0.48 }} className="mt-4 max-w-sm text-sm leading-7 text-white/75">ادخل إلى حسابك لمتابعة طلباتك وخدماتك بأمان وسهولة.</Motion.p>
           </div>
-        </form>
-      </section>
+
+          <div className="relative grid gap-3">
+            <Motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.42 }} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/10 p-3.5 text-sm backdrop-blur-sm">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15"><ShieldCheck size={18} /></span>
+              بياناتك محفوظة ومشفّرة
+            </Motion.div>
+            <Motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.52 }} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/10 p-3.5 text-sm backdrop-blur-sm">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15"><HeartHandshake size={18} /></span>
+              وصول سريع إلى خدمات الدعم
+            </Motion.div>
+          </div>
+        </section>
+
+        <section className="p-6 sm:p-9 lg:p-12">
+          <div className="mx-auto max-w-md">
+            <Motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.14 }} className="mb-7">
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e5f5f2] text-[#006c5d] lg:hidden"><HeartHandshake size={25} /></div>
+              <p className="mb-1 text-xs font-bold tracking-wide text-[#159884]">مرحبًا بعودتك</p>
+              <h2 className="text-2xl font-black text-[#123b35] sm:text-3xl">تسجيل الدخول</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-500">أدخل بيانات حسابك للمتابعة إلى المنصة.</p>
+            </Motion.div>
+
+            <form onSubmit={handleLogin} className="space-y-4" noValidate>
+              <Motion.label initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.22 }} className="block">
+                <span className="mb-2 block text-sm font-bold text-[#294b45]">البريد الإلكتروني</span>
+                <div className="relative">
+                  <Mail className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                  <input type="email" name="email" value={formData.email} onChange={handleChange} autoComplete="email" placeholder="name@example.com" className={inputClass('email')} />
+                </div>
+                {errors.email && <span className="mt-1.5 block text-xs font-medium text-red-600">{errors.email}</span>}
+              </Motion.label>
+
+              <Motion.label initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.29 }} className="block">
+                <span className="mb-2 block text-sm font-bold text-[#294b45]">كلمة المرور</span>
+                <div className="relative">
+                  <LockKeyhole className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                  <input type={showPassword ? 'text' : 'password'} name="password" value={formData.password} onChange={handleChange} autoComplete="current-password" placeholder="أدخل كلمة المرور" className={inputClass('password')} />
+                  <button type="button" onClick={() => setShowPassword((current) => !current)} className="absolute left-3 top-1/2 flex -translate-y-1/2 rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-[#006c5d]" aria-label={showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}>
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
+                {errors.password && <span className="mt-1.5 block text-xs font-medium text-red-600">{errors.password}</span>}
+              </Motion.label>
+
+              <div className="flex justify-end">
+                <button type="button" onClick={() => navigate('/login/forgot-password')} className="text-xs font-bold text-[#087b6b] transition hover:text-[#005c4b] hover:underline">نسيت كلمة المرور؟</button>
+              </div>
+
+              {errors.api && (
+                <Motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-center text-xs font-medium text-red-700">{errors.api}</Motion.div>
+              )}
+
+              <Motion.button initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.36 }} whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} type="submit" disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#007565] to-[#18a48e] px-5 py-3.5 text-sm font-black text-white shadow-lg shadow-[#007565]/20 transition hover:shadow-xl hover:shadow-[#007565]/25 disabled:cursor-not-allowed disabled:opacity-65">
+                {loading ? <><Loader2 className="animate-spin" size={18} />جاري تسجيل الدخول...</> : <>تسجيل الدخول<ArrowLeft size={18} /></>}
+              </Motion.button>
+
+              <p className="pt-2 text-center text-xs text-slate-500">
+                ليس لديك حساب؟{' '}
+                <button type="button" onClick={() => navigate('/beneficiary/create-account')} className="font-black text-[#087b6b] transition hover:text-[#005c4b] hover:underline">إنشاء حساب جديد</button>
+              </p>
+            </form>
+          </div>
+        </section>
+      </Motion.div>
     </div>
   );
 };

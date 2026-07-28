@@ -195,14 +195,14 @@ const RequestSuccess = () => {
                       ?.scrollIntoView({ behavior: 'smooth' });
                   }, 100);
                 }}
-                className="hover:text-[#22a699] cursor-pointer"
+                className="hover:text-[#44b39d] cursor-pointer"
               >
                 الأسئلة الشائعة
               </li>
 
               <li
                 onClick={() => navigate('/login')}
-                className="hover:text-[#22a699] cursor-pointer"
+                className="hover:text-[#44b39d] cursor-pointer"
               >
                 تسجيل الدخول
               </li>

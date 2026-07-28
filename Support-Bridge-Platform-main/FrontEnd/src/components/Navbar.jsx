@@ -139,23 +139,15 @@ const Navbar = () => {
   return (
     <>
       <nav
-        className="flex items-center justify-between px-4 md:px-10 py-3 md:py-4 bg-white sticky top-0 z-50 shadow-sm relative"
+        className="flex items-center justify-between px-4 md:px-10 py-3 md:py-4 bg-white/95 backdrop-blur-md sticky top-0 z-50 shadow-sm border-b border-blue-100 relative"
         dir="ltr"
       >
         
         <div className="flex items-center gap-2">
           {!user ? (
             <button
-              onClick={() => {
-                navigate("/");
-
-                setTimeout(() => {
-                  document.getElementById("join")?.scrollIntoView({
-                    behavior: "smooth",
-                  });
-                }, 100);
-              }}
-              className="bg-[#44b39d] text-white px-3 md:px-5 py-2 rounded-lg flex items-center gap-2 hover:bg-[#389482] transition text-sm md:text-base font-bold"
+              onClick={() => navigate("/login")}
+              className="flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#0875d1] to-[#0b4f86] px-3 py-2 text-sm font-bold text-white shadow-sm transition hover:shadow-md md:px-5 md:text-base"
             >
               <LogIn size={16} />
               تسجيل دخول
@@ -169,7 +161,7 @@ const Navbar = () => {
                     "/beneficiary/home",
                 )
               }
-              className="bg-[#44b39d] text-white px-3 md:px-5 py-2 rounded-lg hover:bg-[#389482] transition text-sm md:text-base font-bold"
+              className="rounded-xl bg-gradient-to-l from-[#0875d1] to-[#0b4f86] px-3 py-2 text-sm font-bold text-white shadow-sm transition hover:shadow-md md:px-5 md:text-base"
             >
               لوحة التحكم
             </button>
@@ -184,8 +176,8 @@ const Navbar = () => {
               onClick={() => handleLinkClick(link)}
               className={`cursor-pointer text-sm lg:text-base transition pb-1 ${
                 activeLink === link.title
-                  ? "text-[#005c4b] font-bold border-b-2 border-[#005c4b]"
-                  : "hover:text-[#005c4b]"
+                  ? "border-b-2 border-[#0875d1] font-bold text-[#0875d1]"
+                  : "hover:text-[#0875d1]"
               }`}
             >
               {link.title}
@@ -201,15 +193,15 @@ const Navbar = () => {
             setActiveLink("الرئيسية");
           }}
         >
-          <span className="text-[#005c4b] font-bold text-lg md:text-xl">
+          <span className="text-lg font-bold text-[#092f55] md:text-xl">
             {navbarData.siteName}
           </span>
 
-          <div className="w-8 h-8 md:w-10 md:h-10 overflow-hidden">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-black/5 md:h-12 md:w-12">
             <img
               src={navbarData.logo}
               alt="logo"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain drop-shadow-sm"
             />
           </div>
         </div>
@@ -228,7 +220,7 @@ const Navbar = () => {
             onClick={() => setMenuOpen(false)}
           />
 
-          <div className="relative w-64 bg-[#005c4b] text-white h-full flex flex-col z-10 p-6">
+          <div className="relative z-10 flex h-full w-64 flex-col bg-gradient-to-b from-[#061f3d] to-[#0875d1] p-6 text-white">
             <button
               className="absolute top-4 left-4 text-white/70 hover:text-white"
               onClick={() => setMenuOpen(false)}
@@ -243,7 +235,7 @@ const Navbar = () => {
                   onClick={() => handleLinkClick(link)}
                   className={`block text-base font-medium cursor-pointer transition ${
                     activeLink === link.title
-                      ? "text-[#d4f00d]"
+                      ? "text-sky-200"
                       : "text-white hover:opacity-80"
                   }`}
                 >

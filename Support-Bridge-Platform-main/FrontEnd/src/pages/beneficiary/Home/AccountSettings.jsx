@@ -22,7 +22,7 @@ const Toggle = ({ enabled, setEnabled }) => (
     type="button"
     onClick={() => setEnabled(!enabled)}
     className={`relative w-14 h-7 flex items-center rounded-full transition-colors duration-300 ${
-      enabled ? 'bg-[#0a5d52]' : 'bg-gray-300'
+      enabled ? 'bg-[#005c4b]' : 'bg-gray-300'
     }`}
   >
     <span
@@ -38,7 +38,7 @@ const Toggle = ({ enabled, setEnabled }) => (
 ========================================= */
 const Section = ({ title, children }) => (
   <section className="bg-[#cdd8d6] rounded-2xl shadow-sm overflow-hidden">
-    <div className="bg-[#0a5d52] px-5 py-3">
+    <div className="bg-[#005c4b] px-5 py-3">
       <h2 className="text-white font-bold text-lg text-right">{title}</h2>
     </div>
 
@@ -70,7 +70,7 @@ const PasswordInput = ({
           value={value}
           onChange={onChange}
           autoComplete="off"
-          className="w-full bg-[#e8f0ee] rounded-xl px-4 py-3 pl-10 outline-none focus:ring-2 focus:ring-[#0a5d52] text-right"
+          className="w-full bg-[#e8f0ee] rounded-xl px-4 py-3 pl-10 outline-none focus:ring-2 focus:ring-[#005c4b] text-right"
         />
 
         <button
@@ -296,7 +296,7 @@ export default function DelegateSettings() {
       <header className="bg-white px-4 py-3 flex items-center justify-between border-b border-gray-100" />
 
       {/* HERO */}
-      <div className="bg-[#0a5d52] text-white py-10 px-4 text-center">
+      <div className="bg-[#005c4b] text-white py-10 px-4 text-center">
         <h1 className="text-3xl font-bold mb-3">
           إعدادات الحساب
         </h1>

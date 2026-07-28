@@ -55,7 +55,7 @@ const BeneficiaryDocumentsPanel = ({
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="flex flex-col items-center gap-2 text-[#00695C]">
+                    <div className="flex flex-col items-center gap-2 text-[#005c4b]">
                       {document.is_pdf ? <FileText size={42} /> : <ImageIcon size={42} />}
                       <span className="text-sm font-bold">
                         {document.is_pdf ? 'ملف PDF' : 'ملف مستند'}
@@ -66,7 +66,7 @@ const BeneficiaryDocumentsPanel = ({
 
                 <div className="p-4 space-y-3">
                   <div>
-                    <p className="text-[#00695C] font-bold text-[15px] break-words">
+                    <p className="text-[#005c4b] font-bold text-[15px] break-words">
                       {document.type || 'مستند داعم'}
                     </p>
                     <p className="text-[#111827] text-[12px] mt-1">
@@ -91,7 +91,7 @@ const BeneficiaryDocumentsPanel = ({
                       href={fileUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 text-[#00695C] text-sm font-bold hover:underline"
+                      className="inline-flex items-center gap-2 text-[#005c4b] text-sm font-bold hover:underline"
                     >
                       فتح المستند
                       <ExternalLink size={15} />
@@ -120,7 +120,7 @@ const BeneficiaryDocumentsPanel = ({
                         type="button"
                         disabled={updatingDocumentId === document.id || document.status === 'pending'}
                         onClick={() => onStatusChange?.(document.id, 'pending')}
-                        className="border border-[#00695C] text-[#00695C] rounded-lg px-4 py-2 text-xs font-bold disabled:opacity-50"
+                        className="border border-[#005c4b] text-[#005c4b] rounded-lg px-4 py-2 text-xs font-bold disabled:opacity-50"
                       >
                         قيد المراجعة
                       </button>

@@ -6,6 +6,16 @@
   --color-focus-ring: #44b39d;
 }
 
+html {
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 13.5px;
+  }
+}
+
 @theme {
   --font-sans: "Cairo", sans-serif;
 }
@@ -39,4 +49,21 @@ input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
+}
+
+/* Admin shared fixed layout */
+.admin-layout-content .admin-top-nav,
+.admin-layout-content footer {
+  display: none !important;
+}
+
+.admin-layout-content main {
+  padding-top: 5.75rem !important;
+  padding-bottom: 4rem !important;
+}
+
+@media (max-width: 767px) {
+  .admin-layout-content main {
+    padding-top: 9.5rem !important;
+  }
 }

@@ -74,13 +74,13 @@ const UploadZone = ({ onUpload }) => {
       />
 
       <div className="bg-white/60 p-3 md:p-4 rounded-xl mb-4 md:mb-6 shadow-inner">
-        <FilePlus size={48} className="md:w-16 md:h-16 text-[#005f52]" strokeWidth={1.5} />
+        <FilePlus size={48} className="md:w-16 md:h-16 text-[#005c4b]" strokeWidth={1.5} />
       </div>
 
-      <h2 className="text-lg md:text-2xl font-bold text-[#005f52] mb-1">
+      <h2 className="text-lg md:text-2xl font-bold text-[#005c4b] mb-1">
         اسحب وأفلت ملفاتك هنا
       </h2>
-      <p className="text-base md:text-xl text-[#005f52] mb-4 md:mb-6">أو</p>
+      <p className="text-base md:text-xl text-[#005c4b] mb-4 md:mb-6">أو</p>
 
       <button
         onClick={() => fileInputRef.current.click()}
@@ -93,13 +93,13 @@ const UploadZone = ({ onUpload }) => {
         <div className="w-full max-w-sm space-y-4">
           {files.map(({ id, file, progress, done, error }) => (
             <div key={id}>
-              <div className="flex justify-between text-xs md:text-sm mb-2 font-medium text-[#005f52]">
+              <div className="flex justify-between text-xs md:text-sm mb-2 font-medium text-[#005c4b]">
                 <span>{progress}%</span>
                 <span>{done ? 'تم رفع:' : error ? 'فشل رفع:' : 'جاري رفع:'} {file.name}</span>
               </div>
               <div className="w-full bg-gray-300 rounded-full h-2.5 md:h-3 mb-2">
                 <div
-                  className="bg-[#005f52] h-2.5 md:h-3 rounded-full transition-all duration-100"
+                  className="bg-[#005c4b] h-2.5 md:h-3 rounded-full transition-all duration-100"
                   style={{ width: `${progress}%` }}
                 />
               </div>

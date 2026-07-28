@@ -15,16 +15,16 @@ use Illuminate\Support\Facades\Route;
 Route::post('/auth/register/beneficiary', [AuthController::class, 'registerBeneficiary']);
 Route::post('/auth/register/institution', [AuthController::class, 'registerInstitution']);
 Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
-Route::post('/auth/forgot-password', [AuthController::class, 'forgotPassword']);
-Route::post('/auth/reset-password', [AuthController::class, 'resetPassword']);
-Route::post('/auth/verify-otp', [AuthController::class, 'verifyOtp']);
-Route::post('/auth/resend-otp', [AuthController::class, 'resendOtp']);
+Route::post('/auth/forgot-password', [AuthController::class, 'forgotPassword'])->middleware('throttle:3,1');
+Route::post('/auth/reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:5,1');
+Route::post('/auth/verify-otp', [AuthController::class, 'verifyOtp'])->middleware('throttle:5,1');
+Route::post('/auth/resend-otp', [AuthController::class, 'resendOtp'])->middleware('throttle:3,1');
 Route::post('/contact', [SupportRequestController::class, 'store'])->middleware('throttle:10,1');
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/auth/me', [AuthController::class, 'me']);
     Route::put('/auth/update-profile', [AuthController::class, 'updateProfile'])
-    ->middleware('role:platform_admin,institution_admin,representative,beneficiary');
+        ->middleware('role:platform_admin,institution_admin,representative,beneficiary');
     Route::post('/auth/logout', [AuthController::class, 'logout']);
     Route::post('/upload/profile-image', [UploadController::class, 'profileImage'])
         ->middleware('role:platform_admin,institution_admin,representative,beneficiary');

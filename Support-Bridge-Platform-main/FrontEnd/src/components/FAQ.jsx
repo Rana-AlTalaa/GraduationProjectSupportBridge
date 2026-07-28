@@ -11,7 +11,7 @@ const FAQItem = ({ question, answer }) => {
     <div className="border-b border-gray-200 bg-gray-100 rounded-lg mb-4 overflow-hidden">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between p-6 text-right font-bold text-[#005c4b]"
+        className="w-full flex items-center justify-between p-6 text-right font-bold text-[#0b4f86]"
       >
         {question}
         {isOpen ? <ChevronUp /> : <ChevronDown />}
@@ -114,7 +114,7 @@ const FAQ = () => {
       {/* LOADING */}
       {loading && (
         <div className="flex justify-center py-10">
-          <Loader2 className="animate-spin text-[#005c4b]" size={35} />
+          <Loader2 className="animate-spin text-[#0b4f86]" size={35} />
         </div>
       )}
 

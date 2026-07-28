@@ -265,7 +265,7 @@ const AdminDelegates = () => {
           <div className="flex justify-end">
             <button
               onClick={openCreateModal}
-              className="flex items-center gap-2 rounded-xl bg-[#005F54] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#004d44]"
+              className="flex items-center gap-2 rounded-xl bg-[#005c4b] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#01463a]"
             >
               <UserPlus size={16} />
               إضافة مندوب
@@ -323,7 +323,7 @@ const AdminDelegates = () => {
             {/* LEFT CARDS */}
             <div className="col-span-3 space-y-4">
 
-              <div className="bg-[#005F54] text-white p-5 rounded-2xl shadow-sm">
+              <div className="bg-[#005c4b] text-white p-5 rounded-2xl shadow-sm">
 
                 <div className="text-xs opacity-80 mb-2 text-right">
                   إجمالي المناديب
@@ -387,7 +387,7 @@ const AdminDelegates = () => {
 
               
               <div
-                className="p-4 rounded-2xl shadow-sm text-[#005F54]"
+                className="p-4 rounded-2xl shadow-sm text-[#005c4b]"
                 style={{ background: '#7BBFB0' }}
               >
 
@@ -444,11 +444,11 @@ const AdminDelegates = () => {
 
               <div className="flex justify-between items-center mb-6">
 
-                <h3 className="font-bold text-[#005F54] text-lg">
+                <h3 className="font-bold text-[#005c4b] text-lg">
                   أداء المناديب المميزين
                 </h3>
 
-                <button className="text-[10px] text-[#005F54] font-bold underline">
+                <button className="text-[10px] text-[#005c4b] font-bold underline">
                   عرض الكل
                 </button>
 
@@ -474,7 +474,7 @@ const AdminDelegates = () => {
                       }
                       className={`flex items-center justify-between p-4 rounded-2xl cursor-pointer transition hover:scale-[1.01] ${
                         item.rank === 1
-                          ? 'bg-[#005F54]'
+                          ? 'bg-[#005c4b]'
                           : 'bg-white'
                       }`}
                     >
@@ -486,7 +486,7 @@ const AdminDelegates = () => {
                           <div
                             className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold ${
                               item.rank === 1
-                                ? 'bg-teal-300 text-[#005F54]'
+                                ? 'bg-teal-300 text-[#005c4b]'
                                 : 'bg-teal-100 text-teal-700'
                             }`}
                           >
@@ -623,7 +623,7 @@ const AdminDelegates = () => {
                     className={`px-3 py-1 rounded transition text-sm ${
                       currentPerformerPage ===
                       index + 1
-                        ? 'bg-[#005F54] text-white'
+                        ? 'bg-[#005c4b] text-white'
                         : 'bg-white hover:bg-gray-100'
                     }`}
                   >
@@ -699,13 +699,13 @@ const AdminDelegates = () => {
 
                 <div className="flex items-center gap-2 justify-end">
 
-                  <span className="text-xs font-bold text-[#005F54]">
+                  <span className="text-xs font-bold text-[#005c4b]">
                     تصدير التقارير:
                   </span>
 
                   <button
                     onClick={exportExcel}
-                    className="flex items-center gap-1 bg-[#005F54] text-white px-3 py-1.5 rounded-lg text-xs"
+                    className="flex items-center gap-1 bg-[#005c4b] text-white px-3 py-1.5 rounded-lg text-xs"
                   >
                     <Download size={14} />
                     Excel
@@ -713,7 +713,7 @@ const AdminDelegates = () => {
 
                   <button
                     onClick={exportPDF}
-                    className="flex items-center gap-1 bg-[#005F54] text-white px-3 py-1.5 rounded-lg text-xs"
+                    className="flex items-center gap-1 bg-[#005c4b] text-white px-3 py-1.5 rounded-lg text-xs"
                   >
                     <FileText size={14} />
                     PDF
@@ -730,7 +730,7 @@ const AdminDelegates = () => {
 
               <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
 
-                <div className="bg-[#005F54] text-white p-4 font-bold">
+                <div className="bg-[#005c4b] text-white p-4 font-bold">
                   الصلاحيات للمناديب
                 </div>
 
@@ -796,7 +796,7 @@ const AdminDelegates = () => {
 
         </main>
 
-        <footer className="bg-[#005F54] text-white py-2 text-center text-sm">
+        <footer className="bg-[#005c4b] text-white py-2 text-center text-sm">
           بياناتك مشفرة ومحمية بالكامل، نحن نلتزم بأعلى مراحل معايير الخصوصية
         </footer>
 

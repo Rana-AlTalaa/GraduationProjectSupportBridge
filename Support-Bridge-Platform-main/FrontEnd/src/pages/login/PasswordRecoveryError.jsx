@@ -120,7 +120,7 @@ const PasswordErrorState = () => {
           top-0
           right-0
           opacity-10
-          text-[#006053]
+          text-[#005c4b]
           pointer-events-none
         "
       >
@@ -133,7 +133,7 @@ const PasswordErrorState = () => {
           bottom-0
           left-0
           opacity-10
-          text-[#006053]
+          text-[#005c4b]
           pointer-events-none
         "
       >
@@ -270,8 +270,8 @@ const PasswordErrorState = () => {
             onClick={handleSubmit}
             disabled={loading}
             className="
-              bg-[#129d89]
-              hover:bg-[#0f8a78]
+              bg-[#44b39d]
+              hover:bg-[#389482]
               disabled:opacity-50
               transition-all
               duration-300

@@ -79,7 +79,7 @@ const AssociationDelegateDetailsPage = () => {
 
   return (
     <div dir="rtl" className="min-h-screen bg-[#edf3f1] flex flex-col">
-      <header className="bg-[#005f52] text-white px-6 py-4 flex items-center justify-between" dir="ltr">
+      <header className="bg-[#005c4b] text-white px-6 py-4 flex items-center justify-between" dir="ltr">
         <button
           onClick={() => navigate('/associations/dashboard')}
           className="p-2 rounded-full hover:bg-white/10 transition"
@@ -91,7 +91,7 @@ const AssociationDelegateDetailsPage = () => {
 
       <main className="max-w-3xl w-full mx-auto p-6 flex-1">
         {loading ? (
-          <div className="bg-white rounded-2xl p-10 shadow-sm flex items-center justify-center text-[#005f52] gap-3">
+          <div className="bg-white rounded-2xl p-10 shadow-sm flex items-center justify-center text-[#005c4b] gap-3">
             <Loader2 className="animate-spin" size={22} />
             <span>جاري تحميل بيانات المندوب...</span>
           </div>
@@ -116,7 +116,7 @@ const AssociationDelegateDetailsPage = () => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 text-[#005f52]">
+              <div className="flex items-center gap-3 text-[#005c4b]">
                 <UserCheck size={28} />
                 <h2 className="text-2xl font-bold">{delegate?.user?.name || 'المندوب'}</h2>
               </div>
@@ -142,7 +142,7 @@ const AssociationDelegateDetailsPage = () => {
             </section>
 
             <section className="bg-white rounded-2xl p-6 shadow-sm space-y-4">
-              <div className="flex items-center gap-3 text-[#005f52]">
+              <div className="flex items-center gap-3 text-[#005c4b]">
                 <ShieldCheck size={24} />
                 <div>
                   <h3 className="text-xl font-bold">OTP المندوب</h3>
@@ -166,7 +166,7 @@ const AssociationDelegateDetailsPage = () => {
 
               <div className="flex flex-col md:flex-row gap-3 md:items-end">
                 <div className="flex-1">
-                  <label className="block text-sm font-semibold text-[#005f52] mb-2">
+                  <label className="block text-sm font-semibold text-[#005c4b] mb-2">
                     رمز OTP الحالي
                   </label>
                   <input

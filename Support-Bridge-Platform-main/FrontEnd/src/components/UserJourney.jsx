@@ -1,100 +1,56 @@
-import { motion } from "framer-motion";
-import { CheckCircle2, MapPinned, QrCode, UserPlus } from "lucide-react";
+import { CheckCircle2, MapPinned, QrCode, ScanLine, ShieldCheck, UserPlus } from 'lucide-react';
+import { motion as Motion } from 'framer-motion';
 
 const steps = [
-  { step: "1", title: "تسجيل المستفيد", icon: UserPlus },
-  { step: "2", title: "قبول الطلب وإصدار QR", icon: QrCode },
-  { step: "3", title: "التحقق الميداني الذكي", icon: MapPinned },
-  { step: "4", title: "إتمام العملية", icon: CheckCircle2 },
+  { number: '01', title: 'إنشاء الحساب', text: 'يسجل المستفيد بياناته ويرفق المستندات المطلوبة.', icon: <UserPlus size={25} /> },
+  { number: '02', title: 'مراجعة واعتماد', text: 'تراجع المنصة الطلب وتتأكد من اكتمال البيانات.', icon: <ShieldCheck size={25} /> },
+  { number: '03', title: 'إصدار QR', text: 'يظهر رمز فريد بعد اعتماد حساب المستفيد.', icon: <QrCode size={25} /> },
+  { number: '04', title: 'التحقق والتسليم', text: 'يمسح المندوب الرمز ويوثق استلام المساعدة.', icon: <CheckCircle2 size={25} /> },
 ];
 
-const containerVariants = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.25,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30, scale: 0.9 },
-  show: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.5, ease: "easeOut" },
-  },
-};
-
-const lineVariants = {
-  hidden: { scaleX: 0 },
-  show: {
-    scaleX: 1,
-    transition: { duration: 0.8, ease: "easeInOut" },
-  },
-};
-
 const UserJourney = () => (
-  <section className="bg-[#004d3f] py-16 md:py-20 px-4 md:px-10 text-white overflow-hidden" dir="rtl">
-    <div className="max-w-6xl mx-auto">
-      <div className="text-center mb-12 md:mb-16">
-        <span className="inline-flex h-1.5 w-16 rounded-full bg-[#d4f00d] mb-5" />
-        <h2 className="text-3xl md:text-4xl font-bold">
-          رحلة المستخدم
-        </h2>
+  <section className="overflow-hidden bg-gradient-to-br from-[#061f3d] via-[#0a4578] to-[#0875d1] px-4 py-16 text-white sm:px-6 md:py-20" dir="rtl">
+    <div className="mx-auto max-w-7xl">
+      <div className="mx-auto mb-11 max-w-2xl text-center">
+        <span className="text-xs font-black text-sky-200">كيف تعمل المنصة؟</span>
+        <h2 className="mt-2 text-3xl font-black md:text-4xl">رحلة واضحة من التسجيل إلى التسليم</h2>
+        <p className="mt-3 text-sm leading-7 text-white/65">أربع خطوات مترابطة تضمن أن يصل الدعم للشخص الصحيح وتبقى العملية موثقة.</p>
       </div>
 
-      <motion.div
-        className="relative grid grid-cols-1 md:grid-cols-4 gap-5 md:gap-0"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.3 }}
-      >
-        <motion.div
-          className="hidden md:block absolute top-12 right-[12.5%] left-[12.5%] h-1 rounded-full bg-white/15 origin-right"
-          variants={lineVariants}
-        />
+      <div className="relative grid gap-4 md:grid-cols-4">
+        <div className="absolute right-[12%] left-[12%] top-7 hidden h-px bg-white/20 md:block" />
+        {steps.map((step, index) => (
+          <Motion.article
+            key={step.number}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ delay: index * 0.1 }}
+            className="relative rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm"
+          >
+            <div className="flex items-center justify-between">
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#0b4f86] shadow-lg">{step.icon}</span>
+              <strong className="text-3xl font-black text-white/15">{step.number}</strong>
+            </div>
+            <h3 className="mt-5 text-lg font-black">{step.title}</h3>
+            <p className="mt-2 text-sm leading-7 text-white/65">{step.text}</p>
+          </Motion.article>
+        ))}
+      </div>
 
-        {steps.map((item, idx) => {
-          const Icon = item.icon;
-          const active = item.step === "4";
-
-          return (
-            <motion.div
-              key={item.step}
-              className="relative z-10"
-              variants={itemVariants}
-              whileHover={{ y: -6 }}
-            >
-              <div className="flex md:flex-col items-center gap-4 md:gap-5 rounded-2xl md:rounded-none bg-white/8 md:bg-transparent border border-white/10 md:border-0 p-4 md:p-0">
-                <div
-                  className={`relative w-20 h-20 md:w-24 md:h-24 rounded-2xl flex items-center justify-center shadow-lg ${
-                    active
-                      ? "bg-[#d4f00d] text-[#101b16]"
-                      : "bg-white text-[#004d3f]"
-                  }`}
-                >
-                  <span className="absolute -top-2 -left-2 w-8 h-8 rounded-full bg-[#0f7566] text-white text-sm font-bold flex items-center justify-center border-2 border-[#004d3f]">
-                    {item.step}
-                  </span>
-                  <Icon size={34} strokeWidth={2.4} />
-                </div>
-
-                <div className="text-right md:text-center">
-                  <h3 className="font-bold text-base md:text-lg leading-7">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs md:text-sm text-white/70 mt-1">
-                    خطوة {item.step} من 4
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          );
-        })}
-      </motion.div>
+      <div className="mt-8 grid items-center gap-6 rounded-3xl border border-white/15 bg-[#061f3d]/45 p-6 md:grid-cols-[auto_1fr_auto] md:p-8">
+        <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-400/15 text-emerald-200 ring-1 ring-emerald-300/20">
+          <ScanLine size={32} />
+        </span>
+        <div>
+          <h3 className="text-xl font-black">ماذا يحدث عند مسح QR؟</h3>
+          <p className="mt-2 text-sm leading-7 text-white/65">يتأكد النظام من هوية المستفيد، اعتماد الحساب، ارتباطه بالمشروع، وعدم تسجيل تسليم سابق قبل السماح بإتمام العملية.</p>
+        </div>
+        <div className="flex items-center gap-2 rounded-full bg-emerald-400/15 px-4 py-2 text-xs font-bold text-emerald-100 ring-1 ring-emerald-300/20">
+          <MapPinned size={16} />
+          تحقق لحظي
+        </div>
+      </div>
     </div>
   </section>
 );

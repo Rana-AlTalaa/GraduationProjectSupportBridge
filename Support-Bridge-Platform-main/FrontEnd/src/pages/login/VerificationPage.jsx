@@ -196,7 +196,7 @@ const VerificationPage = ({
           <svg
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#00594C"
+            stroke="#005c4b"
             strokeWidth="1.5"
             className="absolute top-8 right-8 w-40 h-40"
           >
@@ -209,7 +209,7 @@ const VerificationPage = ({
           <svg
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#00594C"
+            stroke="#005c4b"
             strokeWidth="1.5"
             className="absolute bottom-8 left-8 w-40 h-40"
           >
@@ -222,7 +222,7 @@ const VerificationPage = ({
 
         <div
           className="
-            bg-[#005a4c]
+            bg-[#005c4b]
             w-full
             max-w-md
             rounded-xl
@@ -249,7 +249,7 @@ const VerificationPage = ({
           >
             <Check
               size={48}
-              className="text-[#005a4c]"
+              className="text-[#005c4b]"
               strokeWidth={4}
             />
           </div>

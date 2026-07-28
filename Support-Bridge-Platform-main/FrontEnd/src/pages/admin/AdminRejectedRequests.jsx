@@ -93,7 +93,7 @@ const AdminRejectedRequests = () => {
           )}
 
           <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
-            <div className="bg-[#005F54] p-4 text-white font-bold flex items-center justify-between">
+            <div className="bg-[#005c4b] p-4 text-white font-bold flex items-center justify-between">
               <span className="flex items-center gap-2">
                 <RotateCcw size={18} />
                 الطلبات المرفوضة
@@ -106,7 +106,7 @@ const AdminRejectedRequests = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-right text-sm">
                 <thead>
-                  <tr className="bg-[#005F54] text-white">
+                  <tr className="bg-[#005c4b] text-white">
                     <th className="p-4">رقم الطلب</th>
                     <th className="p-4">اسم الجهة</th>
                     <th className="p-4">نوع الجهة</th>
@@ -154,7 +154,7 @@ const AdminRejectedRequests = () => {
           </div>
         </main>
 
-        <footer className="bg-[#005F54] text-white py-2 text-center text-sm">
+        <footer className="bg-[#005c4b] text-white py-2 text-center text-sm">
           بياناتك مشفرة ومحمية بالكامل
         </footer>
 

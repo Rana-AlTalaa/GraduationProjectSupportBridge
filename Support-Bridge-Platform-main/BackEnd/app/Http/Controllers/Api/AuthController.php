@@ -3,17 +3,19 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Mail\OtpCodeMail;
 use App\Models\Beneficiary;
 use App\Models\Document;
 use App\Models\Household;
 use App\Models\Institution;
+use App\Models\OtpVerification;
 use App\Models\User;
 use App\Support\Audit;
-use App\Support\OtpCodeResolver;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -281,74 +283,97 @@ class AuthController extends Controller
     public function verifyOtp(Request $request)
     {
         $validated = $request->validate([
-            'email' => ['nullable', 'string'],
-            'otp' => ['required', 'string', 'size:5'],
+            'email' => ['required', 'email'],
+            'otp' => ['required', 'digits:5'],
             'purpose' => ['nullable', 'string', 'in:login,password_reset'],
         ]);
 
-        $demoCode = $this->resolveDemoOtpCode($validated['email'] ?? null);
+        $purpose = $validated['purpose'] ?? 'login';
+        $user = User::whereRaw('LOWER(email) = ?', [strtolower($validated['email'])])->first();
 
-        if ($validated['otp'] !== $demoCode) {
+        if (! $user) {
             return response()->json(['message' => 'Invalid OTP code.'], 401);
         }
 
-        Audit::record($request, 'auth.demo_otp_verified', null, [
-            'identifier' => $validated['email'] ?? null,
-            'purpose' => $validated['purpose'] ?? null,
-        ]);
+        $verification = OtpVerification::query()
+            ->where('user_id', $user->id)
+            ->where('purpose', $purpose)
+            ->whereNull('verified_at')
+            ->latest('id')
+            ->first();
 
-        if (($validated['purpose'] ?? null) === 'login') {
-            $user = User::where('email', $validated['email'] ?? null)->first();
-
-            if (! $user) {
-                return response()->json(['message' => 'User not found.'], 404);
-            }
-
-            if ($user->status !== 'active') {
-                return response()->json(['message' => 'Account is not active.'], 403);
-            }
-
-            $user->loadMissing([
-                'institution.documents',
-                'representative.institution.documents',
-                'beneficiary.household',
-            ]);
-
-            return response()->json([
-                'message' => 'Demo OTP verified.',
-                'demo' => true,
-                'user' => $this->userPayload($request, $user),
-                'token' => $user->createToken('api')->plainTextToken,
-            ]);
+        if (! $verification || $verification->expires_at->isPast()) {
+            return response()->json(['message' => 'OTP code has expired.'], 410);
         }
 
+        if (! Hash::check($validated['otp'], $verification->code)) {
+            return response()->json(['message' => 'Invalid OTP code.'], 401);
+        }
+
+        $verification->update(['verified_at' => now()]);
+        Audit::record($request, 'auth.otp_verified', $user, ['purpose' => $purpose]);
+
+        if ($purpose !== 'login') {
+            return response()->json(['message' => 'OTP verified.']);
+        }
+
+        if ($user->status !== 'active') {
+            return response()->json(['message' => 'Account is not active.'], 403);
+        }
+
+        $user->loadMissing([
+            'institution.documents',
+            'representative.institution.documents',
+            'beneficiary.household',
+        ]);
+
         return response()->json([
-            'message' => 'Demo OTP verified.',
-            'demo' => true,
+            'message' => 'OTP verified.',
+            'user' => $this->userPayload($request, $user),
+            'token' => $user->createToken('api')->plainTextToken,
         ]);
     }
 
     public function resendOtp(Request $request)
     {
         $validated = $request->validate([
-            'email' => ['nullable', 'string'],
+            'email' => ['required', 'email'],
+            'purpose' => ['nullable', 'string', 'in:login,password_reset'],
         ]);
 
-        $demoCode = $this->resolveDemoOtpCode($validated['email'] ?? null);
+        $purpose = $validated['purpose'] ?? 'login';
+        $user = User::whereRaw('LOWER(email) = ?', [strtolower($validated['email'])])->first();
 
-        Audit::record($request, 'auth.demo_otp_resent', null, [
-            'identifier' => $validated['email'] ?? null,
-        ]);
+        if ($user && $user->status === 'active') {
+            OtpVerification::query()
+                ->where('user_id', $user->id)
+                ->where('purpose', $purpose)
+                ->whereNull('verified_at')
+                ->update(['verified_at' => now()]);
+
+            $code = str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+            $verification = OtpVerification::create([
+                'user_id' => $user->id,
+                'email' => $user->email,
+                'phone' => $user->phone,
+                'code' => Hash::make($code),
+                'purpose' => $purpose,
+                'expires_at' => now()->addMinutes(10),
+            ]);
+
+            try {
+                Mail::to($user->email)->send(new OtpCodeMail($code, $purpose));
+            } catch (\Throwable $exception) {
+                $verification->delete();
+                throw $exception;
+            }
+
+            Audit::record($request, 'auth.otp_sent', $user, ['purpose' => $purpose]);
+        }
 
         return response()->json([
-            'message' => "Demo OTP code is {$demoCode}.",
-            'demo_otp' => $demoCode,
+            'message' => 'If the account exists, an OTP code has been sent.',
         ]);
-    }
-
-    private function resolveDemoOtpCode(?string $email): string
-    {
-        return OtpCodeResolver::forUserEmail($email);
     }
 
     public function me(Request $request)
@@ -370,22 +395,28 @@ class AuthController extends Controller
 
         $validated = $request->validate([
             'name' => ['sometimes', 'string', 'max:255'],
-            'email' => ['sometimes', 'email', 'unique:users,email,' . $user->id],
+            'email' => ['sometimes', 'email', 'unique:users,email,'.$user->id],
             'bio' => ['nullable', 'string'],
             'current_password' => ['nullable', 'string'],
             'new_password' => ['nullable', 'string', 'min:8'],
         ]);
 
-        if (!empty($validated['current_password']) && !empty($validated['new_password'])) {
-            if (!Hash::check($validated['current_password'], $user->password)) {
+        if (! empty($validated['current_password']) && ! empty($validated['new_password'])) {
+            if (! Hash::check($validated['current_password'], $user->password)) {
                 return response()->json(['message' => 'كلمة المرور الحالية غير صحيحة.'], 422);
             }
             $user->password = Hash::make($validated['new_password']);
         }
 
-        if (isset($validated['name'])) $user->name = $validated['name'];
-        if (isset($validated['email'])) $user->email = $validated['email'];
-        if (array_key_exists('bio', $validated)) $user->bio = $validated['bio'];
+        if (isset($validated['name'])) {
+            $user->name = $validated['name'];
+        }
+        if (isset($validated['email'])) {
+            $user->email = $validated['email'];
+        }
+        if (array_key_exists('bio', $validated)) {
+            $user->bio = $validated['bio'];
+        }
 
         $user->save();
 

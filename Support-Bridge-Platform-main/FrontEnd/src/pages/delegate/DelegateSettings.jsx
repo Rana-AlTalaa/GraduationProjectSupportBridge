@@ -5,7 +5,7 @@ const Toggle = ({ enabled, setEnabled }) => (
   <button
     onClick={() => setEnabled(!enabled)}
     className={`relative w-14 h-7 flex items-center rounded-full transition-colors duration-300
-      ${enabled ? 'bg-[#0a5d52]' : 'bg-gray-300'}`}
+      ${enabled ? 'bg-[#005c4b]' : 'bg-gray-300'}`}
   >
     <span
       className={`absolute top-1 left-1 w-5 h-5 bg-white rounded-full shadow-md
@@ -18,7 +18,7 @@ const Toggle = ({ enabled, setEnabled }) => (
 const Section = ({ title, children }) => (
   <section className="bg-[#cdd8d6] rounded-2xl shadow-sm overflow-hidden">
 
-    <div className="bg-[#0a5d52] px-5 py-3">
+    <div className="bg-[#005c4b] px-5 py-3">
 
       <h2 className="text-white font-bold text-lg text-right">
         {title}
@@ -76,7 +76,7 @@ export default function DelegateSettings() {
       </header>
 
       {/* Title */}
-      <div className="bg-[#0a5d52] text-white py-10 px-4 text-center">
+      <div className="bg-[#005c4b] text-white py-10 px-4 text-center">
 
         <h1 className="text-3xl font-bold mb-3">
           إعدادات الحساب
