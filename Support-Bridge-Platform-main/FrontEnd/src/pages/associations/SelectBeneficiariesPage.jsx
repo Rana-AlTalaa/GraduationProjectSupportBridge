@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Eye,
-  Filter,
+  RotateCcw,
   ChevronRight,
   ChevronLeft,
   Loader2,
+  Send,
 } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import api from '../../lib/api';
@@ -51,6 +52,51 @@ const labelMaps = {
     rent_house: 'بيت إيجار',
     tent: 'خيمة',
   },
+};
+
+const dedicatedFilterOptions = {
+  regions: gazaCityOptions.map(({ value, label }) => ({ value, label })),
+  diseases: [
+    { value: 'diabetes', label: 'سكري' },
+    { value: 'pressure', label: 'ضغط' },
+    { value: 'heart', label: 'أمراض القلب' },
+    { value: 'cancer', label: 'سرطان' },
+    { value: 'kidney_failure', label: 'فشل كلوي' },
+    { value: 'respiratory_condition', label: 'أمراض الجهاز التنفسي' },
+  ],
+  statuses: [
+    { value: 'single', label: 'أعزب' },
+    { value: 'married', label: 'متزوج' },
+    { value: 'widowed', label: 'أرمل' },
+    { value: 'divorced', label: 'مطلق' },
+  ],
+  disabilities: [
+    { value: 'physical', label: 'إعاقة حركية' },
+    { value: 'sensory', label: 'إعاقة حسية' },
+    { value: 'mental', label: 'إعاقة ذهنية' },
+    { value: 'psychological', label: 'إعاقة نفسية' },
+    { value: 'hearing_support', label: 'إعاقة سمعية' },
+  ],
+  housings: [
+    { value: 'parents_house', label: 'بيت العائلة' },
+    { value: 'camp', label: 'مخيم' },
+    { value: 'shelter', label: 'مركز إيواء' },
+    { value: 'temporary_shelter', label: 'مأوى مؤقت' },
+    { value: 'owned_house', label: 'بيت ملك' },
+    { value: 'rent_house', label: 'بيت إيجار' },
+    { value: 'tent', label: 'خيمة' },
+  ],
+  familySizes: [
+    { value: '1-3', label: 'من 1 إلى 3 أفراد' },
+    { value: '4-6', label: 'من 4 إلى 6 أفراد' },
+    { value: '7+', label: '7 أفراد فأكثر' },
+  ],
+  ageGroups: [
+    { value: '0-5', label: 'من الولادة إلى 5 سنوات' },
+    { value: '6-17', label: 'من 6 إلى 17 سنة' },
+    { value: '18-59', label: 'من 18 إلى 59 سنة' },
+    { value: '60+', label: '60 سنة فأكثر' },
+  ],
 };
 
 const displayValue = (group, value, fallback = 'غير محدد') => {
@@ -144,11 +190,11 @@ const SelectBeneficiariesPage = () => {
   const [filters, setFilters] = useState({
     region: '',
     disease: '',
-    status: '',
+    maritalStatus: '',
     disability: '',
     housing: '',
-    members: '',
-    ageCount: '',
+    familySize: '',
+    ageGroup: '',
   });
 
   // ==============================
@@ -176,11 +222,11 @@ const SelectBeneficiariesPage = () => {
   // ==============================
 
   const [filterOptions, setFilterOptions] = useState({
-    regions: [],
-    diseases: [],
-    statuses: [],
-    disabilities: [],
-    housings: [],
+    regions: dedicatedFilterOptions.regions,
+    diseases: dedicatedFilterOptions.diseases,
+    statuses: dedicatedFilterOptions.statuses,
+    disabilities: dedicatedFilterOptions.disabilities,
+    housings: dedicatedFilterOptions.housings,
   });
 
   // ==============================
@@ -227,7 +273,13 @@ const SelectBeneficiariesPage = () => {
 
       const res = await api.get('/beneficiaries', {
         params: {
-          ...filters,
+          region: filters.region || undefined,
+          disease: filters.disease || undefined,
+          marital_status: filters.maritalStatus || undefined,
+          disability: filters.disability || undefined,
+          housing: filters.housing || undefined,
+          family_size: filters.familySize || undefined,
+          age_group: filters.ageGroup || undefined,
           page,
         },
       });
@@ -311,16 +363,6 @@ const SelectBeneficiariesPage = () => {
   };
 
   // ==============================
-  // Apply Filters
-  // ==============================
-
-  const applyFilters = () => {
-
-    fetchBeneficiaries(1);
-
-  };
-
-  // ==============================
   // Save Report
   // ==============================
 
@@ -367,18 +409,6 @@ const SelectBeneficiariesPage = () => {
       <header className="bg-[#0b4f86] text-white p-4 md:p-6">
 
         <div className="max-w-7xl mx-auto">
-
-          <div className="flex justify-end mb-6">
-
-            <button
-              onClick={handleSave}
-              className="bg-[#0875d1] hover:bg-[#0d9488] text-white px-6 py-2 rounded-lg text-sm font-bold transition shadow-lg"
-            >
-              حفظ وإرسال تقرير للمندوب
-            </button>
-
-          </div>
-
           <h1 className="text-xl md:text-3xl text-center font-bold">
 
             اختيار المستفيدين الذين يمتلكون الأحقية بإستلام المساعدة
@@ -423,11 +453,11 @@ const SelectBeneficiariesPage = () => {
             <FilterInput
               label="الحالة الاجتماعية"
               options={filterOptions.statuses}
-              value={filters.status}
+              value={filters.maritalStatus}
               onChange={(value) =>
                 setFilters((prev) => ({
                   ...prev,
-                  status: value,
+                  maritalStatus: value,
                 }))
               }
             />
@@ -458,45 +488,49 @@ const SelectBeneficiariesPage = () => {
 
             <FilterInput
               label="عدد أفراد الأسرة"
-              type="text"
-              placeholder="أدخل العدد"
-              value={filters.members}
+              options={dedicatedFilterOptions.familySizes}
+              value={filters.familySize}
               onChange={(value) =>
                 setFilters((prev) => ({
                   ...prev,
-                  members: value,
+                  familySize: value,
                 }))
               }
             />
 
             <FilterInput
-              label="عدد الأشخاص حسب العمر"
-              type="text"
-              placeholder="أدخل العدد"
-              value={filters.ageCount}
+              label="الفئة العمرية للمستفيد"
+              options={dedicatedFilterOptions.ageGroups}
+              value={filters.ageGroup}
               onChange={(value) =>
                 setFilters((prev) => ({
                   ...prev,
-                  ageCount: value,
+                  ageGroup: value,
                 }))
               }
             />
 
           </div>
-
-          {/* Apply Button */}
           <div className="flex justify-center mt-8">
-
             <button
-              onClick={applyFilters}
-              className="bg-white text-[#0b4f86] px-8 py-2 rounded-lg font-bold flex items-center gap-2 hover:bg-gray-100 transition"
+              onClick={() => {
+                setFilters({
+                  region: '',
+                  disease: '',
+                  maritalStatus: '',
+                  disability: '',
+                  housing: '',
+                  familySize: '',
+                  ageGroup: '',
+                });
+                setCurrentPage(1);
+              }}
+              className="flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-2.5 font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-[#0b4f86] focus:outline-none focus:ring-2 focus:ring-white/70"
             >
-              <Filter size={18} />
-              تطبيق الفلاتر
+              <RotateCcw size={18} />
+              إعادة ضبط الفلاتر
             </button>
-
           </div>
-
         </section>
 
         {/* Results */}
@@ -635,6 +669,22 @@ const SelectBeneficiariesPage = () => {
                   <ChevronLeft size={18} />
                 </button>
 
+              </div>
+
+              <div className="border-t border-slate-200 bg-white/70 px-4 py-5">
+                <div className="flex justify-center">
+                  <button
+                    onClick={handleSave}
+                    disabled={selectedBeneficiaries.length === 0}
+                    className="group inline-flex min-w-[280px] items-center justify-center gap-3 rounded-xl bg-gradient-to-l from-[#0aa06e] to-[#0875d1] px-7 py-3 text-sm font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl hover:shadow-blue-900/20 focus:outline-none focus:ring-4 focus:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:scale-100"
+                  >
+                    <Send size={19} className="transition-transform duration-300 group-hover:-translate-x-1" />
+                    حفظ وإرسال التقرير للمندوب
+                    <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs">
+                      {selectedBeneficiaries.length}
+                    </span>
+                  </button>
+                </div>
               </div>
 
             </>

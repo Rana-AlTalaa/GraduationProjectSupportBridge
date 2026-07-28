@@ -1,462 +1,292 @@
-import React, { useEffect, useState } from 'react';
+import { createElement, useEffect, useMemo, useState } from 'react';
 import {
-  ArrowLeft, CheckCircle, Layers, Users, TrendingUp,
-  Settings,
+  Activity,
+  ArrowLeft,
+  FolderKanban,
+  Loader2,
+  MapPinned,
+  Plus,
+  UsersRound,
 } from 'lucide-react';
-
 import { useNavigate } from 'react-router-dom';
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Legend,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
 import api from '../../lib/api';
-import Footer from '../../components/Footer';
-import NotificationBellButton from '../../components/NotificationBellButton';
-import useAuthStore from '../../stores/useAuthStore';
 
-import appLogo from '../../assets/lego.png';
+const COLORS = ['#0875d1', '#0aa06e', '#f59e0b', '#ef4444', '#64748b'];
+
+const statusLabels = {
+  draft: 'مسودة',
+  pending: 'قيد المراجعة',
+  active: 'نشط',
+  completed: 'مكتمل',
+  suspended: 'موقوف',
+};
+
+const statusStyles = {
+  draft: 'bg-slate-100 text-slate-700',
+  pending: 'bg-amber-100 text-amber-700',
+  active: 'bg-emerald-100 text-emerald-700',
+  completed: 'bg-blue-100 text-blue-700',
+  suspended: 'bg-red-100 text-red-700',
+};
 
 const DashboardPage = () => {
-
   const navigate = useNavigate();
-  const clearAuth = useAuthStore((state) => state.clearAuth);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [institution, setInstitution] = useState({});
+  const [projects, setProjects] = useState([]);
+  const [delegates, setDelegates] = useState([]);
 
-  // ================= STATES =================
+  useEffect(() => {
+    let active = true;
 
-  const [dashboard, setDashboard] = useState({
-    association:{},
-    projects:[],
-    delegates:[],
-    statistics:{},
-  });
+    const loadDashboard = async () => {
+      try {
+        setLoading(true);
+        setError('');
 
-  // ================= API =================
+        const [meResponse, projectsResponse, delegatesResponse] = await Promise.all([
+          api.get('/auth/me'),
+          api.get('/aid-projects', { params: { per_page: 100 } }),
+          api.get('/representatives', { params: { per_page: 100 } }),
+        ]);
 
-  useEffect(() => { getDashboard(); }, []);
+        if (!active) return;
+        setInstitution(meResponse.data.user.institution || {});
+        setProjects(projectsResponse.data.data || []);
+        setDelegates(delegatesResponse.data.data || []);
+      } catch (requestError) {
+        if (active) {
+          setError(requestError.response?.data?.message || 'تعذر تحميل بيانات لوحة المؤسسة.');
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
 
-  const getDashboard = async () => {
+    loadDashboard();
+    return () => { active = false; };
+  }, []);
 
-    try {
+  const statistics = useMemo(() => {
+    const assignments = projects.reduce((sum, project) => sum + Number(project.assignments_count || 0), 0);
+    const distributions = projects.reduce((sum, project) => sum + Number(project.distributions_count || 0), 0);
 
-      const [meResponse, projectsResponse, delegatesResponse] = await Promise.all([
-        api.get('/auth/me'),
-        api.get('/aid-projects'),
-        api.get('/representatives'),
-      ]);
+    return {
+      projects: projects.length,
+      delegates: delegates.length,
+      beneficiaries: assignments,
+      efficiency: assignments ? Math.round((distributions / assignments) * 100) : 0,
+    };
+  }, [projects, delegates]);
 
-      const institution = meResponse.data.user.institution || {};
-      const projects = projectsResponse.data.data || [];
-      const delegates = delegatesResponse.data.data || [];
+  const projectStatusData = useMemo(() => {
+    const grouped = projects.reduce((result, project) => {
+      const status = project.status || 'draft';
+      result[status] = (result[status] || 0) + 1;
+      return result;
+    }, {});
 
-      setDashboard({
-        association: {
-          name: institution.name || 'المؤسسة',
-          license_number: institution.license_number || '-',
-          created_at: institution.created_at
-            ? new Date(institution.created_at).toLocaleDateString('ar')
-            : '-',
-          main_region: institution.city || institution.address || '-',
-          logo: institution.logo_image_url || institution.logo_url || null,
-          status: institution.status || '-',
-        },
+    return Object.entries(grouped).map(([status, value]) => ({
+      name: statusLabels[status] || status,
+      value,
+    }));
+  }, [projects]);
 
-        projects: projects.map((project) => {
-          const assignments = project.assignments_count || 0;
-          const distributions = project.distributions_count || 0;
+  const regionData = useMemo(() => {
+    const grouped = projects.reduce((result, project) => {
+      const region = project.target_region || 'غير محدد';
+      if (!result[region]) result[region] = { region, projects: 0, beneficiaries: 0 };
+      result[region].projects += 1;
+      result[region].beneficiaries += Number(project.assignments_count || 0);
+      return result;
+    }, {});
 
-          return {
-            id: project.id,
-            title: project.name,
-            region: project.target_region || '-',
-            progress: assignments > 0 ? Math.round((distributions / assignments) * 100) : 0,
-            date: project.starts_at
-              ? new Date(project.starts_at).toLocaleDateString('ar')
-              : '-',
-            img: project.representative?.user?.avatar_url || null,
-            imageFallback: project.representative?.user?.name || project.name || 'م',
-          };
-        }),
+    return Object.values(grouped).slice(0, 7);
+  }, [projects]);
 
-        delegates: delegates.map((delegate) => ({
-          id: delegate.id,
-          name: delegate.user.name,
-          region: delegate.region || '-',
-          date: delegate.created_at
-            ? new Date(delegate.created_at).toLocaleDateString('ar')
-            : '-',
-          img: delegate.user?.avatar_url || null,
-        })),
-
-        statistics: {
-          total_aids: projects.length.toLocaleString('ar'),
-          total_beneficiaries: projects
-            .reduce((sum, project) => sum + (project.assignments_count || 0), 0)
-            .toLocaleString('ar'),
-          distribution_efficiency: (() => {
-            const assignments = projects.reduce((sum, project) => sum + (project.assignments_count || 0), 0);
-            const distributions = projects.reduce((sum, project) => sum + (project.distributions_count || 0), 0);
-            return assignments > 0 ? `${Math.round((distributions / assignments) * 100)}%` : '0%';
-          })(),
-        },
-      });
-
-    } catch (err) {
-      console.log(err);
-    }
-  };
-
-  // ================= HELPERS =================
-
-  const progressColor = progress =>
-    progress >= 80 ? 'bg-green-600'
-    : progress >= 50 ? 'bg-yellow-500'
-    : 'bg-red-500';
-
-  const associationInitial = (dashboard.association.name || 'م')
-    .trim()
-    .charAt(0);
-
-  const metrics = [
-    {
-      label:'إجمالي المساعدات الموزعة',
-      value:dashboard.statistics.total_aids,
-      unit:'مساعدة',
-      icon:<Layers size={22} />,
-      color:'bg-[#6d8f8a]',
-    },
-    {
-      label:'عدد المستفيدين الكليين',
-      value:dashboard.statistics.total_beneficiaries,
-      unit:'مستفيد',
-      icon:<Users size={22} />,
-      color:'bg-[#f0c8cf]',
-    },
-    {
-      label:'نسبة كفاءة التوزيع',
-      value:dashboard.statistics.distribution_efficiency,
-      unit:'',
-      icon:<TrendingUp size={22} />,
-      color:'bg-[#e7c27f]',
-    },
+  const cards = [
+    { label: 'إجمالي المشاريع', value: statistics.projects, icon: FolderKanban, accent: 'from-[#0875d1] to-[#0b4f86]' },
+    { label: 'المناديب', value: statistics.delegates, icon: UsersRound, accent: 'from-[#0aa06e] to-[#0875d1]' },
+    { label: 'المستفيدون المسجلون', value: statistics.beneficiaries, icon: MapPinned, accent: 'from-[#0b4f86] to-[#061f3d]' },
+    { label: 'كفاءة التوزيع', value: `${statistics.efficiency}%`, icon: Activity, accent: 'from-[#0aa06e] to-[#0b4f86]' },
   ];
 
+  if (loading) {
+    return (
+      <div className="flex min-h-[65vh] items-center justify-center">
+        <Loader2 className="animate-spin text-[#0875d1]" size={42} />
+      </div>
+    );
+  }
+
   return (
-    <div dir="rtl" className="min-h-screen bg-[#d4dedd] flex flex-col font-sans">
-
-      {/* HEADER */}
-
-      <header className="flex justify-between bg-[#0b4f86] items-center px-4 py-3 md:px-8 md:py-4 lg:px-16 lg:py-4" dir="ltr">
-
-        <div className="flex gap-3 md:gap-4 items-center text-[#f4f4f4]">
-
-          <button onClick={() => navigate(-1)} className="hover:opacity-70 transition-opacity cursor-pointer">
-            <ArrowLeft size={22} className="md:w-6 md:h-6 lg:w-7 lg:h-7" />
-          </button>
-
-          <NotificationBellButton
-            onClick={() => navigate('/associations/notifications')}
-            className="bg-[#061f3d] text-white p-3 rounded-lg hover:bg-[#061f3d] transition cursor-pointer"
-            iconClassName="md:w-6 md:h-6 lg:w-7 lg:h-7"
-          />
-
-          <button
-            onClick={() => navigate('/associations/settings')}
-            className="bg-[#061f3d] text-white p-3 rounded-lg hover:bg-[#061f3d] transition cursor-pointer"
-          >
-            <Settings size={22} className="md:w-6 md:h-6 lg:w-7 lg:h-7" />
-          </button>
-
-        </div>
-
-        <div className="flex items-center gap-2">
-
-          <span className="text-base md:text-lg lg:text-xl font-bold text-[#f9f9f9]">
-            الصفحة الرئيسية
-          </span>
-
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-black/5 md:h-12 md:w-12">
-            <img src={appLogo} alt="شعار جسر الدعم" className="h-full w-full object-contain" />
+    <div className="mx-auto w-full max-w-[1500px] space-y-6 px-4 py-6 md:px-7" dir="rtl">
+      <section className="overflow-hidden rounded-3xl bg-gradient-to-l from-[#061f3d] via-[#0b4f86] to-[#0875d1] p-6 text-white shadow-xl shadow-blue-950/15 md:p-8">
+        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
+          <div>
+            <p className="mb-2 text-sm font-semibold text-blue-100">لوحة متابعة المؤسسة</p>
+            <h1 className="text-2xl font-black md:text-3xl">{institution.name || 'المؤسسة'}</h1>
+            <p className="mt-2 text-sm text-white/70">
+              متابعة المشاريع والمناديب وعمليات توزيع المساعدات من مكان واحد.
+            </p>
           </div>
-
-        </div>
-
-      </header>
-
-      {/* MAIN */}
-
-      <main className="max-w-[1400px] mx-auto w-full px-8 py-7 space-y-7">
-
-        {/* LOGOUT */}
-
-        <div className="flex justify-end">
-
-          <button
-            onClick={() => {
-              clearAuth();
-              navigate('/login');
-            }}
-            className="bg-[#2386df] hover:bg-[#1769aa] transition text-white px-14 py-3 rounded-3xl text-xl shadow-sm cursor-pointer"
-          >
-            تسجيل خروج
-          </button>
-
-        </div>
-
-        {/* TOP SECTION */}
-
-        <div className="grid grid-cols-1 xl:grid-cols-[1.10fr_1fr] gap-6 items-stretch">
-
-          {/* ASSOCIATION */}
-
-          <div className="bg-[#b8d0cb] rounded-[22px] overflow-hidden flex flex-col">
-
-            <div className="bg-[#8fb4d7] px-5 py-4 flex-1">
-
-              {[
-                { label:'رقم الترخيص', value:dashboard.association.license_number },
-                { label:'تاريخ التأسيس', value:dashboard.association.created_at },
-                { label:'المنطقة الرئيسية', value:dashboard.association.main_region },
-              ].map((item,i) => (
-
-                <div key={i} className="flex justify-between items-center py-2 border-b border-black/5 last:border-0">
-
-                  <span className="text-[#1d4b43] text-[13px] font-bold">
-                    {item.value}
-                  </span>
-
-                  <span className="text-[#e8f0ee] text-[13px]">
-                    {item.label}
-                  </span>
-
-                </div>
-
-              ))}
-
-              <div className="flex justify-end mt-3">
-                <CheckCircle size={20} className="text-[#0f8d57]" />
-              </div>
-
-            </div>
-
-            <div className="bg-[#d7e3e0] flex flex-col items-center gap-3 py-6 px-4">
-
-              <div className="w-[80px] h-[80px] rounded-full bg-white border-2 border-red-200 overflow-hidden flex items-center justify-center">
-                {dashboard.association.logo ? (
-                  <img src={dashboard.association.logo} alt={dashboard.association.name} className="w-full h-full object-contain p-1" />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-[#1769aa] text-3xl font-bold text-white">
-                    {associationInitial}
-                  </div>
-                )}
-              </div>
-
-              <h3 className="text-[17px] font-bold text-[#1a1a1a] text-center leading-snug">
-                {dashboard.association.name}
-              </h3>
-
-              <button className="bg-[#cda45c] text-white px-7 py-1.5 rounded-full text-sm font-bold">
-                {dashboard.association.status}
-              </button>
-
-            </div>
-
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => navigate('/associations/create-project')}
+              className="flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 font-bold text-[#0b4f86] shadow-lg transition hover:-translate-y-0.5 hover:bg-blue-50"
+            >
+              <Plus size={18} />
+              مشروع جديد
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/associations/add-delegate')}
+              className="flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-2.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/20"
+            >
+              <Plus size={18} />
+              إضافة مندوب
+            </button>
           </div>
-
-          {/* PROJECTS */}
-
-          <div className="rounded-[22px] bg-gradient-to-br from-[#159a63] to-[#0875d1] p-5 text-white shadow-lg shadow-[#0875d1]/15">
-
-            <div className="flex justify-between items-start mb-5">
-
-              <div className="flex flex-col gap-2 items-start">
-
-                <div className="flex gap-1.5 items-center">
-                  <span className="w-10 h-1.5 rounded-full bg-[#0b4f86]" />
-                  <span className="w-5 h-1.5 rounded-full bg-[#8fb4d7]" />
-                </div>
-
-                <button onClick={() => navigate('/associations/create-project')} className="bg-[#2386df] hover:bg-[#1769aa] transition text-white px-4 py-1.5 rounded-2xl text-sm font-bold cursor-pointer">
-                  مساعدة جديدة
-                </button>
-
-              </div>
-
-              <h2 className="text-[22px] font-bold text-white">
-                المشاريع النشطة
-              </h2>
-
-            </div>
-
-            <div className="space-y-3">
-
-              {dashboard.projects.map(project => (
-
-                <div
-                  key={project.id}
-                  onClick={() => navigate(`/associations/project/${project.id}`)}
-                  className="bg-[#c8d9d5] rounded-[18px] px-3 py-3 flex items-center gap-3 cursor-pointer hover:bg-[#b8ceca] transition-all"
-                >
-
-                  <div className="w-[68px] h-[68px] rounded-[12px] overflow-hidden flex-shrink-0 bg-[#aec5da] flex items-center justify-center">
-                    {project.img ? (
-                      <img src={project.img} alt={project.title} className="w-full h-full object-cover" />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-[#1769aa] text-2xl font-bold text-white">
-                        {project.imageFallback.trim().charAt(0)}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex-1 text-right">
-
-                    <h3 className="text-[15px] font-bold text-[#1c1c1c] mb-0.5">
-                      {project.title}
-                    </h3>
-
-                    <p className="text-[12px] text-[#3a6b63] mb-2">
-                      {project.region}
-                    </p>
-
-                    <div className="w-full h-[5px] bg-[#aec5da] rounded-full overflow-hidden">
-
-                      <div
-                        className={`${progressColor(project.progress)} h-full rounded-full`}
-                        style={{ width:`${project.progress}%` }}
-                      />
-
-                    </div>
-
-                    <p className="text-[11px] text-[#7f8c89] mt-1 text-left">
-                      {project.date}
-                    </p>
-
-                  </div>
-
-                </div>
-
-              ))}
-
-            </div>
-
-          </div>
-
         </div>
+      </section>
 
-        {/* DELEGATES */}
+      {error && <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-700">{error}</div>}
 
-        <div className="bg-[#d7e3e0] rounded-[22px] overflow-hidden shadow-sm">
-
-          <div className="bg-[#8fb4d7] px-8 py-5 flex justify-between items-center">
-
-            <h2 className="text-3xl font-bold text-black">
-              المندوبين الميدانيين
-            </h2>
-
-            <div className="flex items-center gap-4">
-
-              <button
-                onClick={() => navigate('/associations/add-delegate')}
-                className="bg-[#2386df] hover:bg-[#1769aa] transition text-white px-4 py-1.5 rounded-2xl text-sm font-bold flex items-center gap-1 cursor-pointer"
-              >
-                + إضافة مندوب
-              </button>
-
-              <span className="text-[#0b4f86] text-xl font-bold">
-                على رأس العمل : {dashboard.delegates.length}
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {cards.map(({ label, value, icon, accent }) => (
+          <article key={label} className="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+            <span className={`absolute inset-y-0 right-0 w-1.5 bg-gradient-to-b ${accent}`} />
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-semibold text-slate-500">{label}</p>
+                <p className="mt-2 text-3xl font-black text-[#061f3d]">{value}</p>
+              </div>
+              <span className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${accent} text-white shadow-md`}>
+                {createElement(icon, { size: 23 })}
               </span>
-
             </div>
+          </article>
+        ))}
+      </section>
 
+      <section className="grid grid-cols-1 gap-5 xl:grid-cols-5">
+        <article className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm xl:col-span-2">
+          <div className="mb-4">
+            <h2 className="text-lg font-black text-[#061f3d]">حالة المشاريع</h2>
+            <p className="text-xs text-slate-500">توزيع المشاريع حسب الحالة الحالية</p>
           </div>
+          <div className="h-72">
+            {projectStatusData.length ? (
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie data={projectStatusData} dataKey="value" nameKey="name" innerRadius={62} outerRadius={95} paddingAngle={4}>
+                    {projectStatusData.map((entry, index) => <Cell key={entry.name} fill={COLORS[index % COLORS.length]} />)}
+                  </Pie>
+                  <Tooltip />
+                  <Legend />
+                </PieChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="flex h-full items-center justify-center text-sm text-slate-400">لا توجد مشاريع لعرضها</div>
+            )}
+          </div>
+        </article>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 p-8">
+        <article className="rounded-3xl border border-slate-100 bg-white p-5 shadow-sm xl:col-span-3">
+          <div className="mb-4">
+            <h2 className="text-lg font-black text-[#061f3d]">المشاريع والمستفيدون حسب المنطقة</h2>
+            <p className="text-xs text-slate-500">مقارنة حجم العمل بين مناطق الاستهداف</p>
+          </div>
+          <div className="h-72">
+            {regionData.length ? (
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={regionData} margin={{ top: 8, right: 5, left: 5, bottom: 10 }}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                  <XAxis dataKey="region" tick={{ fontSize: 11 }} />
+                  <YAxis tick={{ fontSize: 11 }} />
+                  <Tooltip />
+                  <Legend />
+                  <Bar dataKey="projects" name="المشاريع" fill="#0875d1" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="beneficiaries" name="المستفيدون" fill="#0aa06e" radius={[6, 6, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="flex h-full items-center justify-center text-sm text-slate-400">لا توجد بيانات مناطق لعرضها</div>
+            )}
+          </div>
+        </article>
+      </section>
 
-            {dashboard.delegates.map(delegate => (
-
-              <div
-                key={delegate.id}
-                onClick={() => navigate(`/associations/delegate/${delegate.id}`)}
-                className="flex items-center justify-between gap-5 cursor-pointer"
-              >
-
-                <div className="w-36 h-52 rounded-3xl overflow-hidden bg-white shadow-sm flex-shrink-0">
-                  {delegate.img ? (
-                    <img src={delegate.img} alt={delegate.name} className="w-full h-full object-cover object-top" />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-[#aec5da] text-4xl font-bold text-white">
-                      {delegate.name?.charAt(0) || 'م'}
-                    </div>
-                  )}
+      <section className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+        <article className="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm">
+          <div className="flex items-center justify-between border-b border-slate-100 p-5">
+            <div>
+              <h2 className="text-lg font-black text-[#061f3d]">أحدث المشاريع</h2>
+              <p className="text-xs text-slate-500">آخر المشاريع المضافة للمؤسسة</p>
+            </div>
+            <button type="button" onClick={() => navigate('/associations/projects')} className="flex items-center gap-1 text-sm font-bold text-[#0875d1] hover:text-[#0aa06e]">
+              عرض الكل <ArrowLeft size={16} />
+            </button>
+          </div>
+          <div className="divide-y divide-slate-100">
+            {projects.slice(0, 5).map((project) => (
+              <button key={project.id} type="button" onClick={() => navigate(`/associations/project/${project.id}`)} className="flex w-full items-center justify-between gap-4 p-4 text-right transition hover:bg-blue-50/50">
+                <div>
+                  <p className="font-bold text-slate-800">{project.name}</p>
+                  <p className="mt-1 text-xs text-slate-500">{project.target_region || 'منطقة غير محددة'}</p>
                 </div>
-
-                <div className="text-right flex-1">
-
-                  <h3 className="text-lg font-bold text-[#1a1a1a] mb-1">
-                    {delegate.name}
-                  </h3>
-
-                  <p className="text-sm text-gray-500">
-                    {delegate.region}
-                  </p>
-
-                  <p className="text-xs text-gray-400 mt-3">
-                    تاريخ الإنضمام: {delegate.date}
-                  </p>
-
-                </div>
-
-              </div>
-
+                <span className={`rounded-full px-3 py-1 text-xs font-bold ${statusStyles[project.status] || statusStyles.draft}`}>
+                  {statusLabels[project.status] || project.status}
+                </span>
+              </button>
             ))}
-
+            {!projects.length && <p className="p-8 text-center text-sm text-slate-400">لم تتم إضافة مشاريع بعد</p>}
           </div>
+        </article>
 
-        </div>
-
-        {/* METRICS */}
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-
-          {metrics.map((m,i) => (
-
-            <div key={i} className="bg-[#0b4f86] rounded-[20px] flex items-center overflow-hidden shadow-sm">
-
-              <div className="p-5">
-
-                <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center text-white">
-                  {m.icon}
-                </div>
-
-              </div>
-
-              <div className="flex-1 text-right py-5 pr-2">
-
-                <p className="text-white text-sm opacity-80 mb-1">
-                  {m.label}
-                </p>
-
-                <h3 className="text-white text-4xl font-bold">
-                  {m.value}
-                </h3>
-
-                {m.unit && (
-                  <span className="text-white/70 text-xs">
-                    {m.unit}
-                  </span>
-                )}
-
-              </div>
-
-              <div className={`w-3 self-stretch ${m.color}`} />
-
+        <article className="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm">
+          <div className="flex items-center justify-between border-b border-slate-100 p-5">
+            <div>
+              <h2 className="text-lg font-black text-[#061f3d]">أحدث المناديب</h2>
+              <p className="text-xs text-slate-500">فريق العمل الميداني للمؤسسة</p>
             </div>
-
-          ))}
-
-        </div>
-
-      </main>
-
-      {/* FOOTER */}
-
-      <Footer />
-
+            <button type="button" onClick={() => navigate('/associations/delegates')} className="flex items-center gap-1 text-sm font-bold text-[#0875d1] hover:text-[#0aa06e]">
+              عرض الكل <ArrowLeft size={16} />
+            </button>
+          </div>
+          <div className="divide-y divide-slate-100">
+            {delegates.slice(0, 5).map((delegate) => (
+              <button key={delegate.id} type="button" onClick={() => navigate(`/associations/delegate/${delegate.id}`)} className="flex w-full items-center gap-3 p-4 text-right transition hover:bg-blue-50/50">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-[#0875d1] to-[#0aa06e] font-black text-white">
+                  {delegate.user?.avatar_url
+                    ? <img src={delegate.user.avatar_url} alt="" className="h-full w-full object-cover" />
+                    : delegate.user?.name?.charAt(0) || 'م'}
+                </span>
+                <span>
+                  <span className="block font-bold text-slate-800">{delegate.user?.name || 'مندوب'}</span>
+                  <span className="mt-1 block text-xs text-slate-500">{delegate.region || 'منطقة غير محددة'}</span>
+                </span>
+              </button>
+            ))}
+            {!delegates.length && <p className="p-8 text-center text-sm text-slate-400">لم تتم إضافة مناديب بعد</p>}
+          </div>
+        </article>
+      </section>
     </div>
   );
 };

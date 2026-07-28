@@ -12,7 +12,7 @@ import Navbar from "../../components/Navbar";
 
 import { useNavigate } from "react-router-dom";
 
-import { useState } from "react";
+import { createElement, useState } from "react";
 
 import api from "../../lib/api";
 import { gazaCityOptions } from "../../data/gazaLocations";
@@ -101,7 +101,7 @@ const InputField = ({
             pointer-events-none
           "
         >
-          <Icon size={20} />
+          {createElement(Icon, { size: 20 })}
         </div>
       )}
     </div>
@@ -123,6 +123,7 @@ const UploadBox = ({
   onChange,
   onRemove,
   error,
+  icon: Icon,
 }) => {
 
   return (
@@ -152,7 +153,7 @@ const UploadBox = ({
       />
 
       <div className="bg-white/30 p-3 rounded-xl">
-        <Icon className="text-white" size={28} />
+        {createElement(Icon, { className: "text-white", size: 28 })}
       </div>
 
       <span className="text-sm font-bold text-white">

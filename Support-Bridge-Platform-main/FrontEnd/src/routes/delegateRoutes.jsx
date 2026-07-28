@@ -15,7 +15,7 @@ const DelegateRoutes = () => (
     <Route path="/delegate/dashboard" element={<DelegateDashboard />} />
     <Route path="/delegate/scanner" element={<QRScanner />} />
     <Route path="/delegate/scanner-result" element={<ScannerPage />} />
-    <Route path="/delegate/notifications" element={<NotificationsPage />} />
+    <Route path="/delegate/messages" element={<NotificationsPage />} />
     <Route path="/delegate/report" element={<ReportIssuancePage />} />
     <Route path="/delegate/institution" element={<InstitutionDashboard />} />
     <Route path="/delegate/profile" element={<DelegateProfile />} />

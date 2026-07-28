@@ -1,16 +1,12 @@
 import {
-  AlertCircle,
   ArrowLeft,
-  Bell,
-  CheckCircle2,
-  Mail,
   Paperclip,
   Smile,
   Users,
   X,
 } from "lucide-react";
-import { Outlet, useNavigate, useLocation } from "react-router-dom";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
 import api from "../../lib/api";
 
 const emojiOptions = ["🙂", "👍", "✅", "🙏", "📎", "📄"];
@@ -49,7 +45,6 @@ const NotificationsPage = () => {
     online: true,
   });
   const [messages, setMessages] = useState([]);
-  const [notifications, setNotifications] = useState([]);
 
   useEffect(() => {
     api.get("/notifications")
@@ -61,7 +56,6 @@ const NotificationsPage = () => {
           online: true,
         });
         setMessages(response.data.messages || []);
-        setNotifications(response.data.notifications || []);
       })
       .catch((error) => console.error(error));
   }, []);
@@ -74,11 +68,6 @@ const NotificationsPage = () => {
       setSelectedFile(location.state.prefillFiles[0]);
     }
   }, [location.state]);
-
-  const unreadCount = useMemo(
-    () => notifications.filter((n) => !n.is_read && !n.read).length,
-    [notifications],
-  );
 
   const handleFileChange = (event) => {
     const file = event.target.files?.[0];
@@ -93,17 +82,6 @@ const NotificationsPage = () => {
   const addEmoji = (emoji) => {
     setMessageText((prev) => prev + emoji);
     setShowEmoji(false);
-  };
-
-  const markAllRead = async () => {
-    const previous = notifications;
-    setNotifications((prev) => prev.map((item) => ({ ...item, is_read: true, read: true })));
-    try {
-      await api.patch("/notifications/read-all");
-    } catch (error) {
-      console.error(error);
-      setNotifications(previous);
-    }
   };
 
   const sendMessage = async () => {
@@ -131,7 +109,7 @@ const NotificationsPage = () => {
     <div className="bg-slate-100 font-sans text-right min-h-screen" dir="rtl">
       <main className="max-w-7xl mx-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-        <section className="lg:col-span-8 bg-[#c6d8d5] rounded-3xl flex flex-col overflow-hidden" style={{ height: "80vh" }}>
+        <section className="lg:col-span-12 bg-[#c6d8d5] rounded-3xl flex flex-col overflow-hidden" style={{ height: "80vh" }}>
 
           <header className="p-6 border-b border-[#bfd0e0] bg-[#0b4f86]">
             <div className="flex items-center justify-between">
@@ -249,38 +227,8 @@ const NotificationsPage = () => {
           </div>
         </section>
 
-        <section className="lg:col-span-4 bg-[#c6d8d5] rounded-3xl">
-          <header className="p-6 border-b border-[#bfd0e0] bg-[#0b4f86] rounded-xl">
-            <div className="flex justify-between items-center mb-2">
-              <div className="flex items-center gap-2 text-[#f7fdfc] font-bold text-xl">
-                <Bell size={24} className="fill-white" />
-                <h2>الإشعارات</h2>
-              </div>
-              <button onClick={markAllRead} className="text-xs text-gray-50 hover:underline">تحديد الكل كمقروء</button>
-            </div>
-            <p className="text-white/80 text-xs">غير المقروء: {unreadCount}</p>
-          </header>
-
-          <div className="space-y-4 p-6">
-            {notifications.map((notification) => (
-              <div key={notification.id} className={`p-4 rounded-2xl relative ${notification.is_read || notification.read ? "bg-[#bfd0e0]" : "bg-[#d7e6e3]"}`}>
-                <div className="flex gap-3">
-                  <div className={`p-2 rounded-lg h-fit text-white ${notification.type === "message" ? "bg-purple-400" : notification.type === "success" ? "bg-yellow-500" : "bg-red-400"}`}>
-                    {notification.type === "message" ? <Mail size={20} /> : notification.type === "success" ? <CheckCircle2 size={20} /> : <AlertCircle size={20} />}
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-gray-800 text-sm">{notification.title}</h4>
-                    <p className="text-xs text-gray-600 mt-1 leading-relaxed">{notification.text}</p>
-                  </div>
-                </div>
-                <span className="text-[10px] text-gray-500 absolute bottom-2 left-4">{notification.time}</span>
-              </div>
-            ))}
-          </div>
-        </section>
 
       </main>
-      <Outlet />
     </div>
   );
 };

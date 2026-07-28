@@ -134,7 +134,7 @@ const InstitutionDashboard = () => {
             <div className="flex justify-end mt-4">
 
               <button
-                onClick={() => navigate('/delegate/notifications')}
+                onClick={() => navigate('/delegate/messages')}
                 className="bg-[#0875d1] hover:bg-[#259181] text-white px-5 py-1.5 rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer"
               >
                 مراسلة

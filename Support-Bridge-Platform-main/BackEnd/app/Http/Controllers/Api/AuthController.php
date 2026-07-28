@@ -197,7 +197,7 @@ class AuthController extends Controller
                 'reason' => 'invalid_credentials',
             ]);
 
-            return response()->json(['message' => 'Invalid credentials.'], 422);
+            return response()->json(['message' => 'بيانات تسجيل الدخول غير صحيحة.'], 422);
         }
 
         if ($user->status !== 'active') {
@@ -206,7 +206,7 @@ class AuthController extends Controller
                 'reason' => 'inactive_account',
             ]);
 
-            return response()->json(['message' => 'Account is not active.'], 403);
+            return response()->json(['message' => 'الحساب غير فعال.'], 403);
         }
 
         Audit::record($request, 'auth.login');
@@ -231,7 +231,7 @@ class AuthController extends Controller
             ->first();
 
         if (! $user) {
-            return response()->json(['message' => 'Account was not found.'], 404);
+            return response()->json(['message' => 'لم يتم العثور على الحساب.'], 404);
         }
 
         $status = Password::sendResetLink(['email' => $user->email]);
@@ -245,7 +245,7 @@ class AuthController extends Controller
         Audit::record($request, 'auth.password_reset_requested');
 
         return response()->json([
-            'message' => 'Password reset instructions were sent.',
+            'message' => 'تم إرسال تعليمات إعادة تعيين كلمة المرور.',
         ]);
     }
 
@@ -276,7 +276,7 @@ class AuthController extends Controller
         Audit::record($request, 'auth.password_reset_completed');
 
         return response()->json([
-            'message' => 'Password was reset.',
+            'message' => 'تمت إعادة تعيين كلمة المرور بنجاح.',
         ]);
     }
 
@@ -292,7 +292,7 @@ class AuthController extends Controller
         $user = User::whereRaw('LOWER(email) = ?', [strtolower($validated['email'])])->first();
 
         if (! $user) {
-            return response()->json(['message' => 'Invalid OTP code.'], 401);
+            return response()->json(['message' => 'رمز التحقق غير صحيح.'], 401);
         }
 
         $verification = OtpVerification::query()
@@ -303,22 +303,22 @@ class AuthController extends Controller
             ->first();
 
         if (! $verification || $verification->expires_at->isPast()) {
-            return response()->json(['message' => 'OTP code has expired.'], 410);
+            return response()->json(['message' => 'انتهت صلاحية رمز التحقق.'], 410);
         }
 
         if (! Hash::check($validated['otp'], $verification->code)) {
-            return response()->json(['message' => 'Invalid OTP code.'], 401);
+            return response()->json(['message' => 'رمز التحقق غير صحيح.'], 401);
         }
 
         $verification->update(['verified_at' => now()]);
         Audit::record($request, 'auth.otp_verified', $user, ['purpose' => $purpose]);
 
         if ($purpose !== 'login') {
-            return response()->json(['message' => 'OTP verified.']);
+            return response()->json(['message' => 'تم التحقق من الرمز بنجاح.']);
         }
 
         if ($user->status !== 'active') {
-            return response()->json(['message' => 'Account is not active.'], 403);
+            return response()->json(['message' => 'الحساب غير فعال.'], 403);
         }
 
         $user->loadMissing([
@@ -328,7 +328,7 @@ class AuthController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'OTP verified.',
+            'message' => 'تم التحقق من الرمز بنجاح.',
             'user' => $this->userPayload($request, $user),
             'token' => $user->createToken('api')->plainTextToken,
         ]);
@@ -372,7 +372,7 @@ class AuthController extends Controller
         }
 
         return response()->json([
-            'message' => 'If the account exists, an OTP code has been sent.',
+            'message' => 'إذا كان الحساب موجودًا، فقد تم إرسال رمز التحقق.',
         ]);
     }
 
@@ -474,7 +474,7 @@ class AuthController extends Controller
         $request->user()->currentAccessToken()?->delete();
         Audit::record($request, 'auth.logout');
 
-        return response()->json(['message' => 'Logged out.']);
+        return response()->json(['message' => 'تم تسجيل الخروج بنجاح.']);
     }
 
     private function userPayload(Request $request, User $user): array

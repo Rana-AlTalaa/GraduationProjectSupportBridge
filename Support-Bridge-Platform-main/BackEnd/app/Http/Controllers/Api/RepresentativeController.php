@@ -36,7 +36,7 @@ class RepresentativeController extends Controller
             : $request->user()->institution_id;
 
         if (! $institutionId) {
-            abort(403, 'Institution admin is not linked to an institution.');
+            abort(403, 'حساب مسؤول المؤسسة غير مرتبط بمؤسسة.');
         }
 
         $representative = DB::transaction(function () use ($validated, $institutionId, $request) {

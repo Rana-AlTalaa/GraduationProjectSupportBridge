@@ -13,11 +13,11 @@ class EnsureUserHasRole
         $user = $request->user();
 
         if (! $user || ! in_array($user->role, $roles, true)) {
-            abort(403, 'This action is not authorized for the current role.');
+            abort(403, 'لا تملك صلاحية تنفيذ هذا الإجراء بالحساب الحالي.');
         }
 
         if ($user->status !== 'active') {
-            abort(403, 'The current account is not active.');
+            abort(403, 'الحساب الحالي غير فعال.');
         }
 
         return $next($request);

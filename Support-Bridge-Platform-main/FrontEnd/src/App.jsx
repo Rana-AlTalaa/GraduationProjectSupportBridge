@@ -30,7 +30,7 @@ const AidHistoryDetails = lazy(() => import('./pages/beneficiary/Home/AidHistory
 const FeedbackPage = lazy(() => import('./pages/beneficiary/Home/FeedbackPage'));
 const DelegateLayout = lazy(() => import('./layouts/DelegateLayout'));
 const DelegateDashboard = lazy(() => import('./pages/delegate/DelegateDashboard'));
-const NotificationsPage = lazy(() => import('./pages/delegate/NotificationsPage'));
+const DelegateMessagesPage = lazy(() => import('./pages/delegate/NotificationsPage'));
 const LoginLayout = lazy(() => import('./layouts/LoginLayout'));
 const ReportIssuancePage = lazy(() => import('./pages/delegate/ReportIssuancePage'));
 const InstitutionDashboard = lazy(() => import('./pages/delegate/InstitutionDashboard'));
@@ -42,7 +42,7 @@ const AssociationLayout = lazy(() => import('./layouts/AssociationLayout'));
 const OrgRegisterPage = lazy(() => import('./pages/associations/OrgRegisterPage'));
 const RequestStatusPage = lazy(() => import('./pages/associations/RequestStatusPage'));
 const DashboardPage = lazy(() => import('./pages/associations/DashboardPage'));
-const AssociationNotificationsPage = lazy(() => import('./pages/associations/AssociationNotificationsPage'));
+const AssociationMessagesPage = lazy(() => import('./pages/associations/AssociationNotificationsPage'));
 const CreateProjectPage = lazy(() => import('./pages/associations/CreateProjectPage'));
 const AssociationSettingsPage = lazy(() => import('./pages/associations/AssociationSettingsPage'));
 const AssociationProjectDetailsPage = lazy(() => import('./pages/associations/AssociationProjectDetailsPage'));
@@ -143,7 +143,8 @@ export default function App() {
           <Route element={<DelegateLayout />}>
             <Route path="/delegate/scanner" element={<QRScanner />} />
             <Route path="/delegate/scanner-result" element={<ScannerPage />} />
-            <Route path="/delegate/notifications" element={<NotificationsPage />} />
+            <Route path="/delegate/notifications" element={<NotificationsCenterPage />} />
+            <Route path="/delegate/messages" element={<DelegateMessagesPage />} />
             <Route path="/delegate/report" element={<ReportIssuancePage />} />
             <Route path="/delegate/institution" element={<InstitutionDashboard />} />
             <Route path="/delegate/profile" element={<DelegateProfile />} />
@@ -157,23 +158,25 @@ export default function App() {
        
         <Route path="/associations/register" element={<OrgRegisterPage />} />
         <Route element={<ProtectedRoute allowedRoles={['association', 'institution_admin']} />}>
-          <Route path="/associations/dashboard" element={<DashboardPage />} />
-          <Route path="/associations/notifications" element={<AssociationNotificationsPage />} />
-          <Route path="/associations/settings" element={<AssociationSettingsPage />} />
-          <Route path="/associations/project/:id" element={<AssociationProjectDetailsPage />} />
-          <Route path="/associations/delegate/:id" element={<AssociationDelegateDetailsPage />} />
           <Route element={<AssociationLayout />}>
+            <Route path="/associations/dashboard" element={<DashboardPage />} />
+            <Route path="/associations/notifications" element={<NotificationsCenterPage />} />
+            <Route path="/associations/messages" element={<AssociationMessagesPage />} />
+            <Route path="/associations/settings" element={<AssociationSettingsPage />} />
+            <Route path="/associations/projects" element={<AidManagement />} />
+            <Route path="/associations/aid-management" element={<AidManagement />} />
+            <Route path="/associations/delegates" element={<AddDelegatePage />} />
+            <Route path="/associations/add-delegate" element={<AddDelegatePage />} />
+            <Route path="/associations/project/:id" element={<AssociationProjectDetailsPage />} />
+            <Route path="/associations/project/:id/edit" element={<CreateProjectPage />} />
+            <Route path="/associations/delegate/:id" element={<AssociationDelegateDetailsPage />} />
             <Route path="/associations/select-beneficiaries" element={<SelectBeneficiariesPage />} />
             <Route path="/associations/request-status" element={<RequestStatusPage />} />
             <Route path="/associations/create-project" element={<CreateProjectPage />} />
-            <Route path="/associations/project/:id/edit" element={<CreateProjectPage />} />
             <Route path="/associations/waiting-delegate" element={<WaitingDelegatePage />} />
-            <Route path="/associations/add-delegate" element={<AddDelegatePage />} />
-            <Route path="/associations/aid-management" element={<AidManagement />} />
             <Route path="/associations/beneficiary-profile/:id" element={<AssociationBeneficiaryDetailsPage />} />
           </Route>
         </Route>
-
         <Route element={<ProtectedRoute allowedRoles={['admin', 'platform_admin']} redirectTo="/login" />}>
           <Route element={<AdminLayout />}>
             <Route path="/admin/dashboard" element={<AdminDashboard />} />

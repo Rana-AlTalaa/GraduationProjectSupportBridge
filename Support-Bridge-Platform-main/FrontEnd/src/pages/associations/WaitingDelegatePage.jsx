@@ -247,7 +247,7 @@ const WaitingDelegatePage = () => {
 
                 <button
                   onClick={() =>
-                    navigate('/associations/notifications')
+                    navigate('/associations/messages')
                   }
                   className="bg-[#0875d1] hover:bg-[#1769aa] transition text-white px-6 py-3 rounded-xl font-bold shadow-lg min-w-[180px]"
                 >

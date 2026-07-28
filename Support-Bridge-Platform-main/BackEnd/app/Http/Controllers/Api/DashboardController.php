@@ -239,7 +239,7 @@ class DashboardController extends Controller
 
         if (! ($item['feedback_allowed'] ?? false)) {
             return response()->json([
-                'message' => 'Feedback is only available after the aid is received.',
+                'message' => 'يمكن إرسال التقييم بعد استلام المساعدة فقط.',
             ], 422);
         }
 
@@ -259,7 +259,7 @@ class DashboardController extends Controller
         );
 
         return response()->json([
-            'message' => 'Feedback submitted successfully.',
+            'message' => 'تم إرسال التقييم بنجاح.',
             'feedback' => $this->aidFeedbackPayload($feedback->fresh()),
         ]);
     }
@@ -453,10 +453,11 @@ class DashboardController extends Controller
     public function markNotificationsRead(Request $request)
     {
         Notification::where('user_id', $request->user()->id)
+            ->where('type', '!=', 'message')
             ->whereNull('read_at')
             ->update(['read_at' => now()]);
 
-        return response()->json(['message' => 'Notifications marked as read.']);
+        return response()->json(['message' => 'تم تحديد الإشعارات كمقروءة.']);
     }
 
     public function adminSearch(Request $request)
@@ -552,7 +553,7 @@ class DashboardController extends Controller
             'body' => $validated['message'] ?? 'تم إرسال ملف',
         ]);
 
-        return response()->json(['message' => 'Message queued']);
+        return response()->json(['message' => 'تمت إضافة الرسالة إلى قائمة الإرسال.']);
     }
 
     public function sendMessage(Request $request)
@@ -572,7 +573,7 @@ class DashboardController extends Controller
 
         if ($content === '') {
             return response()->json([
-                'message' => 'Message content is required.',
+                'message' => 'محتوى الرسالة مطلوب.',
             ], 422);
         }
 
@@ -580,11 +581,11 @@ class DashboardController extends Controller
             $threadRepresentative = Representative::with('institution')->where('user_id', $user->id)->firstOrFail();
             $institution = $threadRepresentative->institution;
 
-            abort_if(! $institution, 422, 'Representative is not linked to an institution.');
+            abort_if(! $institution, 422, 'المندوب غير مرتبط بمؤسسة.');
 
             $recipient = $this->resolveInstitutionChatUser($institution, $user);
 
-            abort_if(! $recipient, 422, 'Institution does not have an active chat account.');
+            abort_if(! $recipient, 422, 'لا تملك المؤسسة حساب محادثة فعالًا.');
         } elseif ($user->role === User::ROLE_INSTITUTION_ADMIN) {
             $institution = Institution::findOrFail($user->institution_id);
             $threadRepresentative = Representative::with('user')
@@ -593,7 +594,7 @@ class DashboardController extends Controller
 
             $recipient = $threadRepresentative->user;
 
-            abort_if(! $recipient, 422, 'Representative does not have an active user account.');
+            abort_if(! $recipient, 422, 'لا يملك المندوب حساب مستخدم فعالًا.');
         } else {
             abort(403);
         }
@@ -627,7 +628,7 @@ class DashboardController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Message sent.',
+            'message' => 'تم إرسال الرسالة بنجاح.',
             'chat_message' => $this->messagePayload($message->fresh('senderUser'), $user),
         ], 201);
     }
@@ -1109,7 +1110,11 @@ class DashboardController extends Controller
 
     private function notificationsFor(int $userId)
     {
-        return Notification::where('user_id', $userId)->latest()->get()->map(fn (Notification $notification): array => [
+        return Notification::where('user_id', $userId)
+            ->where('type', '!=', 'message')
+            ->latest()
+            ->get()
+            ->map(fn (Notification $notification): array => [
             'id' => $notification->id,
             'type' => $notification->type === 'message' ? 'message' : 'success',
             'title' => $notification->title,

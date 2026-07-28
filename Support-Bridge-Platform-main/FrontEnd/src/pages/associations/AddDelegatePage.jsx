@@ -16,7 +16,7 @@ const emptyForm = {
   full_name: '',
   email: '',
   phone: '',
-  password: '',
+  national_id: '',
   region: '',
   status: 'available',
 };
@@ -44,6 +44,7 @@ const AddDelegatePage = () => {
     full_name: representative.user?.name || '',
     email: representative.user?.email || '',
     phone: representative.user?.phone || '',
+    national_id: representative.national_id || '',
     avatar_url: representative.user?.avatar_url || '',
     region: representative.region || '',
     status: representative.status || 'available',
@@ -99,8 +100,8 @@ const AddDelegatePage = () => {
       newErrors.email = 'الإيميل مطلوب';
     }
 
-    if (!editingId && !formData.password.trim()) {
-      newErrors.password = 'كلمة المرور مطلوبة';
+    if (!/^\d{9}$/.test(formData.national_id)) {
+      newErrors.national_id = 'رقم الهوية يجب أن يتكون من 9 أرقام';
     }
 
     if (!formData.region) {
@@ -126,7 +127,7 @@ const AddDelegatePage = () => {
       full_name: delegate.full_name,
       email: delegate.email,
       phone: delegate.phone,
-      password: '',
+      national_id: delegate.national_id || '',
       region: delegate.region,
       status: delegate.status || 'available',
     });
@@ -143,13 +144,10 @@ const AddDelegatePage = () => {
         name: formData.full_name,
         email: formData.email,
         phone: formData.phone || null,
+        national_id: formData.national_id,
         region: formData.region,
         status: formData.status,
       };
-
-      if (formData.password) {
-        payload.password = formData.password;
-      }
 
       const response = editingId
         ? await api.put(`/representatives/${editingId}`, payload)
@@ -212,15 +210,15 @@ const AddDelegatePage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#dee8e7] flex flex-col font-sans" dir="rtl">
-      <div className="bg-[#0b4f86] text-white py-6 md:py-8 text-center">
+    <div className="min-h-screen bg-[#f3f7fc] flex flex-col font-sans" dir="rtl">
+      <div className="bg-gradient-to-l from-[#061f3d] via-[#0b4f86] to-[#0875d1] text-white py-6 md:py-8 text-center">
         <h1 className="text-2xl md:text-3xl font-bold">
           إدارة مناديب المؤسسة
         </h1>
       </div>
 
       <main className="flex-grow flex items-center justify-center p-3 md:p-6">
-        <div className="bg-[#b9ccc9] w-full max-w-5xl rounded-2xl shadow-2xl flex flex-col md:flex-row overflow-hidden">
+        <div className="border border-slate-200 bg-white w-full max-w-5xl rounded-2xl shadow-2xl flex flex-col md:flex-row overflow-hidden">
           <div className="w-full md:w-3/5 p-5 md:p-8 flex flex-col border-b md:border-b-0 md:border-l border-gray-300">
             <div className="flex justify-end mb-4 md:mb-6">
               <UserPlus className="text-[#0b4f86]" size={24} />
@@ -241,7 +239,7 @@ const AddDelegatePage = () => {
                   type="text"
                   value={formData.full_name}
                   onChange={(e) => handleChange('full_name', e.target.value)}
-                  className="w-full bg-[#d2deea] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#0b4f86] text-right text-sm md:text-base"
+                  className="w-full bg-[#f5f9ff] border border-[#c7d8ea] rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#0b4f86] text-right text-sm md:text-base"
                 />
                 {errors.full_name && <p className="text-red-500 text-xs">{errors.full_name}</p>}
               </div>
@@ -254,7 +252,7 @@ const AddDelegatePage = () => {
                   type="email"
                   value={formData.email}
                   onChange={(e) => handleChange('email', e.target.value)}
-                  className="w-full bg-[#d2deea] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#0b4f86] text-right text-sm md:text-base"
+                  className="w-full bg-[#f5f9ff] border border-[#c7d8ea] rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#0b4f86] text-right text-sm md:text-base"
                 />
                 {errors.email && <p className="text-red-500 text-xs">{errors.email}</p>}
               </div>
@@ -267,31 +265,33 @@ const AddDelegatePage = () => {
                   type="tel"
                   value={formData.phone}
                   onChange={(e) => handleChange('phone', e.target.value)}
-                  className="w-full bg-[#d2deea] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#0b4f86] text-right text-sm md:text-base"
+                  className="w-full bg-[#f5f9ff] border border-[#c7d8ea] rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#0b4f86] text-right text-sm md:text-base"
                 />
               </div>
 
               <div className="space-y-1 md:space-y-2">
-                <label className="text-[#0b4f86] font-bold block text-base md:text-lg">
-                  {editingId ? 'كلمة مرور جديدة' : 'كلمة المرور المؤقتة'}
+                <label className="block text-base font-bold text-[#0b4f86] md:text-lg">
+                  رقم الهوية
                 </label>
                 <input
-                  type="password"
-                  value={formData.password}
-                  onChange={(e) => handleChange('password', e.target.value)}
-                  placeholder={editingId ? 'اتركها فارغة إذا لم ترغب بتغييرها' : ''}
-                  className="w-full bg-[#d2deea] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#0b4f86] text-right text-sm md:text-base"
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={9}
+                  value={formData.national_id}
+                  onChange={(e) => handleChange('national_id', e.target.value.replace(/\D/g, '').slice(0, 9))}
+                  placeholder="أدخل رقم الهوية المكون من 9 أرقام"
+                  className="w-full rounded-xl border border-[#c7d8ea] bg-[#f5f9ff] p-3 text-right text-sm outline-none transition focus:border-[#0875d1] focus:ring-2 focus:ring-[#0875d1]/25 md:p-4 md:text-base"
                 />
-                {errors.password && <p className="text-red-500 text-xs">{errors.password}</p>}
+                <p className="text-xs text-slate-500">سيُستخدم رقم الهوية كلمة مرور أولية، وسيُطلب من المندوب تغييرها عند أول دخول.</p>
+                {errors.national_id && <p className="text-xs text-red-500">{errors.national_id}</p>}
               </div>
-
               <div className="space-y-1 md:space-y-2 relative">
                 <label className="text-[#0b4f86] font-bold block text-base md:text-lg">
                   المنطقة المخصصة
                 </label>
                 <div
                   onClick={() => setShowDropdown(!showDropdown)}
-                  className="w-full bg-[#d2deea] border border-gray-400/30 rounded-xl p-3 md:p-4 flex justify-between items-center cursor-pointer text-sm md:text-base"
+                  className="w-full bg-[#f5f9ff] border border-[#c7d8ea] rounded-xl p-3 md:p-4 flex justify-between items-center cursor-pointer text-sm md:text-base"
                 >
                   <span className="text-gray-700">
                     {formData.region || 'اختر المنطقة'}
@@ -307,10 +307,10 @@ const AddDelegatePage = () => {
                   value={formData.region}
                   onChange={(e) => handleChange('region', e.target.value)}
                   placeholder="أو أدخل منطقة مخصصة"
-                  className="w-full bg-[#d2deea] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#0b4f86] text-right text-sm md:text-base"
+                  className="w-full bg-[#f5f9ff] border border-[#c7d8ea] rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#0b4f86] text-right text-sm md:text-base"
                 />
                 {showDropdown && (
-                  <div className="bg-[#b9ccc9] w-full rounded-2xl shadow-2xl flex flex-col overflow-visible">
+                  <div className="bg-white w-full rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-visible">
                     {regions.map((region) => (
                       <button
                         type="button"
@@ -338,7 +338,7 @@ const AddDelegatePage = () => {
                 <select
                   value={formData.status}
                   onChange={(e) => handleChange('status', e.target.value)}
-                  className="w-full bg-[#d2deea] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#0b4f86] text-right text-sm md:text-base"
+                  className="w-full bg-[#f5f9ff] border border-[#c7d8ea] rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#0b4f86] text-right text-sm md:text-base"
                 >
                   <option value="available">متفرغ</option>
                   <option value="busy">في مهمة</option>
@@ -351,7 +351,7 @@ const AddDelegatePage = () => {
               <button
                 onClick={saveDelegate}
                 disabled={sending}
-                className="bg-[#20a494] text-white px-6 md:px-10 py-2.5 md:py-3 rounded-xl font-bold text-sm md:text-lg hover:bg-[#1a8578] transition shadow-lg disabled:opacity-50"
+                className="bg-gradient-to-l from-[#0aa06e] to-[#0875d1] text-white px-6 md:px-10 py-2.5 md:py-3 rounded-xl font-bold text-sm md:text-lg hover:-translate-y-0.5 hover:shadow-xl transition-all shadow-lg disabled:opacity-50"
               >
                 {sending ? (
                   <span className="flex items-center gap-2">
@@ -397,7 +397,7 @@ const AddDelegatePage = () => {
 
                   return (
                     <div key={delegate.id}>
-                      <div className="flex items-center gap-2 md:gap-3 bg-[#d2deea] p-3 md:p-4 rounded-xl shadow-sm hover:bg-white/20 transition">
+                      <div className="flex items-center gap-2 md:gap-3 bg-[#f5f9ff] p-3 md:p-4 rounded-xl shadow-sm hover:bg-white/20 transition">
                         <div className="w-11 h-11 md:w-14 md:h-14 rounded-full overflow-hidden border-2 border-white shadow-md flex-shrink-0">
                           {delegate.avatar_url ? (
                             <img

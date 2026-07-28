@@ -45,7 +45,7 @@ const ReportIssuancePage = () => {
   };
 
   const handleSend = () => {
-    navigate("/delegate/notifications", {
+    navigate("/delegate/messages", {
       state: {
         prefillMessage: `كود المساعدة: ${code}\nتفاصيل المستندات: ${details}`,
         prefillFiles: actualFiles, // ارسل الملفات الحقيقية

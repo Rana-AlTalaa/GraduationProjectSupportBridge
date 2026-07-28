@@ -32,6 +32,52 @@ class BeneficiaryController extends Controller
             $query->where('geographic_location', $request->string('region'));
         }
 
+        if ($request->filled('marital_status')) {
+            $query->where('household_information->marital_status', $request->string('marital_status'));
+        }
+
+        if ($request->filled('disease')) {
+            $disease = $request->string('disease')->toString();
+            $query->where(function ($condition) use ($disease): void {
+                $condition
+                    ->where('household_information->disease_type', $disease)
+                    ->orWhereHas('familyMembers', fn ($members) => $members->where('disease_type', $disease));
+            });
+        }
+
+        if ($request->filled('disability')) {
+            $disability = $request->string('disability')->toString();
+            $query->where(function ($condition) use ($disability): void {
+                $condition
+                    ->where('household_information->disability_type', $disability)
+                    ->orWhereHas('familyMembers', fn ($members) => $members->where('disability_type', $disability));
+            });
+        }
+
+        if ($request->filled('housing')) {
+            $query->where('household_information->current_housing_type', $request->string('housing'));
+        }
+
+        if ($request->filled('family_size')) {
+            match ($request->string('family_size')->toString()) {
+                '1-3' => $query->whereBetween('family_size', [1, 3]),
+                '4-6' => $query->whereBetween('family_size', [4, 6]),
+                '7+' => $query->where('family_size', '>=', 7),
+                default => null,
+            };
+        }
+
+        if ($request->filled('age_group')) {
+            $today = now();
+            match ($request->string('age_group')->toString()) {
+                '0-5' => $query->whereBetween('date_of_birth', [$today->copy()->subYears(6)->addDay(), $today]),
+                '6-17' => $query->whereBetween('date_of_birth', [$today->copy()->subYears(18)->addDay(), $today->copy()->subYears(6)]),
+                '18-59' => $query->whereBetween('date_of_birth', [$today->copy()->subYears(60)->addDay(), $today->copy()->subYears(18)]),
+                '60+' => $query->where('date_of_birth', '<=', $today->copy()->subYears(60)),
+                default => null,
+            };
+        }
+
         return response()->json($query->paginate($request->integer('per_page', 15)));
     }
 
@@ -118,7 +164,7 @@ class BeneficiaryController extends Controller
             ->firstOrFail();
 
         if (! $beneficiary->qrCode || ! $beneficiary->qrCode->active) {
-            return response()->json(['message' => 'No active QR code found.'], 404);
+            return response()->json(['message' => 'لم يتم العثور على رمز QR فعال.'], 404);
         }
 
         return response()->json([

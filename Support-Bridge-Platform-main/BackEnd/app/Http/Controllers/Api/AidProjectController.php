@@ -50,7 +50,7 @@ class AidProjectController extends Controller
         $institutionId = $request->user()->institution_id;
 
         if (! $institutionId) {
-            abort(403, 'Institution admin is not linked to an institution.');
+            abort(403, 'حساب مسؤول المؤسسة غير مرتبط بمؤسسة.');
         }
 
         if (! empty($validated['representative_id'])) {
@@ -189,7 +189,7 @@ class AidProjectController extends Controller
 
         if ($aidProject->distributions()->exists()) {
             return response()->json([
-                'message' => 'Cannot delete a project that already has distributions.',
+                'message' => 'لا يمكن حذف مشروع يحتوي على عمليات توزيع مسجلة.',
             ], 422);
         }
 

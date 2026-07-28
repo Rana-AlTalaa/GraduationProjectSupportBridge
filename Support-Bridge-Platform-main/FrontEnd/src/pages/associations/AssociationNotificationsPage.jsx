@@ -1,11 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  AlertTriangle,
   ArrowLeft,
-  Bell,
-  Check,
   FileText,
-  Mail,
   Paperclip,
   Smile,
   User,
@@ -39,34 +35,6 @@ const AvatarBadge = ({
   </div>
 );
 
-const NotificationItem = ({ item }) => {
-  const icons = {
-    message: <Mail size={18} className="text-purple-600" />,
-    success: <Check size={18} className="text-orange-600" />,
-    alert: <AlertTriangle size={18} className="text-red-600" />,
-  };
-
-  const colors = {
-    message: 'bg-purple-100',
-    success: 'bg-orange-100',
-    alert: 'bg-red-100',
-  };
-
-  return (
-    <div className={`p-4 rounded-2xl flex items-start gap-4 transition ${item.read || item.is_read ? 'bg-white/10' : 'bg-white/20 hover:bg-white/30'}`}>
-      <div className={`${colors[item.type] || colors.alert} p-3 rounded-xl`}>
-        {icons[item.type] || icons.alert}
-      </div>
-
-      <div className="flex-grow text-right">
-        <h5 className="font-bold text-[#0b4f86] text-sm mb-1">{item.title}</h5>
-        <p className="text-xs text-gray-500 mb-2">{item.subtitle || item.text}</p>
-        <span className="text-[10px] text-gray-400">{item.time}</span>
-      </div>
-    </div>
-  );
-};
-
 const AssociationNotificationsPage = () => {
   const navigate = useNavigate();
   const fileRef = useRef();
@@ -76,7 +44,6 @@ const AssociationNotificationsPage = () => {
     chatTarget: null,
     contacts: [],
     messages: [],
-    notifications: [],
   });
   const [message, setMessage] = useState('');
   const [showEmoji, setShowEmoji] = useState(false);
@@ -95,7 +62,6 @@ const AssociationNotificationsPage = () => {
         chatTarget: response.data.chat_target || null,
         contacts: response.data.contacts || [],
         messages: response.data.messages || [],
-        notifications: response.data.notifications || [],
       });
 
       if (!representativeId && response.data.chat_target?.id) {
@@ -135,40 +101,8 @@ const AssociationNotificationsPage = () => {
       await fetchPageData(selectedRepresentativeId);
     } catch (error) {
       console.error(error);
-      setPageData((prev) => ({
-        ...prev,
-        notifications: [
-          {
-            id: Date.now(),
-            type: 'alert',
-            title: 'تعذر إرسال الرسالة',
-            subtitle: 'تحقق من الاتصال وحاول مرة أخرى',
-            time: 'الآن',
-            read: false,
-          },
-          ...prev.notifications,
-        ],
-      }));
     } finally {
       setSending(false);
-    }
-  };
-
-  const markAllRead = async () => {
-    const previousNotifications = pageData.notifications;
-
-    setPageData((prev) => ({
-      ...prev,
-      notifications: prev.notifications.map((item) => ({ ...item, read: true, is_read: true })),
-    }));
-
-    try {
-      await api.patch('/notifications/read-all');
-    } catch {
-      setPageData((prev) => ({
-        ...prev,
-        notifications: previousNotifications,
-      }));
     }
   };
 
@@ -180,7 +114,7 @@ const AssociationNotificationsPage = () => {
         </button>
 
         <div className="flex items-center gap-2">
-          <span className="text-2xl font-bold">الرسائل والإشعارات</span>
+          <span className="text-2xl font-bold">الرسائل</span>
           <img src={logo} alt="جسر الدعم" className="w-10 h-10" />
         </div>
       </header>
@@ -247,24 +181,6 @@ const AssociationNotificationsPage = () => {
             </div>
           </section>
 
-          <section className="bg-[#aac0ba]/50 rounded-3xl overflow-hidden">
-            <div className="bg-[#0b4f86] text-white p-5 flex justify-between items-center">
-              <div className="flex items-center gap-2 font-bold text-xl">
-                <Bell size={24} />
-                <span>الإشعارات</span>
-              </div>
-
-              <button onClick={markAllRead} className="text-sm hover:underline">
-                تحديد الكل مقروء
-              </button>
-            </div>
-
-            <div className="p-4 space-y-4 max-h-[32vh] overflow-y-auto">
-              {pageData.notifications.map((item) => (
-                <NotificationItem key={item.id} item={item} />
-              ))}
-            </div>
-          </section>
         </div>
 
         <div className="lg:col-span-8 bg-[#aac0ba]/50 rounded-3xl overflow-hidden flex flex-col">
