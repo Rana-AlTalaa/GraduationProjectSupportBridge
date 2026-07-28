@@ -58,6 +58,8 @@ const CreateProjectPage = () => {
     fetchDelegates();
     loadDraft();
     loadSelectedBeneficiaries();
+    // Reload only when switching between new/edit routes; other dependencies would overwrite the draft.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   useEffect(() => {
@@ -68,6 +70,8 @@ const CreateProjectPage = () => {
     ) {
       fetchProject();
     }
+    // Fetch once per project id when no local draft or returned selection exists.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   useEffect(() => {
@@ -92,7 +96,7 @@ const CreateProjectPage = () => {
         city: representative.region || 'غير محدد',
         avatar_url: representative.user?.avatar_url || '',
       })));
-    } catch (error) {
+    } catch {
       setDelegates([]);
     }
   };
@@ -301,7 +305,7 @@ const CreateProjectPage = () => {
     >
       {/* Header */}
 
-      <header className="bg-[#005c4b] text-white py-8 md:py-10 relative">
+      <header className="bg-[#0b4f86] text-white py-8 md:py-10 relative">
 
         <button
           onClick={() => navigate(-1)}
@@ -325,7 +329,7 @@ const CreateProjectPage = () => {
         {/* TITLE */}
 
         <div className="mb-6 text-right">
-          <h2 className="text-2xl font-bold text-[#005c4b] mb-2">
+          <h2 className="text-2xl font-bold text-[#0b4f86] mb-2">
             {isEditing ? 'تعديل بيانات مشروع المساعدة' : 'إنشاء مشروع مساعدة جديد'}
           </h2>
 
@@ -346,7 +350,7 @@ const CreateProjectPage = () => {
 
         {/* CARD */}
 
-        <div className="bg-[#e5ecea] rounded-3xl overflow-hidden shadow-sm">
+        <div className="bg-[#eaf2f9] rounded-3xl overflow-hidden shadow-sm">
 
           {/* TOP LINE */}
 
@@ -354,7 +358,7 @@ const CreateProjectPage = () => {
             className="h-1"
             style={{
               background:
-                'linear-gradient(to right,#e5ecea,#14b8a6,#e5ecea)',
+                'linear-gradient(to right,#eaf2f9,#0875d1,#eaf2f9)',
             }}
           />
 
@@ -380,7 +384,7 @@ const CreateProjectPage = () => {
                     name="project_name"
                     value={formData.project_name}
                     onChange={handleChange}
-                    className="w-full h-12 rounded-xl border border-gray-300 px-4 bg-white focus:ring-2 focus:ring-[#14b8a6] outline-none"
+                    className="w-full h-12 rounded-xl border border-gray-300 px-4 bg-white focus:ring-2 focus:ring-[#0875d1] outline-none"
                   />
                 </div>
 
@@ -396,7 +400,7 @@ const CreateProjectPage = () => {
                     name="project_code"
                     value={formData.project_code}
                     onChange={handleChange}
-                    className="w-full h-12 rounded-xl border border-gray-300 px-4 bg-white focus:ring-2 focus:ring-[#14b8a6] outline-none"
+                    className="w-full h-12 rounded-xl border border-gray-300 px-4 bg-white focus:ring-2 focus:ring-[#0875d1] outline-none"
                   />
                 </div>
 
@@ -409,7 +413,7 @@ const CreateProjectPage = () => {
                     name="type"
                     value={formData.type}
                     onChange={handleChange}
-                    className="w-full h-12 rounded-xl border border-gray-300 px-4 bg-white focus:ring-2 focus:ring-[#14b8a6] outline-none"
+                    className="w-full h-12 rounded-xl border border-gray-300 px-4 bg-white focus:ring-2 focus:ring-[#0875d1] outline-none"
                   >
                     <option value="">اختر النوع</option>
                     <option value="food">غذائية</option>
@@ -434,7 +438,7 @@ const CreateProjectPage = () => {
     <button
       type="button"
       onClick={() => document.getElementById('delegate-list')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
-      className="bg-[#14b8a6] hover:bg-[#0f9e8d] transition text-white px-5 py-2 rounded-lg font-bold text-sm"
+      className="bg-[#0875d1] hover:bg-[#0875d1] transition text-white px-5 py-2 rounded-lg font-bold text-sm"
     >
       تحديد
     </button>
@@ -442,7 +446,7 @@ const CreateProjectPage = () => {
     
     {selectedDelegate ? (
       <div className="bg-[#d7ece8] px-4 py-2 rounded-xl flex items-center gap-2">
-        <div className="w-10 h-10 rounded-full overflow-hidden bg-[#0f766e] text-white flex items-center justify-center text-sm font-bold shrink-0">
+        <div className="w-10 h-10 rounded-full overflow-hidden bg-[#1769aa] text-white flex items-center justify-center text-sm font-bold shrink-0">
           {selectedDelegate.avatar_url ? (
             <img
               src={selectedDelegate.avatar_url}
@@ -461,7 +465,7 @@ const CreateProjectPage = () => {
 
         <div className="text-right">
 
-          <p className="text-sm font-bold text-[#005c4b]">
+          <p className="text-sm font-bold text-[#0b4f86]">
             {selectedDelegate.full_name}
           </p>
 
@@ -499,7 +503,7 @@ const CreateProjectPage = () => {
         <span className="text-xs text-gray-500">{delegate.city}</span>
 
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full overflow-hidden bg-[#0f766e] text-white flex items-center justify-center text-sm font-bold shrink-0">
+          <div className="w-10 h-10 rounded-full overflow-hidden bg-[#1769aa] text-white flex items-center justify-center text-sm font-bold shrink-0">
             {delegate.avatar_url ? (
               <img
                 src={delegate.avatar_url}
@@ -511,7 +515,7 @@ const CreateProjectPage = () => {
             )}
           </div>
 
-          <span className="text-sm font-bold text-[#005c4b]">{delegate.full_name}</span>
+          <span className="text-sm font-bold text-[#0b4f86]">{delegate.full_name}</span>
         </div>
       </button>
     ))}
@@ -536,7 +540,7 @@ const CreateProjectPage = () => {
                           },
                         });
                       }}
-                      className="bg-[#14b8a6] hover:bg-[#0f9e8d] transition text-white text-sm px-4 py-2 rounded-lg font-bold"
+                      className="bg-[#0875d1] hover:bg-[#0875d1] transition text-white text-sm px-4 py-2 rounded-lg font-bold"
                     >
                       تحديد المستفيدين
                     </button>
@@ -567,7 +571,7 @@ const CreateProjectPage = () => {
 
                           <Users
                             size={18}
-                            className="text-[#14b8a6]"
+                            className="text-[#0875d1]"
                           />
 
                         </div>
@@ -603,12 +607,12 @@ const CreateProjectPage = () => {
                       name="target_region"
                       value={formData.target_region}
                       onChange={handleChange}
-                      className="w-full h-12 rounded-xl border border-gray-300 px-4 bg-white focus:ring-2 focus:ring-[#14b8a6] outline-none"
+                      className="w-full h-12 rounded-xl border border-gray-300 px-4 bg-white focus:ring-2 focus:ring-[#0875d1] outline-none"
                     />
 
                     <MapPin
                       size={18}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 text-[#14b8a6]"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 text-[#0875d1]"
                     />
 
                   </div>
@@ -627,7 +631,7 @@ const CreateProjectPage = () => {
                     step="1"
                     value={formData.distribution_quantity}
                     onChange={handleChange}
-                    className="w-full h-12 rounded-xl border border-gray-300 px-4 bg-white focus:ring-2 focus:ring-[#14b8a6] outline-none"
+                    className="w-full h-12 rounded-xl border border-gray-300 px-4 bg-white focus:ring-2 focus:ring-[#0875d1] outline-none"
                   />
                 </div>
 
@@ -643,7 +647,7 @@ const CreateProjectPage = () => {
                     name="description"
                     value={formData.description}
                     onChange={handleChange}
-                    className="w-full min-h-[220px] rounded-2xl border border-gray-300 px-4 py-4 bg-white resize-none focus:ring-2 focus:ring-[#14b8a6] outline-none"
+                    className="w-full min-h-[220px] rounded-2xl border border-gray-300 px-4 py-4 bg-white resize-none focus:ring-2 focus:ring-[#0875d1] outline-none"
                   />
 
                 </div>
@@ -659,7 +663,7 @@ const CreateProjectPage = () => {
               <button
                 onClick={handleSubmit}
                 disabled={loading}
-                className="bg-[#14b8a6] hover:bg-[#0f9e8d] transition text-white px-10 py-3 rounded-full font-bold flex items-center gap-3 disabled:opacity-60"
+                className="bg-[#0875d1] hover:bg-[#0875d1] transition text-white px-10 py-3 rounded-full font-bold flex items-center gap-3 disabled:opacity-60"
               >
 
                 {loading ? (

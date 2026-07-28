@@ -8,9 +8,9 @@ const SelectField = ({ label, placeholder }) => (
         type="text"
         readOnly
         placeholder={placeholder}
-        className="w-full bg-[#c0d0ce] h-10 md:h-12 rounded-xl px-3 md:px-4 text-sm md:text-base text-gray-700 cursor-pointer focus:outline-none placeholder:text-gray-500"
+        className="ui-field h-10 cursor-pointer px-3 text-sm placeholder:text-gray-400 md:h-12 md:px-4 md:text-base"
       />
-      <ChevronDown className="absolute left-3 top-1/2 -translate-y-1/2 text-teal-800" size={18} />
+      <ChevronDown className="absolute left-3 top-1/2 -translate-y-1/2 text-blue-800" size={18} />
     </div>
   </div>
 );

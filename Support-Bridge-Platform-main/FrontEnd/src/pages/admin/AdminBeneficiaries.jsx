@@ -16,9 +16,6 @@ import {
   XCircle,
 } from 'lucide-react';
 
-import * as XLSX from 'xlsx';
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
 
 import AdminSidebar from '../../components/admin/AdminSidebar';
 import AdminTopNav from '../../components/admin/AdminTopNav';
@@ -153,7 +150,8 @@ const AdminBeneficiaries = () => {
 
   // ================= EXPORT EXCEL =================
 
-  const handleExportExcel = () => {
+  const handleExportExcel = async () => {
+    const XLSX = await import('xlsx');
     const excelData = filteredRows.map((row) => ({
       'اسم المستفيد': row.name,
       'عدد أفراد الأسرة': row.family,
@@ -180,7 +178,9 @@ const AdminBeneficiaries = () => {
 
   // ================= EXPORT PDF =================
 
-  const handleExportPDF = () => {
+  const handleExportPDF = async () => {
+    const { default: jsPDF } = await import('jspdf');
+    const { default: autoTable } = await import('jspdf-autotable');
     const doc = new jsPDF();
 
     autoTable(doc, {
@@ -342,7 +342,7 @@ const AdminBeneficiaries = () => {
 
   return (
     <div
-      className="flex h-screen bg-[#F4F7F6] font-sans"
+      className="flex h-screen bg-[#f5f8fc] font-sans"
       dir="rtl"
     >
       <AdminSidebar />
@@ -358,7 +358,7 @@ const AdminBeneficiaries = () => {
 
             <button
               onClick={openCreateModal}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#005c4b] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#01463a]"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0b4f86] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#061f3d]"
             >
               <Plus size={16} />
               إضافة مستفيد
@@ -366,7 +366,7 @@ const AdminBeneficiaries = () => {
 
             <button
               onClick={handleExportPDF}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1AB7A1] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#149684]"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0875d1] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#149684]"
             >
               <FileText size={16} />
               تصدير PDF
@@ -374,7 +374,7 @@ const AdminBeneficiaries = () => {
 
             <button
               onClick={handleExportExcel}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#1AB7A1] px-4 py-2.5 text-sm font-bold text-[#1AB7A1] transition hover:bg-[#1AB7A1] hover:text-white"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#0875d1] px-4 py-2.5 text-sm font-bold text-[#0875d1] transition hover:bg-[#0875d1] hover:text-white"
             >
               <FileSpreadsheet size={16} />
               تصدير Excel
@@ -429,7 +429,7 @@ const AdminBeneficiaries = () => {
 
             {/* HEADER */}
 
-            <div className="flex flex-col gap-3 bg-[#7faea2] p-3 font-bold text-white sm:flex-row sm:items-center sm:justify-between sm:p-4">
+            <div className="flex flex-col gap-3 bg-gradient-to-l from-[#007565] to-[#18a48e] p-3 font-bold text-white shadow-sm shadow-[#007565]/15 sm:flex-row sm:items-center sm:justify-between sm:p-4">
 
               <span>
                 🗒 قائمة المستفيدين
@@ -462,7 +462,7 @@ const AdminBeneficiaries = () => {
             {/* FILTER */}
 
             {showFilter && (
-              <div className="bg-[#005c4b] p-4 grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 gap-4 bg-gradient-to-l from-[#061f3d] to-[#0b4f86] p-4 sm:grid-cols-2 lg:grid-cols-4">
 
                 <label className="flex flex-col gap-1.5">
                   <span className="text-xs font-bold text-white">فلترة حسب المنطقة</span>
@@ -476,7 +476,7 @@ const AdminBeneficiaries = () => {
                       region: e.target.value,
                     });
                   }}
-                  className="bg-white rounded-xl px-3 py-2 text-sm"
+                  className="ui-field px-3 py-2 text-sm"
                 >
                   <option>الكل</option>
                   {regionOptions.map((region) => (
@@ -497,7 +497,7 @@ const AdminBeneficiaries = () => {
                       status: e.target.value,
                     });
                   }}
-                  className="bg-white rounded-xl px-3 py-2 text-sm"
+                  className="ui-field px-3 py-2 text-sm"
                 >
                   <option>الكل</option>
                   <option>معتمد</option>
@@ -518,7 +518,7 @@ const AdminBeneficiaries = () => {
                       family: e.target.value,
                     });
                   }}
-                  className="bg-white rounded-xl px-3 py-2 text-sm"
+                  className="ui-field px-3 py-2 text-sm"
                 >
                   <option>الكل</option>
                   <option>1-3</option>
@@ -527,7 +527,7 @@ const AdminBeneficiaries = () => {
                 </select>
                 </label>
 
-                <button className="bg-white text-[#005c4b] rounded-xl font-bold">
+                <button className="bg-white text-[#0b4f86] rounded-xl font-bold">
                   تطبيق الفلاتر
                 </button>
 
@@ -538,10 +538,10 @@ const AdminBeneficiaries = () => {
 
             <div className="overflow-x-auto">
 
-              <table className="w-full text-right text-sm">
+              <table className="ui-table w-full text-right text-sm">
 
                 <thead>
-                  <tr className="bg-[#005c4b] text-white">
+                  <tr className="bg-[#0b4f86] text-white">
 
                     <th className="p-4">
                       اسم المستفيد
@@ -717,7 +717,7 @@ const AdminBeneficiaries = () => {
                       className={`px-3 py-1 rounded transition ${
                         currentPage ===
                         index + 1
-                          ? 'bg-[#005c4b] text-white'
+                          ? 'bg-[#0b4f86] text-white'
                           : 'hover:bg-gray-100'
                       }`}
                     >
@@ -749,7 +749,7 @@ const AdminBeneficiaries = () => {
 
           <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
 
-            <div className="bg-[#005c4b] text-white p-4 font-bold">
+            <div className="bg-[#0b4f86] text-white p-4 font-bold">
               الصلاحيات للمستفيدين
             </div>
 
@@ -763,7 +763,7 @@ const AdminBeneficiaries = () => {
                   }
                   className={`flex items-center justify-between p-4 rounded-xl border cursor-pointer transition ${
                     permission.enabled
-                      ? 'bg-[#E6F7F4] border-[#1AB7A1]'
+                      ? 'bg-[#eaf4fd] border-[#0875d1]'
                       : 'bg-gray-50 border-gray-200'
                   }`}
                 >
@@ -773,7 +773,7 @@ const AdminBeneficiaries = () => {
                     <div
                       className={`w-6 h-6 rounded-md flex items-center justify-center border transition ${
                         permission.enabled
-                          ? 'bg-[#1AB7A1] border-[#1AB7A1] text-white'
+                          ? 'bg-[#0875d1] border-[#0875d1] text-white'
                           : 'bg-white border-gray-300'
                       }`}
                     >
@@ -809,7 +809,7 @@ const AdminBeneficiaries = () => {
 
         </main>
 
-        <footer className="bg-[#005c4b] text-white py-2 text-center text-sm">
+        <footer className="bg-[#0b4f86] text-white py-2 text-center text-sm">
           بياناتك مشفرة ومحمية بالكامل،
           نحن نلتزم بأعلى مراحل معايير
           الخصوصية

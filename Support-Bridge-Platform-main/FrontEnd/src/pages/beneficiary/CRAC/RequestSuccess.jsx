@@ -30,7 +30,7 @@ const RequestSuccess = () => {
 
   return (
     <div
-      className="min-h-screen flex flex-col font-sans bg-[#eaf5f4] text-right"
+      className="min-h-screen flex flex-col font-sans bg-[#eff6fc] text-right"
       dir="rtl"
       style={{ fontFamily: "'IBM Plex Sans Arabic', sans-serif" }}
     >
@@ -43,7 +43,7 @@ const RequestSuccess = () => {
         <svg
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#005c4b"
+          stroke="#0b4f86"
           strokeWidth="0.5"
           className="w-[400px] h-[400px] md:w-[800px] md:h-[800px]"
         >
@@ -62,7 +62,7 @@ const RequestSuccess = () => {
           <Check
             size={40}
             strokeWidth={2.5}
-            className="md:w-16 md:h-16 text-[#005c4b]"
+            className="md:w-16 md:h-16 text-[#0b4f86]"
           />
         </div>
 
@@ -79,7 +79,7 @@ const RequestSuccess = () => {
         </div>
 
         {/* Request Card */}
-        <div className="w-full md:w-[560px] bg-[#005c4b] text-white p-6 md:p-10 rounded-3xl shadow-2xl relative overflow-hidden">
+        <div className="w-full md:w-[560px] bg-[#0b4f86] text-white p-6 md:p-10 rounded-3xl shadow-2xl relative overflow-hidden">
 
           <div className="absolute inset-0 opacity-10 flex justify-around items-center pointer-events-none">
             <svg
@@ -134,7 +134,7 @@ const RequestSuccess = () => {
         {/* Button */}
         <button
           onClick={() => navigate('/')}
-          className="bg-[#35b6a7] hover:bg-[#2a9488] text-white px-10 md:px-16 py-3 md:py-4 rounded-2xl font-bold text-base md:text-lg transition-all shadow-lg cursor-pointer"
+          className="bg-[#2386df] hover:bg-[#1769aa] text-white px-10 md:px-16 py-3 md:py-4 rounded-2xl font-bold text-base md:text-lg transition-all shadow-lg cursor-pointer"
         >
           العودة للرئيسية
         </button>
@@ -148,12 +148,12 @@ const RequestSuccess = () => {
 
           
           <div className="space-y-4 md:space-y-5">
-            <h3 className="font-bold text-lg md:text-xl text-[#005c4b]">
+            <h3 className="font-bold text-lg md:text-xl text-[#0b4f86]">
               منصة جسر الدعم
             </h3>
 
             <p
-              className="text-[#5b7a76] text-xs md:text-sm leading-relaxed"
+              className="text-[#52677d] text-xs md:text-sm leading-relaxed"
               style={{ lineHeight: '1.85' }}
             >
               المنصة الرقمية الرائدة في المنطقة العربية لتوحيد جهود
@@ -161,15 +161,15 @@ const RequestSuccess = () => {
             </p>
 
             <div className="flex gap-4 md:gap-5 pt-1">
-              <button className="text-teal-700 hover:text-teal-500">
+              <button className="text-blue-700 hover:text-blue-500">
                 <Share2 size={20} />
               </button>
 
-              <button className="text-teal-700 hover:text-teal-500">
+              <button className="text-blue-700 hover:text-blue-500">
                 <Mail size={20} />
               </button>
 
-              <button className="text-teal-700 hover:text-teal-500">
+              <button className="text-blue-700 hover:text-blue-500">
                 <Phone size={20} />
               </button>
             </div>
@@ -177,12 +177,12 @@ const RequestSuccess = () => {
 
           
           <div className="space-y-4 md:space-y-5">
-            <h3 className="font-bold text-lg md:text-xl text-[#005c4b]">
+            <h3 className="font-bold text-lg md:text-xl text-[#0b4f86]">
               روابط سريعة
             </h3>
 
-            <ul className="space-y-3 md:space-y-4 text-[#5b7a76] text-xs md:text-sm">
-              <li className="hover:text-teal-500 transition-colors cursor-pointer">
+            <ul className="space-y-3 md:space-y-4 text-[#52677d] text-xs md:text-sm">
+              <li className="hover:text-blue-500 transition-colors cursor-pointer">
                 مزايا المنصة
               </li>
 
@@ -195,14 +195,14 @@ const RequestSuccess = () => {
                       ?.scrollIntoView({ behavior: 'smooth' });
                   }, 100);
                 }}
-                className="hover:text-[#44b39d] cursor-pointer"
+                className="hover:text-[#0875d1] cursor-pointer"
               >
                 الأسئلة الشائعة
               </li>
 
               <li
                 onClick={() => navigate('/login')}
-                className="hover:text-[#44b39d] cursor-pointer"
+                className="hover:text-[#0875d1] cursor-pointer"
               >
                 تسجيل الدخول
               </li>
@@ -211,14 +211,14 @@ const RequestSuccess = () => {
 
           
           <div className="space-y-4 md:space-y-5">
-            <h3 className="font-bold text-lg md:text-xl text-[#005c4b]">
+            <h3 className="font-bold text-lg md:text-xl text-[#0b4f86]">
               تواصل معنا
             </h3>
 
-            <ul className="space-y-3 md:space-y-4 text-[#5b7a76]">
+            <ul className="space-y-3 md:space-y-4 text-[#52677d]">
 
               <li className="flex items-center gap-2 md:gap-3">
-                <div className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-teal-50 flex items-center justify-center text-teal-600">
+                <div className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
                   <MapPin size={14} />
                 </div>
 
@@ -228,7 +228,7 @@ const RequestSuccess = () => {
               </li>
 
               <li className="flex items-center gap-2 md:gap-3">
-                <div className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-teal-50 flex items-center justify-center text-teal-600">
+                <div className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
                   <Mail size={14} />
                 </div>
 
@@ -238,7 +238,7 @@ const RequestSuccess = () => {
               </li>
 
               <li className="flex items-center gap-2 md:gap-3">
-                <div className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-teal-50 flex items-center justify-center text-teal-600">
+                <div className="w-7 h-7 md:w-8 md:h-8 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
                   <Phone size={14} />
                 </div>
 

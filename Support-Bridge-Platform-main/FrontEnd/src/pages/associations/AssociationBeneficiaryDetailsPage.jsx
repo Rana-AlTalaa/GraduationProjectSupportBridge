@@ -8,7 +8,7 @@ import api from '../../lib/api';
 const DetailItem = ({ label, value }) => (
   <div className="bg-[#E3EEEC] rounded-lg px-4 py-3">
     <p className="text-[#5B6B68] text-xs mb-1">{label}</p>
-    <p className="text-[#063B36] font-bold text-sm break-words">{value || 'غير متوفر'}</p>
+    <p className="text-[#061f3d] font-bold text-sm break-words">{value || 'غير متوفر'}</p>
   </div>
 );
 
@@ -37,7 +37,7 @@ const AssociationBeneficiaryDetailsPage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-full flex items-center justify-center text-[#005c4b]">
+      <div className="min-h-full flex items-center justify-center text-[#0b4f86]">
         <Loader2 className="animate-spin" size={36} />
       </div>
     );
@@ -45,7 +45,7 @@ const AssociationBeneficiaryDetailsPage = () => {
 
   if (!beneficiary) {
     return (
-      <div className="min-h-full flex items-center justify-center text-[#005c4b] font-bold">
+      <div className="min-h-full flex items-center justify-center text-[#0b4f86] font-bold">
         تعذر تحميل بيانات المستفيد.
       </div>
     );
@@ -55,10 +55,10 @@ const AssociationBeneficiaryDetailsPage = () => {
   const initial = beneficiary.full_name?.trim()?.charAt(0) || '؟';
 
   return (
-    <div className="min-h-full bg-[#F2F2F2] px-4 py-8 text-[#063B36]" dir="rtl">
+    <div className="min-h-full bg-[#F2F2F2] px-4 py-8 text-[#061f3d]" dir="rtl">
       <div className="max-w-5xl mx-auto">
-        <section className="bg-white border border-[#D1DEDB] rounded-[18px] overflow-hidden">
-          <div className="bg-[#005c4b] px-6 py-6 text-white">
+        <section className="bg-white border border-[#dbe6f0] rounded-[18px] overflow-hidden">
+          <div className="bg-[#0b4f86] px-6 py-6 text-white">
             <h1 className="text-2xl md:text-3xl font-bold text-center">
               صفحة المستفيد
             </h1>
@@ -66,7 +66,7 @@ const AssociationBeneficiaryDetailsPage = () => {
 
           <div className="p-5 md:p-7">
             <div className="flex flex-col md:flex-row items-center gap-5 mb-7">
-              <div className="w-28 h-28 rounded-full bg-[#D1DEDB] border border-[#B9CAC6] overflow-hidden flex items-center justify-center shrink-0">
+              <div className="w-28 h-28 rounded-full bg-[#dbe6f0] border border-[#B9CAC6] overflow-hidden flex items-center justify-center shrink-0">
                 {avatarUrl ? (
                   <img
                     src={avatarUrl}
@@ -74,14 +74,14 @@ const AssociationBeneficiaryDetailsPage = () => {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <span className="text-4xl font-bold text-[#005c4b]">{initial}</span>
+                  <span className="text-4xl font-bold text-[#0b4f86]">{initial}</span>
                 )}
               </div>
 
               <div className="text-center md:text-right">
                 <h2 className="text-2xl font-bold text-black">{beneficiary.full_name}</h2>
                 <p className="text-[#6B7280] mt-1">{beneficiary.national_id}</p>
-                <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-3 text-sm text-[#005c4b]">
+                <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-3 text-sm text-[#0b4f86]">
                   <span className="inline-flex items-center gap-1">
                     <MapPin size={15} />
                     {beneficiary.geographic_location || beneficiary.address || 'غير متوفر'}

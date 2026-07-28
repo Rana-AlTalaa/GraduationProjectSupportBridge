@@ -52,7 +52,7 @@ const AdminTopNav = ({ theme = 'green' }) => {
 
   const backgroundClass = theme === 'blue'
     ? 'bg-gradient-to-l from-[#061f3d] via-[#0b4f86] to-[#0875d1] shadow-lg shadow-[#061f3d]/15'
-    : 'bg-[#005c4b]';
+    : 'bg-[#0b4f86]';
 
   return (
     <div className={backgroundClass + ' admin-top-nav flex min-h-[68px] items-center justify-between gap-3 px-3 py-3 sm:px-6'} dir="rtl">

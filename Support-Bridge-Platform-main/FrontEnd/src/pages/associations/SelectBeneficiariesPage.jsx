@@ -99,7 +99,7 @@ const FilterInput = ({
         <select
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full bg-[#01463a] border border-white/20 rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-[#14b8a6] appearance-none cursor-pointer text-white text-right text-sm"
+          className="w-full bg-[#061f3d] border border-white/20 rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-[#0875d1] appearance-none cursor-pointer text-white text-right text-sm"
         >
           <option value="">{placeholder}</option>
 
@@ -126,7 +126,7 @@ const FilterInput = ({
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full bg-[#01463a] border border-white/20 rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-[#14b8a6] text-white text-right placeholder-white/40 text-sm"
+        className="w-full bg-[#061f3d] border border-white/20 rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-[#0875d1] text-white text-right placeholder-white/40 text-sm"
       />
     )}
   </div>
@@ -364,7 +364,7 @@ const SelectBeneficiariesPage = () => {
     <div className="min-h-screen bg-white font-sans" dir="rtl">
 
       {/* Header */}
-      <header className="bg-[#005c53] text-white p-4 md:p-6">
+      <header className="bg-[#0b4f86] text-white p-4 md:p-6">
 
         <div className="max-w-7xl mx-auto">
 
@@ -372,7 +372,7 @@ const SelectBeneficiariesPage = () => {
 
             <button
               onClick={handleSave}
-              className="bg-[#14b8a6] hover:bg-[#0d9488] text-white px-6 py-2 rounded-lg text-sm font-bold transition shadow-lg"
+              className="bg-[#0875d1] hover:bg-[#0d9488] text-white px-6 py-2 rounded-lg text-sm font-bold transition shadow-lg"
             >
               حفظ وإرسال تقرير للمندوب
             </button>
@@ -392,7 +392,7 @@ const SelectBeneficiariesPage = () => {
       <main className="max-w-6xl mx-auto px-4 py-8 space-y-6">
 
         {/* Filters */}
-        <section className="bg-[#005c53] rounded-2xl p-6 md:p-8">
+        <section className="bg-[#0b4f86] rounded-2xl p-6 md:p-8">
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
 
@@ -489,7 +489,7 @@ const SelectBeneficiariesPage = () => {
 
             <button
               onClick={applyFilters}
-              className="bg-white text-[#005c53] px-8 py-2 rounded-lg font-bold flex items-center gap-2 hover:bg-gray-100 transition"
+              className="bg-white text-[#0b4f86] px-8 py-2 rounded-lg font-bold flex items-center gap-2 hover:bg-gray-100 transition"
             >
               <Filter size={18} />
               تطبيق الفلاتر
@@ -521,7 +521,7 @@ const SelectBeneficiariesPage = () => {
             <div className="flex justify-center items-center py-16">
 
               <Loader2
-                className="animate-spin text-[#005c53]"
+                className="animate-spin text-[#0b4f86]"
                 size={40}
               />
 
@@ -549,7 +549,7 @@ const SelectBeneficiariesPage = () => {
                         onChange={() =>
                           toggleBeneficiary(item.id)
                         }
-                        className="w-5 h-5 rounded border-gray-300 accent-[#14b8a6] cursor-pointer"
+                        className="w-5 h-5 rounded border-gray-300 accent-[#0875d1] cursor-pointer"
                       />
 
                       {/* Info */}
@@ -570,7 +570,7 @@ const SelectBeneficiariesPage = () => {
                         onClick={() =>
                           navigate(`/associations/beneficiary-profile/${item.id}`)
                         }
-                        className="text-[#005c53] hover:opacity-70 transition"
+                        className="text-[#0b4f86] hover:opacity-70 transition"
                       >
                         <Eye size={20} />
                       </button>
@@ -613,7 +613,7 @@ const SelectBeneficiariesPage = () => {
                     onClick={() => fetchBeneficiaries(page)}
                     className={`px-3 py-1 rounded text-sm transition ${
                       currentPage === page
-                        ? 'bg-[#005c53] text-white'
+                        ? 'bg-[#0b4f86] text-white'
                         : 'text-gray-600 hover:bg-gray-200'
                     }`}
                   >

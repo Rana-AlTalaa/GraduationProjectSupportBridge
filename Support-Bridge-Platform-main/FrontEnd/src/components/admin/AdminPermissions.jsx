@@ -34,7 +34,7 @@ const AdminPermissions = ({
             <div
               className={`w-5 h-5 rounded-sm border-2 flex items-center justify-center flex-shrink-0 ${
                 item.enabled
-                  ? 'bg-[#005c4b] border-[#005c4b]'
+                  ? 'bg-[#0b4f86] border-[#0b4f86]'
                   : 'bg-white border-gray-400'
               }`}
             >

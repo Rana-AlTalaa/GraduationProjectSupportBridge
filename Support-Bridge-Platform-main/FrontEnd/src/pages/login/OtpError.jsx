@@ -13,7 +13,7 @@ const LogoIcon = () => (
     height="32"
     viewBox="0 0 24 24"
     fill="none"
-    stroke="#005c4b"
+    stroke="#0b4f86"
     strokeWidth="2"
   >
     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -172,16 +172,16 @@ const OtpVerification = () => {
       className="flex flex-col h-full bg-[#dae5e3] relative overflow-hidden"
       dir="rtl"
     >
-      <div className="absolute top-0 right-0 opacity-10 pointer-events-none text-[#005c4b]">
+      <div className="absolute top-0 right-0 opacity-10 pointer-events-none text-[#0b4f86]">
         <LogoIcon />
       </div>
 
-      <div className="absolute bottom-0 left-0 opacity-10 pointer-events-none text-[#005c4b]">
+      <div className="absolute bottom-0 left-0 opacity-10 pointer-events-none text-[#0b4f86]">
         <LogoIcon />
       </div>
 
       <main className="flex-grow flex items-center justify-center p-4 z-10">
-        <div className="bg-[#005c4b] w-full max-w-md rounded-2xl p-10 flex flex-col items-center shadow-2xl">
+        <div className="bg-[#0b4f86] w-full max-w-md rounded-2xl p-10 flex flex-col items-center shadow-2xl">
           <div className="bg-[#d01a22] p-4 rounded-full mb-6">
             <RotateCcw
               size={40}
@@ -282,7 +282,7 @@ const OtpVerification = () => {
             disabled={loading}
             className="
               bg-[#29b59f]
-              hover:bg-teal-500
+              hover:bg-blue-500
               disabled:opacity-50
               text-white
               font-bold
@@ -308,7 +308,7 @@ const OtpVerification = () => {
               py-2.5
               rounded-xl
               border
-              border-teal-400
+              border-blue-400
               bg-white/10
               hover:bg-white/20
               text-white

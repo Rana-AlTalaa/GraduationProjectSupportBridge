@@ -8,7 +8,7 @@ import { fileToDataUrl, isAllowedProfileImage, prepareImageUpload, PROFILE_UPLOA
 const InputField = ({ label, value }) => (
   <div className="flex flex-col gap-2">
 
-    <label className="text-[#2c4441] font-bold text-sm text-right">
+    <label className="text-[#143a5c] font-bold text-sm text-right">
       {label}
     </label>
 
@@ -16,7 +16,7 @@ const InputField = ({ label, value }) => (
 
       <div className="absolute left-3 top-1/2 -translate-y-1/2">
 
-        <Pencil className="w-4 h-4 text-[#5e7a76] cursor-pointer hover:text-[#44b39d] transition-colors" />
+        <Pencil className="w-4 h-4 text-[#52677d] cursor-pointer hover:text-[#0875d1] transition-colors" />
 
       </div>
 
@@ -24,7 +24,7 @@ const InputField = ({ label, value }) => (
         type="text"
         readOnly
         value={value}
-        className="w-full bg-[#b3c7c5] text-[#5e7a76] font-semibold py-3 px-4 rounded-xl border border-transparent focus:outline-none text-sm text-right"
+        className="w-full bg-[#bfd0e0] text-[#52677d] font-semibold py-3 px-4 rounded-xl border border-transparent focus:outline-none text-sm text-right"
       />
 
     </div>
@@ -94,7 +94,7 @@ const DelegateProfile = () => {
     <div className="bg-gray-50 font-sans flex flex-col" dir="rtl">
 
       {/* Title Bar */}
-      <div className="bg-[#005c4b] text-white pt-6 pb-14 px-4 text-center">
+      <div className="bg-[#0b4f86] text-white pt-6 pb-14 px-4 text-center">
 
         <h1 className="text-4xl font-bold mb-3">
           {profile.fullName}
@@ -112,7 +112,7 @@ const DelegateProfile = () => {
               {profile.fullName?.charAt(0) || '؟'}
             </div>
           )}
-          <label className="absolute bottom-1 left-1 bg-[#44b39d] p-1.5 rounded-full cursor-pointer">
+          <label className="absolute bottom-1 left-1 bg-[#0875d1] p-1.5 rounded-full cursor-pointer">
             <Camera size={14} />
             <input
               type="file"
@@ -131,7 +131,7 @@ const DelegateProfile = () => {
 
         <div className="flex items-center justify-center gap-2 text-sm opacity-90 font-medium">
 
-          <CheckCircle className="w-4 h-4 fill-white text-[#005c4b]" />
+          <CheckCircle className="w-4 h-4 fill-white text-[#0b4f86]" />
 
           <span>
             تابع لـ {profile.institution.name}
@@ -148,14 +148,14 @@ const DelegateProfile = () => {
 
           <button
             onClick={() => navigate("/delegate/profile")}
-            className="py-4 text-[#005c4b] font-bold border-b-4 border-[#44b39d] relative -bottom-[2px] cursor-pointer"
+            className="py-4 text-[#0b4f86] font-bold border-b-4 border-[#0875d1] relative -bottom-[2px] cursor-pointer"
           >
             البيانات الشخصية
           </button>
 
           <button
             onClick={() => navigate("/delegate/followed-institution")}
-            className="py-4 text-gray-700 font-bold hover:text-[#005c4b] transition-colors cursor-pointer"
+            className="py-4 text-gray-700 font-bold hover:text-[#0b4f86] transition-colors cursor-pointer"
           >
             المؤسسة المتبعة
           </button>
@@ -167,9 +167,9 @@ const DelegateProfile = () => {
       {/* Main */}
       <main className="flex-grow flex flex-col items-center py-12 px-4">
 
-        <div className="bg-[#d1dcda] w-full max-w-lg rounded-3xl p-8 md:p-12 shadow-sm">
+        <div className="bg-[#dbe6f0] w-full max-w-lg rounded-3xl p-8 md:p-12 shadow-sm">
 
-          <h2 className="text-xl font-bold text-[#2c4441] mb-8 text-right">
+          <h2 className="text-xl font-bold text-[#143a5c] mb-8 text-right">
             البيانات الشخصية
           </h2>
 
@@ -207,13 +207,13 @@ const DelegateProfile = () => {
         {/* Buttons */}
         <div className="flex gap-4 mt-10 w-full max-w-lg">
 
-          <button className="flex-1 bg-[#44b39d] hover:bg-[#259181] text-white py-3 rounded-xl font-bold shadow-md transition-all">
+          <button className="flex-1 bg-[#0875d1] hover:bg-[#259181] text-white py-3 rounded-xl font-bold shadow-md transition-all">
 
             حفظ التغييرات
 
           </button>
 
-          <button className="flex-1 border-2 border-[#44b39d] text-[#44b39d] hover:bg-[#44b39d]/10 py-3 rounded-xl font-bold transition-all">
+          <button className="flex-1 border-2 border-[#0875d1] text-[#0875d1] hover:bg-[#0875d1]/10 py-3 rounded-xl font-bold transition-all">
 
             إلغاء
 

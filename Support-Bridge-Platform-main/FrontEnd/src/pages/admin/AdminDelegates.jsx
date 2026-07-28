@@ -30,9 +30,6 @@ import {
 
 import 'leaflet/dist/leaflet.css';
 
-import * as XLSX from 'xlsx';
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
 
 import { useNavigate } from 'react-router-dom';
 
@@ -97,7 +94,8 @@ const AdminDelegates = () => {
   // EXPORT EXCEL
   // =========================
 
-  const exportExcel = () => {
+  const exportExcel = async () => {
+    const XLSX = await import('xlsx');
     const excelData =
       dashboardData.performers.map((item) => ({
         الاسم: item.name,
@@ -127,7 +125,9 @@ const AdminDelegates = () => {
   // EXPORT PDF
   // =========================
 
-  const exportPDF = () => {
+  const exportPDF = async () => {
+    const { default: jsPDF } = await import('jspdf');
+    const { default: autoTable } = await import('jspdf-autotable');
     const doc = new jsPDF();
 
     doc.text('Delegates Report', 14, 15);
@@ -251,7 +251,7 @@ const AdminDelegates = () => {
 
   return (
     <div
-      className="flex h-screen bg-[#F4F7F6] font-sans"
+      className="flex h-screen bg-[#f5f8fc] font-sans"
       dir="rtl"
     >
       <AdminSidebar />
@@ -260,23 +260,23 @@ const AdminDelegates = () => {
 
         <AdminTopNav />
 
-        <main className="flex-1 overflow-y-auto p-6 space-y-6">
+        <main className="flex-1 space-y-5 overflow-y-auto p-3 sm:p-5 md:p-6">
 
           <div className="flex justify-end">
             <button
               onClick={openCreateModal}
-              className="flex items-center gap-2 rounded-xl bg-[#005c4b] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#01463a]"
+              className="flex items-center gap-2 rounded-xl bg-[#0b4f86] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#061f3d]"
             >
               <UserPlus size={16} />
               إضافة مندوب
             </button>
           </div>
 
-          <div className="grid grid-cols-12 gap-6">
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-12 xl:gap-6">
 
             {/* MAP */}
             <div
-              className="col-span-9 bg-white rounded-3xl overflow-hidden shadow-sm relative border border-gray-100"
+              className="ui-card relative min-h-[280px] overflow-hidden xl:col-span-9"
               style={{ minHeight: '300px' }}
             >
 
@@ -321,9 +321,9 @@ const AdminDelegates = () => {
             </div>
 
             {/* LEFT CARDS */}
-            <div className="col-span-3 space-y-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:col-span-3 xl:block xl:space-y-4">
 
-              <div className="bg-[#005c4b] text-white p-5 rounded-2xl shadow-sm">
+              <div className="bg-[#0b4f86] text-white p-5 rounded-2xl shadow-sm">
 
                 <div className="text-xs opacity-80 mb-2 text-right">
                   إجمالي المناديب
@@ -348,7 +348,7 @@ const AdminDelegates = () => {
 
               </div>
 
-              <div className="bg-[#004d40] text-white p-5 rounded-2xl shadow-sm text-right">
+              <div className="bg-[#061f3d] text-white p-5 rounded-2xl shadow-sm text-right">
 
                 <div className="text-xs opacity-80 mb-2">
                   زمن الاستجابة المتوسط
@@ -387,11 +387,11 @@ const AdminDelegates = () => {
 
               
               <div
-                className="p-4 rounded-2xl shadow-sm text-[#005c4b]"
+                className="p-4 rounded-2xl shadow-sm text-[#0b4f86]"
                 style={{ background: '#7BBFB0' }}
               >
 
-                <div className="flex items-center justify-end flex-row-reverse gap-2 mb-4 text-teal-800">
+                <div className="flex items-center justify-end flex-row-reverse gap-2 mb-4 text-blue-800">
 
                   <span className="text-xs font-bold">
                     متابعة المؤسسات للمندوب
@@ -418,7 +418,7 @@ const AdminDelegates = () => {
                         <div className="w-full bg-gray-100 h-1.5 rounded-full">
 
                           <div
-                            className="bg-teal-600 h-1.5 rounded-full"
+                            className="bg-blue-600 h-1.5 rounded-full"
                             style={{
                               width: `${item.val}%`,
                             }}
@@ -444,11 +444,11 @@ const AdminDelegates = () => {
 
               <div className="flex justify-between items-center mb-6">
 
-                <h3 className="font-bold text-[#005c4b] text-lg">
+                <h3 className="font-bold text-[#0b4f86] text-lg">
                   أداء المناديب المميزين
                 </h3>
 
-                <button className="text-[10px] text-[#005c4b] font-bold underline">
+                <button className="text-[10px] text-[#0b4f86] font-bold underline">
                   عرض الكل
                 </button>
 
@@ -474,7 +474,7 @@ const AdminDelegates = () => {
                       }
                       className={`flex items-center justify-between p-4 rounded-2xl cursor-pointer transition hover:scale-[1.01] ${
                         item.rank === 1
-                          ? 'bg-[#005c4b]'
+                          ? 'bg-[#0b4f86]'
                           : 'bg-white'
                       }`}
                     >
@@ -486,8 +486,8 @@ const AdminDelegates = () => {
                           <div
                             className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold ${
                               item.rank === 1
-                                ? 'bg-teal-300 text-[#005c4b]'
-                                : 'bg-teal-100 text-teal-700'
+                                ? 'bg-blue-300 text-[#0b4f86]'
+                                : 'bg-blue-100 text-blue-700'
                             }`}
                           >
                             {item.avatar_url ? (
@@ -521,7 +521,7 @@ const AdminDelegates = () => {
                             className={`text-sm font-bold ${
                               item.rank === 1
                                 ? 'text-white'
-                                : 'text-teal-900'
+                                : 'text-blue-900'
                             }`}
                           >
                             {item.name}
@@ -547,7 +547,7 @@ const AdminDelegates = () => {
                           className={`text-base font-bold ${
                             item.rank === 1
                               ? 'text-white'
-                              : 'text-teal-800'
+                              : 'text-blue-800'
                           }`}
                         >
                           {item.score}
@@ -623,7 +623,7 @@ const AdminDelegates = () => {
                     className={`px-3 py-1 rounded transition text-sm ${
                       currentPerformerPage ===
                       index + 1
-                        ? 'bg-[#005c4b] text-white'
+                        ? 'bg-[#0b4f86] text-white'
                         : 'bg-white hover:bg-gray-100'
                     }`}
                   >
@@ -658,7 +658,7 @@ const AdminDelegates = () => {
 
               <div className="flex justify-between items-center mb-6">
 
-                <h3 className="font-bold text-teal-900">
+                <h3 className="font-bold text-blue-900">
                   كثافة المناديب بالمناطق
                 </h3>
 
@@ -699,13 +699,13 @@ const AdminDelegates = () => {
 
                 <div className="flex items-center gap-2 justify-end">
 
-                  <span className="text-xs font-bold text-[#005c4b]">
+                  <span className="text-xs font-bold text-[#0b4f86]">
                     تصدير التقارير:
                   </span>
 
                   <button
                     onClick={exportExcel}
-                    className="flex items-center gap-1 bg-[#005c4b] text-white px-3 py-1.5 rounded-lg text-xs"
+                    className="flex items-center gap-1 bg-[#0b4f86] text-white px-3 py-1.5 rounded-lg text-xs"
                   >
                     <Download size={14} />
                     Excel
@@ -713,7 +713,7 @@ const AdminDelegates = () => {
 
                   <button
                     onClick={exportPDF}
-                    className="flex items-center gap-1 bg-[#005c4b] text-white px-3 py-1.5 rounded-lg text-xs"
+                    className="flex items-center gap-1 bg-[#0b4f86] text-white px-3 py-1.5 rounded-lg text-xs"
                   >
                     <FileText size={14} />
                     PDF
@@ -730,7 +730,7 @@ const AdminDelegates = () => {
 
               <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
 
-                <div className="bg-[#005c4b] text-white p-4 font-bold">
+                <div className="bg-[#0b4f86] text-white p-4 font-bold">
                   الصلاحيات للمناديب
                 </div>
 
@@ -746,7 +746,7 @@ const AdminDelegates = () => {
                       }
                       className={`flex items-center justify-between p-4 rounded-xl border cursor-pointer transition ${
                         permission.enabled
-                          ? 'bg-[#E6F7F4] border-[#1AB7A1]'
+                          ? 'bg-[#eaf4fd] border-[#0875d1]'
                           : 'bg-gray-50 border-gray-200'
                       }`}
                     >
@@ -756,7 +756,7 @@ const AdminDelegates = () => {
                         <div
                           className={`w-6 h-6 rounded-md flex items-center justify-center border transition ${
                             permission.enabled
-                              ? 'bg-[#1AB7A1] border-[#1AB7A1] text-white'
+                              ? 'bg-[#0875d1] border-[#0875d1] text-white'
                               : 'bg-white border-gray-300'
                           }`}
                         >
@@ -796,7 +796,7 @@ const AdminDelegates = () => {
 
         </main>
 
-        <footer className="bg-[#005c4b] text-white py-2 text-center text-sm">
+        <footer className="bg-[#0b4f86] text-white py-2 text-center text-sm">
           بياناتك مشفرة ومحمية بالكامل، نحن نلتزم بأعلى مراحل معايير الخصوصية
         </footer>
 

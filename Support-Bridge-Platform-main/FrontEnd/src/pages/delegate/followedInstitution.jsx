@@ -50,7 +50,7 @@ const FollowedInstitution = () => {
     >
 
       {/* Hero Section */}
-      <section className="bg-[#006354] text-white flex flex-col items-center justify-center pt-10 pb-12">
+      <section className="bg-[#0b4f86] text-white flex flex-col items-center justify-center pt-10 pb-12">
 
         <h2 className="text-[26px] md:text-[34px] font-light mb-3">
           {institutionData.delegateName}
@@ -90,14 +90,14 @@ const FollowedInstitution = () => {
             onClick={() => setActiveTab('institution')}
             className={`relative px-8 py-4 text-[16px] font-bold transition-all cursor-pointer ${
               activeTab === 'institution'
-                ? 'text-[#006354]'
+                ? 'text-[#0b4f86]'
                 : 'text-gray-400'
             }`}
           >
             المؤسسة المتبعة
 
             {activeTab === 'institution' && (
-              <span className="absolute bottom-0 right-0 left-0 mx-auto w-[70%] h-[4px] rounded-full bg-[#006354]" />
+              <span className="absolute bottom-0 right-0 left-0 mx-auto w-[70%] h-[4px] rounded-full bg-[#0b4f86]" />
             )}
 
           </button>
@@ -139,7 +139,7 @@ const FollowedInstitution = () => {
               {/* Location */}
               <div className="flex items-center justify-start gap-2 text-black mb-8 text-left">
 
-                <MapPin size={20} className="text-[#006354]" />
+                <MapPin size={20} className="text-[#0b4f86]" />
 
                 <span className="text-[18px] font-medium">
                   {institutionData.institution.location}

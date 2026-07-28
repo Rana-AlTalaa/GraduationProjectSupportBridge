@@ -1,9 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: #005c4b;
-  --color-accent: #44b39d;
-  --color-focus-ring: #44b39d;
+  --color-primary: #0b4f86;
+  --color-accent: #0875d1;
+  --color-focus-ring: #0875d1;
+  --color-brand-navy: #061f3d;
+  --color-brand-blue: #0b4f86;
+  --color-brand-bright: #0875d1;
+  --color-brand-soft: #eaf4fd;
+  --color-surface: #ffffff;
+  --color-page: #f3f7fc;
+  --color-border: #d8e3ee;
+  --color-text: #143a5c;
+  --color-muted: #60758a;
+  --radius-control: 0.875rem;
+  --radius-card: 1.25rem;
+  --shadow-card: 0 8px 24px rgba(6, 31, 61, 0.08);
 }
 
 html {
@@ -22,6 +34,8 @@ html {
 
 body {
   font-family: "Cairo", sans-serif;
+  color: var(--color-text);
+  background: var(--color-page);
 }
 
 button,
@@ -51,6 +65,99 @@ input[type="number"]::-webkit-inner-spin-button {
   margin: 0;
 }
 
+@layer components {
+  .ui-card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .ui-field {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-text);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  .ui-field:focus {
+    border-color: var(--color-brand-bright);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(8, 117, 209, 0.14);
+  }
+
+  .ui-btn {
+    display: inline-flex;
+    min-height: 2.625rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-control);
+    padding: 0.625rem 1.125rem;
+    font-weight: 700;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  .ui-btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .ui-btn:disabled { cursor: not-allowed; opacity: 0.55; }
+
+  .ui-btn-primary {
+    background: linear-gradient(135deg, var(--color-brand-blue), var(--color-brand-bright));
+    color: white;
+    box-shadow: 0 6px 16px rgba(8, 117, 209, 0.2);
+  }
+
+  .ui-btn-primary:hover:not(:disabled) { box-shadow: 0 9px 20px rgba(8, 117, 209, 0.27); }
+
+  .ui-btn-secondary {
+    border: 1px solid var(--color-brand-bright);
+    background: white;
+    color: var(--color-brand-blue);
+  }
+
+  .ui-btn-secondary:hover:not(:disabled) { background: var(--color-brand-soft); }
+
+  .ui-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--color-text);
+  }
+
+  .ui-table thead {
+    background: linear-gradient(90deg, var(--color-brand-navy), var(--color-brand-blue));
+    color: white;
+  }
+
+  .ui-table th {
+    padding: 0.875rem 1rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .ui-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .ui-table tbody tr { transition: background-color 0.2s ease; }
+  .ui-table tbody tr:hover { background: #f5f9fd; }
+
+  @media (max-width: 767px) {
+    .ui-table { min-width: 42rem; font-size: 0.8rem; }
+    .ui-table th, .ui-table td { padding: 0.7rem 0.75rem; }
+  }
+}
+
+/* Keep Leaflet below shared dialogs and navigation. */
+.leaflet-container {
+  z-index: 0;
+  min-height: 280px;
+}
+
 /* Admin shared fixed layout */
 .admin-layout-content .admin-top-nav,
 .admin-layout-content footer {
@@ -58,12 +165,26 @@ input[type="number"]::-webkit-inner-spin-button {
 }
 
 .admin-layout-content main {
-  padding-top: 5.75rem !important;
+  padding-top: 8.75rem !important;
   padding-bottom: 4rem !important;
 }
 
 @media (max-width: 767px) {
   .admin-layout-content main {
-    padding-top: 9.5rem !important;
+    padding-top: 12.5rem !important;
+  }
+}
+/* Accessible keyboard focus across interactive controls. */
+:where(button, a, input, select, textarea, [role="button"]):focus-visible {
+  outline: 3px solid rgba(8, 117, 209, 0.35);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

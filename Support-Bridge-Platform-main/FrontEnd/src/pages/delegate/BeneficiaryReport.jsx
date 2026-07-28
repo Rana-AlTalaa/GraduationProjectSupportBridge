@@ -148,7 +148,7 @@ const BeneficiaryReport = () => {
     <div className="min-h-screen bg-gray-100 flex flex-col font-sans" dir="rtl">
 
       {/* Header */}
-      <header className="bg-[#005c4b] text-white pt-4 md:pt-6 pb-12 md:pb-20 px-4 md:px-6">
+      <header className="bg-[#0b4f86] text-white pt-4 md:pt-6 pb-12 md:pb-20 px-4 md:px-6">
 
         <h1 className="text-center text-2xl md:text-4xl font-bold mt-6 md:mt-12 mb-2 md:mb-4 tracking-wide">
           تقرير المستفيدين
@@ -162,7 +162,7 @@ const BeneficiaryReport = () => {
         <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-emerald-800">
 
           {/* Header */}
-          <div className="bg-[#005c4b] p-3 md:p-4 text-center">
+          <div className="bg-[#0b4f86] p-3 md:p-4 text-center">
 
             <h2 className="text-white text-base md:text-xl font-medium">
               أسماء المستفيدين
@@ -187,7 +187,7 @@ const BeneficiaryReport = () => {
           </div>
 
           {/* Pagination */}
-          <div className="bg-[#005c4b] py-2.5 md:py-3 px-4 md:px-6 flex justify-center items-center gap-3 md:gap-4">
+          <div className="bg-[#0b4f86] py-2.5 md:py-3 px-4 md:px-6 flex justify-center items-center gap-3 md:gap-4">
 
             {/* Prev */}
             <button
@@ -245,7 +245,7 @@ const BeneficiaryReport = () => {
 
           <button
             onClick={sendReport}
-            className="bg-[#2bb29b] hover:bg-[#249a86] text-white px-8 md:px-12 py-2.5 md:py-3 rounded-xl text-base md:text-xl font-bold shadow-lg transition-all active:scale-95 cursor-pointer"
+            className="bg-[#2386df] hover:bg-[#1769aa] text-white px-8 md:px-12 py-2.5 md:py-3 rounded-xl text-base md:text-xl font-bold shadow-lg transition-all active:scale-95 cursor-pointer"
           >
             إرسال تقرير للمؤسسة
           </button>

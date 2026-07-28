@@ -108,7 +108,7 @@ const LoginPage = () => {
       <Motion.div aria-hidden="true" className="absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-[#0875d1]/15 blur-3xl" animate={{ x: [0, 22, 0], y: [0, -16, 0], scale: [1, 1.1, 1] }} transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }} />
 
       <Motion.div initial={{ opacity: 0, y: 24, scale: 0.985 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }} className="relative mx-auto grid w-full max-w-5xl overflow-hidden rounded-[2rem] border border-white/80 bg-white shadow-[0_24px_70px_rgba(0,75,66,0.16)] lg:grid-cols-[0.9fr_1.1fr]">
-        <section className="relative hidden overflow-hidden bg-gradient-to-br from-[#004d43] via-[#006c5d] to-[#0e8f7d] p-10 text-white lg:flex lg:flex-col lg:justify-between">
+        <section className="relative hidden overflow-hidden bg-gradient-to-br from-[#004d43] via-[#0b4f86] to-[#0e8f7d] p-10 text-white lg:flex lg:flex-col lg:justify-between">
           <div className="absolute -left-16 top-16 h-52 w-52 rounded-full border border-white/10" />
           <div className="absolute -left-8 top-24 h-36 w-36 rounded-full border border-white/10" />
           <Motion.div aria-hidden="true" className="absolute bottom-12 left-10 h-20 w-20 rounded-3xl bg-white/10" animate={{ rotate: [0, 8, 0], y: [0, -8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }} />
@@ -137,7 +137,7 @@ const LoginPage = () => {
         <section className="p-6 sm:p-9 lg:p-12">
           <div className="mx-auto max-w-md">
             <Motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.14 }} className="mb-7">
-              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e5f5f2] text-[#006c5d] lg:hidden"><HeartHandshake size={25} /></div>
+              <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e5f5f2] text-[#0b4f86] lg:hidden"><HeartHandshake size={25} /></div>
               <p className="mb-1 text-xs font-bold tracking-wide text-[#159884]">مرحبًا بعودتك</p>
               <h2 className="text-2xl font-black text-[#123b35] sm:text-3xl">تسجيل الدخول</h2>
               <p className="mt-2 text-sm leading-6 text-slate-500">أدخل بيانات حسابك للمتابعة إلى المنصة.</p>
@@ -158,7 +158,7 @@ const LoginPage = () => {
                 <div className="relative">
                   <LockKeyhole className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                   <input type={showPassword ? 'text' : 'password'} name="password" value={formData.password} onChange={handleChange} autoComplete="current-password" placeholder="أدخل كلمة المرور" className={inputClass('password')} />
-                  <button type="button" onClick={() => setShowPassword((current) => !current)} className="absolute left-3 top-1/2 flex -translate-y-1/2 rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-[#006c5d]" aria-label={showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}>
+                  <button type="button" onClick={() => setShowPassword((current) => !current)} className="absolute left-3 top-1/2 flex -translate-y-1/2 rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-[#0b4f86]" aria-label={showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}>
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
@@ -166,7 +166,7 @@ const LoginPage = () => {
               </Motion.label>
 
               <div className="flex justify-end">
-                <button type="button" onClick={() => navigate('/login/forgot-password')} className="text-xs font-bold text-[#087b6b] transition hover:text-[#005c4b] hover:underline">نسيت كلمة المرور؟</button>
+                <button type="button" onClick={() => navigate('/login/forgot-password')} className="text-xs font-bold text-[#087b6b] transition hover:text-[#0b4f86] hover:underline">نسيت كلمة المرور؟</button>
               </div>
 
               {errors.api && (
@@ -179,7 +179,7 @@ const LoginPage = () => {
 
               <p className="pt-2 text-center text-xs text-slate-500">
                 ليس لديك حساب؟{' '}
-                <button type="button" onClick={() => navigate('/beneficiary/create-account')} className="font-black text-[#087b6b] transition hover:text-[#005c4b] hover:underline">إنشاء حساب جديد</button>
+                <button type="button" onClick={() => navigate('/beneficiary/create-account')} className="font-black text-[#087b6b] transition hover:text-[#0b4f86] hover:underline">إنشاء حساب جديد</button>
               </p>
             </form>
           </div>

@@ -31,12 +31,6 @@ const deliveryStatusMeta = (campaign) => {
   };
 };
 
-const iconForCampaign = (campaign) => (
-  campaign.icon === 'utensils'
-    ? <Utensils size={34} />
-    : <PlusSquare size={34} />
-);
-
 const typeOptions = [
   { value: 'all', label: 'الكل' },
   { value: 'food', label: 'غذاء' },
@@ -58,7 +52,7 @@ const CampaignCard = ({ card }) => {
 
   return (
     <div className="rounded-3xl overflow-hidden shadow-sm border border-[#d8e2e0]">
-      <div className="bg-[#0b5c4b] p-4 flex justify-between items-center text-white">
+      <div className="bg-[#0b4f86] p-4 flex justify-between items-center text-white">
         <button
           type="button"
           onClick={() => navigate(`/beneficiary/aid-history/${card.id}`)}
@@ -104,7 +98,7 @@ const CampaignCard = ({ card }) => {
           </span>
 
           {card.feedback_submitted && (
-            <span className="rounded-xl bg-[#0b5c4b] px-3 py-2 text-xs font-bold text-white">
+            <span className="rounded-xl bg-[#0b4f86] px-3 py-2 text-xs font-bold text-white">
               تم إرسال التقييم
             </span>
           )}
@@ -113,7 +107,7 @@ const CampaignCard = ({ card }) => {
             <button
               type="button"
               onClick={() => navigate(`/beneficiary/aid-history/${card.id}`)}
-              className="rounded-xl bg-white px-4 py-2 text-xs font-bold text-[#0b5c4b] shadow-sm transition hover:bg-gray-100"
+              className="rounded-xl bg-white px-4 py-2 text-xs font-bold text-[#0b4f86] shadow-sm transition hover:bg-gray-100"
             >
               عرض التفاصيل
             </button>
@@ -139,7 +133,7 @@ const Pagination = ({ current, total, onChange }) => (
     <button
       type="button"
       onClick={() => onChange(Math.max(1, current - 1))}
-      className="w-9 h-9 rounded-xl bg-[#e8efee] text-[#0b5c4b] font-bold flex items-center justify-center"
+      className="w-9 h-9 rounded-xl bg-[#edf3f9] text-[#0b4f86] font-bold flex items-center justify-center"
     >
       <ChevronRight size={18} />
     </button>
@@ -151,7 +145,7 @@ const Pagination = ({ current, total, onChange }) => (
         onClick={() => onChange(n)}
         className={`w-9 h-9 rounded-xl font-bold text-sm ${
           n === current
-            ? 'bg-[#0b5c4b] text-white'
+            ? 'bg-[#0b4f86] text-white'
             : 'bg-white text-gray-600 shadow-sm'
         }`}
       >
@@ -162,7 +156,7 @@ const Pagination = ({ current, total, onChange }) => (
     <button
       type="button"
       onClick={() => onChange(Math.min(total, current + 1))}
-      className="w-9 h-9 rounded-xl bg-[#e8efee] text-[#0b5c4b] font-bold flex items-center justify-center"
+      className="w-9 h-9 rounded-xl bg-[#edf3f9] text-[#0b4f86] font-bold flex items-center justify-center"
     >
       <ChevronLeft size={18} />
     </button>
@@ -225,7 +219,7 @@ const AidHistory = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-xl font-bold text-[#0b5c4b]" dir="rtl">
+      <div className="min-h-screen flex items-center justify-center text-xl font-bold text-[#0b4f86]" dir="rtl">
         جاري تحميل سجل المساعدات...
       </div>
     );
@@ -241,22 +235,22 @@ const AidHistory = () => {
           <button
             type="button"
             onClick={() => navigate('/beneficiary/home')}
-            className="rounded-full bg-white p-2 text-[#0b5c4b] shadow-sm transition hover:bg-[#e8efee]"
+            className="rounded-full bg-white p-2 text-[#0b4f86] shadow-sm transition hover:bg-[#edf3f9]"
           >
             <ArrowLeft size={20} />
           </button>
 
-          <h1 className="text-2xl font-bold text-[#0b5c4b]">سجل المساعدات</h1>
+          <h1 className="text-2xl font-bold text-[#0b4f86]">سجل المساعدات</h1>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div className="bg-[#0b5c4b] text-white rounded-xl p-3 text-center">
+          <div className="bg-[#0b4f86] text-white rounded-xl p-3 text-center">
             <h3 className="text-xs font-bold mb-1">إجمالي المساعدات</h3>
             <div className="text-2xl font-black">{stats.total_aids ?? 0}</div>
             <div className="text-xs opacity-75">مساعدة</div>
           </div>
 
-          <div className="bg-[#0b5c4b] text-white rounded-xl p-3">
+          <div className="bg-[#0b4f86] text-white rounded-xl p-3">
             <h3 className="text-xs font-bold mb-2 text-center">الفئات</h3>
             <div className="grid grid-cols-2 gap-x-2 text-xs">
               <span>غذاء: {stats.categories_stats?.food ?? 0}%</span>
@@ -266,7 +260,7 @@ const AidHistory = () => {
             </div>
           </div>
 
-          <div className="bg-[#0b5c4b] text-white rounded-xl p-3 border-2 border-white/25">
+          <div className="bg-[#0b4f86] text-white rounded-xl p-3 border-2 border-white/25">
             <h3 className="text-xs font-bold mb-1 text-center">آخر استلام</h3>
             <div className="text-xs opacity-85 space-y-0.5 text-center">
               <p>{stats.last_delivery?.date || '-'}</p>
@@ -284,7 +278,7 @@ const AidHistory = () => {
                 <select
                   value={status}
                   onChange={(event) => setStatus(event.target.value)}
-                  className="w-full bg-[#0d8a76] text-white rounded-2xl py-3 px-4 appearance-none outline-none cursor-pointer"
+                  className="w-full bg-[#0875d1] text-white rounded-2xl py-3 px-4 appearance-none outline-none cursor-pointer"
                 >
                   <option value="all">الكل</option>
                   <option value="received">مستلم</option>
@@ -304,7 +298,7 @@ const AidHistory = () => {
                 <select
                   value={aidType}
                   onChange={(event) => setAidType(event.target.value)}
-                  className="w-full bg-[#0d8a76] text-white rounded-2xl py-3 px-4 appearance-none outline-none cursor-pointer"
+                  className="w-full bg-[#0875d1] text-white rounded-2xl py-3 px-4 appearance-none outline-none cursor-pointer"
                 >
                   {typeOptions.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -333,7 +327,7 @@ const AidHistory = () => {
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="ابحث..."
-                  className="w-full bg-[#0d8a76] text-white placeholder-white/60 rounded-2xl py-3 pr-4 pl-10 outline-none"
+                  className="w-full bg-[#0875d1] text-white placeholder-white/60 rounded-2xl py-3 pr-4 pl-10 outline-none"
                 />
               </div>
             </div>

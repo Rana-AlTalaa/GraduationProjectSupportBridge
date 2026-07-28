@@ -1,6 +1,6 @@
 const DocumentList = ({ docs }) => (
-  <div className="bg-[#d5e4e2] rounded-2xl shadow-sm border border-gray-200 overflow-hidden h-full">
-    <div className="bg-[#005c4b] text-white py-3 md:py-4 px-4 md:px-6 text-base md:text-xl font-medium text-center">
+  <div className="bg-[#deebf6] rounded-2xl shadow-sm border border-gray-200 overflow-hidden h-full">
+    <div className="bg-[#0b4f86] text-white py-3 md:py-4 px-4 md:px-6 text-base md:text-xl font-medium text-center">
       قائمة المستندات المطلوبة
     </div>
     <div className="p-3 md:p-4 space-y-2 md:space-y-3">
@@ -19,7 +19,7 @@ const DocumentList = ({ docs }) => (
                   href={doc.file_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-xs font-bold text-[#005c4b] underline"
+                  className="text-xs font-bold text-[#0b4f86] underline"
                 >
                   عرض الملف
                 </a>

@@ -122,7 +122,7 @@ const getStatusData = (status) => {
       };
     case 'جاري':
       return {
-        color: 'text-[#1d7b73]',
+        color: 'text-[#1769aa]',
         icon: <RotateCw size={14} />,
       };
     default:
@@ -233,11 +233,6 @@ const BeneficiaryHomePage = () => {
 
   const familyCanAddMore = beneficiaryData.family_summary.can_add_more_members;
 
-  const navigationItems = [
-    { label: 'الرئيسية', path: '/beneficiary/home' },
-    { label: 'البروفايل', path: '/beneficiary/profile' },
-    { label: 'الحساب', path: '/beneficiary/account-settings' },
-  ];
   const handleLogout = () => {
     clearAuth();
     navigate('/login');
@@ -248,7 +243,7 @@ const BeneficiaryHomePage = () => {
     return [
       'rounded-full px-4 py-2 text-sm font-bold transition cursor-pointer',
       isActive
-        ? 'bg-white text-[#155e58] shadow-sm'
+        ? 'bg-white text-[#0b4f86] shadow-sm'
         : 'text-white/85 hover:bg-white/10 hover:text-white',
     ].join(' ');
   };
@@ -256,10 +251,10 @@ const BeneficiaryHomePage = () => {
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-[#e1e9e7] font-sans text-[#2c4e4b] flex flex-col"
+      className="min-h-screen bg-[#e8f0f8] font-sans text-[#2c4e4b] flex flex-col"
     >
       <nav
-        className="bg-[#1d7b73] text-white p-4 flex justify-between items-center shadow-lg"
+        className="bg-[#1769aa] text-white p-4 flex justify-between items-center shadow-lg"
         dir="ltr"
       >
         <button
@@ -332,7 +327,7 @@ const BeneficiaryHomePage = () => {
           </div>
         )}
 
-        <section className="bg-gradient-to-r from-[#a8c3bd] to-[#bcd1ca] rounded-2xl p-8 text-center relative overflow-hidden shadow-inner border border-white/40">
+        <section className="bg-gradient-to-r from-[#a8c3bd] to-[#c8d8e7] rounded-2xl p-8 text-center relative overflow-hidden shadow-inner border border-white/40">
           <div className="absolute top-2 right-2 opacity-10 text-[10px] text-right leading-tight select-none max-w-xs">
             جسر الدعم، أنت لست مجرد مستفيد، بل شريك في بناء مجتمع متكافل.
             صممنا هذه المنصة لنضمن وصول الدعم إليك بكل كرامة وخصوصية.
@@ -349,14 +344,14 @@ const BeneficiaryHomePage = () => {
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <button
               onClick={() => navigate('/beneficiary/account-settings')}
-              className="bg-[#1d7b73] text-white px-8 py-2 rounded-lg hover:bg-[#155e58] transition shadow-md cursor-pointer"
+              className="bg-[#1769aa] text-white px-8 py-2 rounded-lg hover:bg-[#0b4f86] transition shadow-md cursor-pointer"
             >
               تعديل الحساب
             </button>
 
             <button
               onClick={() => navigate('/beneficiary/profile')}
-              className="border border-[#1d7b73] text-[#1d7b73] px-8 py-2 rounded-lg hover:bg-white/20 transition cursor-pointer"
+              className="border border-[#1769aa] text-[#1769aa] px-8 py-2 rounded-lg hover:bg-white/20 transition cursor-pointer"
             >
               البروفايل الشخصي
             </button>
@@ -364,7 +359,7 @@ const BeneficiaryHomePage = () => {
         </section>
 
         <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          <div className="bg-[#bcd1ca] rounded-2xl p-5 shadow-md">
+          <div className="bg-[#c8d8e7] rounded-2xl p-5 shadow-md">
             <div className="flex justify-between items-center mb-4">
               <h3 className="font-bold text-lg">حالة الحساب</h3>
 
@@ -383,7 +378,7 @@ const BeneficiaryHomePage = () => {
             />
           </div>
 
-          <div className="bg-[#155e58] text-white rounded-2xl p-5 shadow-md space-y-3">
+          <div className="bg-[#0b4f86] text-white rounded-2xl p-5 shadow-md space-y-3">
             <h3 className="font-bold text-lg">آخر طلب</h3>
 
             <DetailRow
@@ -413,7 +408,7 @@ const BeneficiaryHomePage = () => {
             </div>
           </div>
 
-          <div className="bg-[#155e58] text-white rounded-2xl p-5 shadow-md space-y-3">
+          <div className="bg-[#0b4f86] text-white rounded-2xl p-5 shadow-md space-y-3">
             <div className="flex items-center gap-2">
               <CalendarDays size={18} />
               <h3 className="font-bold text-lg">الموعد القادم</h3>
@@ -451,7 +446,7 @@ const BeneficiaryHomePage = () => {
         </section>
 
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-8 bg-[#bcd1ca]/40 rounded-2xl p-6 border border-white/50">
+          <div className="lg:col-span-8 bg-[#c8d8e7]/40 rounded-2xl p-6 border border-white/50">
             <div className="flex flex-col gap-3 mb-6 md:flex-row md:items-center md:justify-between">
               <h3 className="font-bold text-2xl text-right">سجل المساعدات</h3>
 
@@ -467,7 +462,7 @@ const BeneficiaryHomePage = () => {
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-right border-separate border-spacing-y-2 min-w-[520px]">
+              <table className="ui-table w-full text-right border-separate border-spacing-y-2 min-w-[520px]">
                 <thead className="text-gray-600 font-bold text-sm">
                   <tr>
                     <th className="pb-3 px-2">التاريخ</th>
@@ -491,7 +486,7 @@ const BeneficiaryHomePage = () => {
                     return (
                       <tr
                         key={row.id}
-                        className="bg-white shadow-sm cursor-pointer transition hover:bg-[#f7fbfa]"
+                        className="bg-white shadow-sm cursor-pointer transition hover:bg-[#f7faff]"
                         onClick={() => navigate(`/beneficiary/aid-history/${row.id}`)}
                       >
                         <td className="py-4 px-4 rounded-r-xl">
@@ -525,14 +520,14 @@ const BeneficiaryHomePage = () => {
             <div className="mt-8 text-center">
               <button
                 onClick={() => navigate('/beneficiary/aid-history')}
-                className="bg-[#1d7b73] text-white px-12 py-2 rounded-lg text-sm font-bold shadow-md hover:bg-[#155e58] cursor-pointer"
+                className="bg-[#1769aa] text-white px-12 py-2 rounded-lg text-sm font-bold shadow-md hover:bg-[#0b4f86] cursor-pointer"
               >
                 عرض الكل
               </button>
             </div>
           </div>
 
-          <div className="lg:col-span-4 bg-[#155e58] rounded-2xl p-6 shadow-xl space-y-4">
+          <div className="lg:col-span-4 bg-[#0b4f86] rounded-2xl p-6 shadow-xl space-y-4">
             <div className="flex items-center gap-2 mb-2 text-white">
               <Newspaper size={22} />
               <h3 className="font-bold text-xl">آخر الأخبار</h3>
@@ -577,22 +572,22 @@ const BeneficiaryHomePage = () => {
           </div>
         </section>
 
-        <section className="bg-[#bcd1ca]/40 rounded-2xl p-6 border border-white/50">
+        <section className="bg-[#c8d8e7]/40 rounded-2xl p-6 border border-white/50">
           <div className="flex justify-between items-center mb-6">
-            <div className="flex items-center gap-2 text-[#155e58]">
+            <div className="flex items-center gap-2 text-[#0b4f86]">
               <Users size={28} />
               <h3 className="font-bold text-2xl">أفراد العائلة المشمولين</h3>
             </div>
 
             <button
               onClick={() => navigate('/beneficiary/family-members')}
-              className="bg-[#1d7b73] text-white px-4 py-1.5 rounded-lg text-sm font-medium shadow-sm cursor-pointer"
+              className="bg-[#1769aa] text-white px-4 py-1.5 rounded-lg text-sm font-medium shadow-sm cursor-pointer"
             >
               تعديل الأفراد
             </button>
           </div>
 
-          <div className="mb-6 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-[#155e58]">
+          <div className="mb-6 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-[#0b4f86]">
             {`عدد الأسرة الكلي ${beneficiaryData.family_summary.declared_family_size}. تمت إضافة ${beneficiaryData.family_summary.registered_family_members_count} من أصل ${beneficiaryData.family_summary.allowed_additional_members} أفراد إضافيين. المتبقي ${beneficiaryData.family_summary.remaining_member_slots}.`}
           </div>
 
@@ -600,7 +595,7 @@ const BeneficiaryHomePage = () => {
             {beneficiaryData.family_members.map((member) => (
               <div
                 key={member.id}
-                className="bg-[#155e58] text-white p-5 rounded-2xl flex items-center justify-between shadow-lg"
+                className="bg-[#0b4f86] text-white p-5 rounded-2xl flex items-center justify-between shadow-lg"
               >
                 <div className="flex items-center gap-3">
                   <div className="bg-white/20 p-3 rounded-full flex items-center justify-center flex-shrink-0">
@@ -627,7 +622,7 @@ const BeneficiaryHomePage = () => {
               </div>
             ))}
 
-            <div className="md:col-span-2 bg-white rounded-2xl p-4 border-2 border-dashed border-[#155e58]/30 flex justify-center">
+            <div className="md:col-span-2 bg-white rounded-2xl p-4 border-2 border-dashed border-[#0b4f86]/30 flex justify-center">
               <button
                 onClick={() => {
                   if (familyCanAddMore) {
@@ -637,7 +632,7 @@ const BeneficiaryHomePage = () => {
                 disabled={!familyCanAddMore}
                 className={`flex items-center gap-2 font-bold transition ${
                   familyCanAddMore
-                    ? 'text-[#155e58] hover:opacity-80'
+                    ? 'text-[#0b4f86] hover:opacity-80'
                     : 'text-gray-400 cursor-not-allowed'
                 }`}
               >
@@ -649,7 +644,7 @@ const BeneficiaryHomePage = () => {
         </section>
       </main>
 
-      <footer className="bg-[#005c4b] text-white py-5 text-center text-sm">
+      <footer className="bg-[#0b4f86] text-white py-5 text-center text-sm">
         بياناتك مشفرة ومحمية بالكامل، نحن نلتزم بأعلى مراحل معايير الخصوصية
       </footer>
     </div>

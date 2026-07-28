@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -6,71 +7,73 @@ import JoinUs from './components/JoinUs';
 import UserJourney from './components/UserJourney';
 import FAQ from './components/FAQ';
 import Footer from './components/Footer';
-import VerificationPage from './pages/login/VerificationPage';
-import PasswordRecovery from './pages/login/PasswordRecovery';
-import ResetPasswordPage from './pages/login/ResetPasswordPage';
-import PasswordRecoveryError from './pages/login/PasswordRecoveryError';
-import OtpError from './pages/login/OtpError';
-import CreateAccount from './pages/beneficiary/CRAC/CreateAccount';
-import UploadDocuments from './pages/beneficiary/CRAC/UploadDocuments';
-import UploadDocumentsMember from './pages/beneficiary/CRAC/UploadDocumentsMember';
-import FamilyRegistration from './pages/beneficiary/CRAC/FamilyRegistration';
-import BeneficiaryLayout from './layouts/BeneficiaryLayout';
-import RequestSuccess from './pages/beneficiary/CRAC/RequestSuccess';
-import ContactPage from './pages/ContactPage';
-import LoginPage from './pages/login/LoginPage';
-import ProfilePage from './pages/beneficiary/Home/ProfilePage';
-import FamilyMembers from './pages/beneficiary/Home/FamilyMembers';
-import FamilyMemberDetails from './pages/beneficiary/Home/FamilyMemberDetails';
-import AccountSettings from './pages/beneficiary/Home/AccountSettings';
-import AidHistory from './pages/beneficiary/Home/AidHistory';
-import AidHistoryDetails from './pages/beneficiary/Home/AidHistoryDetails';
-import FeedbackPage from './pages/beneficiary/Home/FeedbackPage';
-import DelegateLayout from './layouts/DelegateLayout';
-import DelegateDashboard from './pages/delegate/DelegateDashboard';
-import NotificationsPage from './pages/delegate/NotificationsPage';
-import LoginLayout from './layouts/LoginLayout';
-import ReportIssuancePage from './pages/delegate/ReportIssuancePage';
-import InstitutionDashboard from './pages/delegate/InstitutionDashboard';
-import DelegateProfile from './pages/delegate/DelegateProfile';
-import DelegateSettings from './pages/delegate/DelegateSettings';
-import FollowedInstitution from './pages/delegate/followedInstitution';
-import AssociationLayout from './layouts/AssociationLayout';
+const VerificationPage = lazy(() => import('./pages/login/VerificationPage'));
+const PasswordRecovery = lazy(() => import('./pages/login/PasswordRecovery'));
+const ResetPasswordPage = lazy(() => import('./pages/login/ResetPasswordPage'));
+const PasswordRecoveryError = lazy(() => import('./pages/login/PasswordRecoveryError'));
+const OtpError = lazy(() => import('./pages/login/OtpError'));
+const CreateAccount = lazy(() => import('./pages/beneficiary/CRAC/CreateAccount'));
+const UploadDocuments = lazy(() => import('./pages/beneficiary/CRAC/UploadDocuments'));
+const UploadDocumentsMember = lazy(() => import('./pages/beneficiary/CRAC/UploadDocumentsMember'));
+const FamilyRegistration = lazy(() => import('./pages/beneficiary/CRAC/FamilyRegistration'));
+const BeneficiaryLayout = lazy(() => import('./layouts/BeneficiaryLayout'));
+const RequestSuccess = lazy(() => import('./pages/beneficiary/CRAC/RequestSuccess'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const LoginPage = lazy(() => import('./pages/login/LoginPage'));
+const ProfilePage = lazy(() => import('./pages/beneficiary/Home/ProfilePage'));
+const FamilyMembers = lazy(() => import('./pages/beneficiary/Home/FamilyMembers'));
+const FamilyMemberDetails = lazy(() => import('./pages/beneficiary/Home/FamilyMemberDetails'));
+const AccountSettings = lazy(() => import('./pages/beneficiary/Home/AccountSettings'));
+const AidHistory = lazy(() => import('./pages/beneficiary/Home/AidHistory'));
+const AidHistoryDetails = lazy(() => import('./pages/beneficiary/Home/AidHistoryDetails'));
+const FeedbackPage = lazy(() => import('./pages/beneficiary/Home/FeedbackPage'));
+const DelegateLayout = lazy(() => import('./layouts/DelegateLayout'));
+const DelegateDashboard = lazy(() => import('./pages/delegate/DelegateDashboard'));
+const NotificationsPage = lazy(() => import('./pages/delegate/NotificationsPage'));
+const LoginLayout = lazy(() => import('./layouts/LoginLayout'));
+const ReportIssuancePage = lazy(() => import('./pages/delegate/ReportIssuancePage'));
+const InstitutionDashboard = lazy(() => import('./pages/delegate/InstitutionDashboard'));
+const DelegateProfile = lazy(() => import('./pages/delegate/DelegateProfile'));
+const DelegateSettings = lazy(() => import('./pages/delegate/DelegateSettings'));
+const FollowedInstitution = lazy(() => import('./pages/delegate/followedInstitution'));
+const AssociationLayout = lazy(() => import('./layouts/AssociationLayout'));
 
-import OrgRegisterPage from './pages/associations/OrgRegisterPage';
-import RequestStatusPage from './pages/associations/RequestStatusPage';
-import DashboardPage from './pages/associations/DashboardPage';
-import AssociationNotificationsPage from './pages/associations/AssociationNotificationsPage';
-import CreateProjectPage from './pages/associations/CreateProjectPage';
-import AssociationSettingsPage from './pages/associations/AssociationSettingsPage';
-import AssociationProjectDetailsPage from './pages/associations/AssociationProjectDetailsPage';
-import AssociationDelegateDetailsPage from './pages/associations/AssociationDelegateDetailsPage';
-import AssociationBeneficiaryDetailsPage from './pages/associations/AssociationBeneficiaryDetailsPage';
-import WaitingDelegatePage from './pages/associations/WaitingDelegatePage';
-import AddDelegatePage from './pages/associations/AddDelegatePage';
-import AidManagement from './pages/associations/AidManagement';
+const OrgRegisterPage = lazy(() => import('./pages/associations/OrgRegisterPage'));
+const RequestStatusPage = lazy(() => import('./pages/associations/RequestStatusPage'));
+const DashboardPage = lazy(() => import('./pages/associations/DashboardPage'));
+const AssociationNotificationsPage = lazy(() => import('./pages/associations/AssociationNotificationsPage'));
+const CreateProjectPage = lazy(() => import('./pages/associations/CreateProjectPage'));
+const AssociationSettingsPage = lazy(() => import('./pages/associations/AssociationSettingsPage'));
+const AssociationProjectDetailsPage = lazy(() => import('./pages/associations/AssociationProjectDetailsPage'));
+const AssociationDelegateDetailsPage = lazy(() => import('./pages/associations/AssociationDelegateDetailsPage'));
+const AssociationBeneficiaryDetailsPage = lazy(() => import('./pages/associations/AssociationBeneficiaryDetailsPage'));
+const WaitingDelegatePage = lazy(() => import('./pages/associations/WaitingDelegatePage'));
+const AddDelegatePage = lazy(() => import('./pages/associations/AddDelegatePage'));
+const AidManagement = lazy(() => import('./pages/associations/AidManagement'));
 
-import AdminDashboard from './pages/admin/AdminDashboard';
-import AdminBeneficiaries from './pages/admin/AdminBeneficiaries';
-import AdminASO from './pages/admin/AdminASO';
-import AdminDelegates from './pages/admin/AdminDelegates';
-import AdminSettings from './pages/admin/AdminSettings';
-import AdminAssociationDetails from './pages/admin/AdminAssociationDetails';
-import AdminBeneficiaryDetails from './pages/admin/AdminBeneficiaryDetails';
-import AdminDelegateDetails from './pages/admin/AdminDelegateDetails';
-import AdminRejectedRequests from './pages/admin/AdminRejectedRequests';
-import SelectBeneficiariesPage from './pages/associations/SelectBeneficiariesPage';
-import ScannerPage from './pages/delegate/ScannerPage';
-import QRScanner from './pages/delegate/QRScanner';
-import BeneficiaryHomePage from './pages/beneficiary/Home/BeneficiaryHomePage';
-import BeneficiaryReport from './pages/delegate/BeneficiaryReport';
-import NotFoundPage from './pages/NotFoundPage';
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
+const AdminBeneficiaries = lazy(() => import('./pages/admin/AdminBeneficiaries'));
+const AdminASO = lazy(() => import('./pages/admin/AdminASO'));
+const AdminDelegates = lazy(() => import('./pages/admin/AdminDelegates'));
+const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'));
+const AdminAssociationDetails = lazy(() => import('./pages/admin/AdminAssociationDetails'));
+const AdminBeneficiaryDetails = lazy(() => import('./pages/admin/AdminBeneficiaryDetails'));
+const AdminDelegateDetails = lazy(() => import('./pages/admin/AdminDelegateDetails'));
+const AdminRejectedRequests = lazy(() => import('./pages/admin/AdminRejectedRequests'));
+const SelectBeneficiariesPage = lazy(() => import('./pages/associations/SelectBeneficiariesPage'));
+const ScannerPage = lazy(() => import('./pages/delegate/ScannerPage'));
+const QRScanner = lazy(() => import('./pages/delegate/QRScanner'));
+const BeneficiaryHomePage = lazy(() => import('./pages/beneficiary/Home/BeneficiaryHomePage'));
+const BeneficiaryReport = lazy(() => import('./pages/delegate/BeneficiaryReport'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 import ProtectedRoute from './components/common/ProtectedRoute';
-import AdminLayout from './layouts/AdminLayout';
+import PageState from './components/common/PageState';
+const AdminLayout = lazy(() => import('./layouts/AdminLayout'));
 
 export default function App() {
   return (
     <BrowserRouter>
+      <Suspense fallback={<PageState title="جاري تحميل الصفحة..." compact />}>
       <Routes>
         <Route
           path="/"
@@ -176,6 +179,7 @@ export default function App() {
 
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

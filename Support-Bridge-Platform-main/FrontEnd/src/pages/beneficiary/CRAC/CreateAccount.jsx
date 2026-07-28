@@ -35,7 +35,7 @@ const InputField = ({
       min={min}
       max={max}
       className={`w-full px-3 py-2 border rounded-lg text-sm text-right font-['Tajawal'] outline-none focus:ring-2 focus:ring-[var(--color-focus-ring)] transition bg-white ${
-        error ? 'border-red-500' : 'border-gray-300 focus:border-[#24A996]'
+        error ? 'border-red-500' : 'border-gray-300 focus:border-[#0875d1]'
       }`}
     />
     {error && <p className="text-xs text-red-600 text-right">{error}</p>}
@@ -63,7 +63,7 @@ const DropdownField = ({
         onChange={onChange}
         disabled={disabled}
         className={`w-full px-3 py-2 border rounded-lg text-sm text-right font-['Tajawal'] outline-none focus:ring-2 focus:ring-[var(--color-focus-ring)] transition appearance-none bg-white disabled:bg-gray-100 disabled:text-gray-400 ${
-          error ? 'border-red-500' : 'border-gray-300 focus:border-[#24A996]'
+          error ? 'border-red-500' : 'border-gray-300 focus:border-[#0875d1]'
         }`}
       >
         <option value="">
@@ -106,7 +106,7 @@ const DatePickerField = ({
       onChange={onChange}
       max={max}
       className={`w-full px-3 py-2 border rounded-lg text-sm text-right font-['Tajawal'] outline-none focus:ring-2 focus:ring-[var(--color-focus-ring)] transition bg-white ${
-        error ? 'border-red-500' : 'border-gray-300 focus:border-[#24A996]'
+        error ? 'border-red-500' : 'border-gray-300 focus:border-[#0875d1]'
       }`}
     />
     {error && <p className="text-xs text-red-600 text-right">{error}</p>}
@@ -436,7 +436,7 @@ const CreateAccount = () => {
 
   return (
     <div
-      className="bg-[#eef2f0] min-h-screen flex flex-col"
+      className="bg-[#f2f6fa] min-h-screen flex flex-col"
       dir="rtl"
       style={{ fontFamily: "'Tajawal', sans-serif" }}
     >
@@ -445,7 +445,7 @@ const CreateAccount = () => {
       <nav className="bg-white flex items-center justify-between px-7 py-3 border-b border-gray-200"></nav>
 
       {/* HEADER */}
-      <header className="bg-[#004d42] text-white text-center py-10 px-4">
+      <header className="bg-[#061f3d] text-white text-center py-10 px-4">
 
         <h1 className="text-3xl font-extrabold mb-2">
           إنشاء حساب جديد
@@ -462,7 +462,7 @@ const CreateAccount = () => {
         <section className="bg-white rounded-2xl shadow-md overflow-hidden">
 
           {/* Card Header */}
-          <div className="bg-[#6cbfb5] px-6 py-3 flex items-center justify-between">
+          <div className="bg-[#76aee2] px-6 py-3 flex items-center justify-between">
 
             <h2 className="text-white font-bold text-sm">
               إدخال بياناتك
@@ -748,9 +748,9 @@ const CreateAccount = () => {
 
                 {!image ? (
 
-                  <label className="flex items-center gap-2 border border-gray-300 rounded-lg px-4 py-2 cursor-pointer hover:border-[#24A996] transition text-sm text-gray-600 font-semibold">
+                  <label className="flex items-center gap-2 border border-gray-300 rounded-lg px-4 py-2 cursor-pointer hover:border-[#0875d1] transition text-sm text-gray-600 font-semibold">
 
-                    <span className="text-[#24A996]">
+                    <span className="text-[#0875d1]">
                       📤
                     </span>
 
@@ -818,14 +818,14 @@ const CreateAccount = () => {
           <button
             onClick={handleSubmit}
             disabled={submitting}
-            className="bg-[#24A996] hover:bg-[#1d9081] text-white text-sm font-bold py-3 px-8 rounded-xl transition cursor-pointer disabled:opacity-60"
+            className="bg-[#0875d1] hover:bg-[#1769aa] text-white text-sm font-bold py-3 px-8 rounded-xl transition cursor-pointer disabled:opacity-60"
           >
             {submitting ? 'جاري إنشاء الحساب...' : 'رفع مستندات الفرد'}
           </button>
 
           <button
             onClick={() => navigate('/login')}
-            className="border-2 border-[#24A996] text-[#24A996] hover:bg-[#e6f7f5] text-sm font-bold py-3 px-8 rounded-xl transition cursor-pointer"
+            className="border-2 border-[#0875d1] text-[#0875d1] hover:bg-[#eaf4fd] text-sm font-bold py-3 px-8 rounded-xl transition cursor-pointer"
           >
             السابق
           </button>

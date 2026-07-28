@@ -220,7 +220,7 @@ const AidManagement = () => {
 
     return (
       <div
-        className="min-h-screen flex items-center justify-center text-2xl font-bold text-[#005c4b]"
+        className="min-h-screen flex items-center justify-center text-2xl font-bold text-[#0b4f86]"
         dir="rtl"
       >
         جاري تحميل بيانات المشروع...
@@ -231,7 +231,7 @@ const AidManagement = () => {
   return (
     <div
       dir="rtl"
-      className="min-h-screen bg-[#F2F2F2] text-[#005c4b]"
+      className="min-h-screen bg-[#F2F2F2] text-[#0b4f86]"
       style={{ fontFamily: "Tajawal, sans-serif" }}
     >
 
@@ -239,7 +239,7 @@ const AidManagement = () => {
 
       <header className="relative">
 
-        <div className="bg-[#005c4b] h-[120px] flex items-center justify-center">
+        <div className="bg-[#0b4f86] h-[120px] flex items-center justify-center">
 
           <h1 className="text-white text-[34px] font-bold">
             إدارة برامج المساعدات
@@ -261,7 +261,7 @@ const AidManagement = () => {
 
           <div className="col-span-8">
 
-            <div className="bg-[#D1DEDB] rounded-[16px] p-7 shadow-sm min-h-[315px]">
+            <div className="bg-[#dbe6f0] rounded-[16px] p-7 shadow-sm min-h-[315px]">
 
               <div className="flex justify-between items-start">
 
@@ -360,7 +360,7 @@ const AidManagement = () => {
 
                 <button
                   onClick={sendReportToDelegate}
-                  className="bg-[#1AB7A1] hover:bg-[#15a18e] transition-all text-white rounded-xl h-[48px] px-8 text-[15px] flex items-center gap-2 cursor-pointer"
+                  className="bg-[#0875d1] hover:bg-[#15a18e] transition-all text-white rounded-xl h-[48px] px-8 text-[15px] flex items-center gap-2 cursor-pointer"
                 >
                   توليد التقرير والإرسال
 
@@ -447,7 +447,7 @@ const AidManagement = () => {
               onClick={() =>
                 navigate("/associations/select-beneficiaries")
               }
-              className="h-[42px] px-5 rounded-xl border border-[#005c4b] text-[15px] bg-[#C9D8D5] flex items-center gap-2 cursor-pointer"
+              className="h-[42px] px-5 rounded-xl border border-[#0b4f86] text-[15px] bg-[#C9D8D5] flex items-center gap-2 cursor-pointer"
             >
               <Filter size={16} />
               تصفية
@@ -457,7 +457,7 @@ const AidManagement = () => {
 
           {/* TABLE */}
 
-          <table className="w-full text-right">
+          <table className="ui-table w-full text-right">
 
             <thead className="bg-[#79A9A2]/70">
 
@@ -506,9 +506,9 @@ const AidManagement = () => {
 
                           toggleBeneficiary(b.id);
                         }}
-                        className={`w-5 h-5 rounded border-2 border-[#005c4b] flex items-center justify-center cursor-pointer transition ${
+                        className={`w-5 h-5 rounded border-2 border-[#0b4f86] flex items-center justify-center cursor-pointer transition ${
                           isSelected
-                            ? "bg-[#005c4b]"
+                            ? "bg-[#0b4f86]"
                             : "bg-transparent"
                         }`}
                       >
@@ -650,7 +650,7 @@ const AidManagement = () => {
                   className={`cursor-pointer px-2 ${
                     currentPage === page
                       ? "font-bold text-white"
-                      : "text-[#005c4b]/60"
+                      : "text-[#0b4f86]/60"
                   }`}
                 >
                   {page}
@@ -682,15 +682,15 @@ const AidManagement = () => {
 
         {/* FOOTER */}
 
-        <div className="mt-10 bg-[#84AAA5] rounded-[18px] px-10 py-7 grid grid-cols-4 text-center">
+        <div className="mt-10 grid grid-cols-2 gap-y-5 rounded-[18px] bg-gradient-to-l from-[#007565] to-[#18a48e] px-5 py-6 text-center text-white shadow-lg shadow-[#007565]/15 sm:grid-cols-4 sm:px-10 sm:py-7">
 
           <div>
 
-            <div className="text-[16px] font-bold text-[#063B36] mb-1">
+            <div className="mb-1 text-[16px] font-bold text-white">
               المندوب الميداني
             </div>
 
-            <div className="text-[14px] text-[#1E6860]">
+            <div className="text-[14px] font-semibold text-white/80">
               {project.delegate.name}
             </div>
 
@@ -698,11 +698,11 @@ const AidManagement = () => {
 
           <div>
 
-            <div className="text-[16px] font-bold text-[#063B36] mb-1">
+            <div className="mb-1 text-[16px] font-bold text-white">
               نقطة التوزيع
             </div>
 
-            <div className="text-[14px] text-[#1E6860]">
+            <div className="text-[14px] font-semibold text-white/80">
               {project.distribution_point}
             </div>
 
@@ -710,11 +710,11 @@ const AidManagement = () => {
 
           <div>
 
-            <div className="text-[16px] font-bold text-[#063B36] mb-1">
+            <div className="mb-1 text-[16px] font-bold text-white">
               تاريخ التنفيذ المتوقع
             </div>
 
-            <div className="text-[14px] text-[#1E6860]">
+            <div className="text-[14px] font-semibold text-white/80">
               {project.execution_date}
             </div>
 
@@ -722,11 +722,11 @@ const AidManagement = () => {
 
           <div>
 
-            <div className="text-[16px] font-bold text-[#063B36] mb-1">
+            <div className="mb-1 text-[16px] font-bold text-white">
               حالة المسح
             </div>
 
-            <div className="text-[14px] text-[#1E6860]">
+            <div className="text-[14px] font-semibold text-white/80">
               {project.raw_status === 'completed' ? 'مكتمل' : project.survey_status}
             </div>
 

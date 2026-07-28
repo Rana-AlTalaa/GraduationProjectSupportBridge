@@ -21,7 +21,7 @@ const AvatarBadge = ({
   label,
   className = "w-12 h-12",
   imageClassName = "w-full h-full object-cover",
-  fallbackClassName = "bg-[#0f766e] text-white",
+  fallbackClassName = "bg-[#1769aa] text-white",
 }) => (
   <div className={`${className} rounded-full overflow-hidden flex items-center justify-center ${fallbackClassName}`}>
     {src ? (
@@ -133,7 +133,7 @@ const NotificationsPage = () => {
 
         <section className="lg:col-span-8 bg-[#c6d8d5] rounded-3xl flex flex-col overflow-hidden" style={{ height: "80vh" }}>
 
-          <header className="p-6 border-b border-[#b3cbc7] bg-[#126458]">
+          <header className="p-6 border-b border-[#bfd0e0] bg-[#0b4f86]">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <AvatarBadge
@@ -148,7 +148,7 @@ const NotificationsPage = () => {
                   <span className="text-xs text-amber-50">{organization.online ? "متصل الآن" : "غير متصل"}</span>
                 </div>
               </div>
-              <button onClick={() => navigate("/delegate/report")} className="bg-[#24A996] hover:bg-[#1f9484] text-white text-xs px-5 py-2 rounded-lg font-bold">
+              <button onClick={() => navigate("/delegate/report")} className="bg-[#0875d1] hover:bg-[#1f9484] text-white text-xs px-5 py-2 rounded-lg font-bold">
                 تقرير جديد
               </button>
             </div>
@@ -156,7 +156,7 @@ const NotificationsPage = () => {
 
           <div className="flex-1 p-6 overflow-y-auto space-y-8">
             <div className="flex justify-center">
-              <span className="bg-[#b3cbc7] text-white text-[10px] px-3 py-1 rounded-full">المحادثة مع المؤسسة</span>
+              <span className="bg-[#bfd0e0] text-white text-[10px] px-3 py-1 rounded-full">المحادثة مع المؤسسة</span>
             </div>
 
             {messages.map((message) => {
@@ -174,12 +174,12 @@ const NotificationsPage = () => {
                       />
                     </div>
                   ) : (
-                    <div className="absolute -top-6 left-0 text-[#126458]">
+                    <div className="absolute -top-6 left-0 text-[#0b4f86]">
                       <Users size={24} />
                     </div>
                   )}
 
-                  <div className={`p-4 rounded-2xl w-72 shadow-sm ${isOwn ? "bg-[#b3cbc7] rounded-tr-none text-[#126458]" : "bg-[#0c4a44] text-white rounded-tl-none"}`}>
+                  <div className={`p-4 rounded-2xl w-72 shadow-sm ${isOwn ? "bg-[#bfd0e0] rounded-tr-none text-[#0b4f86]" : "bg-[#061f3d] text-white rounded-tl-none"}`}>
                     {message.text && (!message.file || message.text !== message.file) && (
                       <p className="text-sm font-bold mb-3">{message.text}</p>
                     )}
@@ -190,8 +190,8 @@ const NotificationsPage = () => {
                           <img src={message.file_url} alt={message.file} className="w-full max-h-64 object-cover rounded-xl border border-white/10" />
                         </a>
                       ) : (
-                        <a href={message.file_url || "#"} target="_blank" rel="noreferrer" className={`w-full p-3 rounded-xl flex items-center gap-2 ${isOwn ? "bg-[#a3b9b5]" : "bg-[#126458]"}`}>
-                          <div className={`${isOwn ? "bg-gray-800 text-white" : "bg-white text-[#126458]"} p-1 rounded text-xs`}>
+                        <a href={message.file_url || "#"} target="_blank" rel="noreferrer" className={`w-full p-3 rounded-xl flex items-center gap-2 ${isOwn ? "bg-[#a3b9b5]" : "bg-[#0b4f86]"}`}>
+                          <div className={`${isOwn ? "bg-gray-800 text-white" : "bg-white text-[#0b4f86]"} p-1 rounded text-xs`}>
                             {message.is_pdf ? "PDF" : "FILE"}
                           </div>
                           <span className="text-xs font-bold break-all">{message.file}</span>
@@ -231,8 +231,8 @@ const NotificationsPage = () => {
               </div>
             )}
 
-            <div className="bg-[#b3cbc7]/60 rounded-xl p-3 flex items-center gap-4 flex-row-reverse">
-              <button onClick={sendMessage} disabled={sending} className="bg-[#126458] text-white p-2 rounded-lg disabled:opacity-60">
+            <div className="bg-[#bfd0e0]/60 rounded-xl p-3 flex items-center gap-4 flex-row-reverse">
+              <button onClick={sendMessage} disabled={sending} className="bg-[#0b4f86] text-white p-2 rounded-lg disabled:opacity-60">
                 <ArrowLeft size={18} />
               </button>
               <Smile className="text-gray-500 cursor-pointer" size={20} onClick={() => setShowEmoji((prev) => !prev)} />
@@ -250,7 +250,7 @@ const NotificationsPage = () => {
         </section>
 
         <section className="lg:col-span-4 bg-[#c6d8d5] rounded-3xl">
-          <header className="p-6 border-b border-[#b3cbc7] bg-[#126458] rounded-xl">
+          <header className="p-6 border-b border-[#bfd0e0] bg-[#0b4f86] rounded-xl">
             <div className="flex justify-between items-center mb-2">
               <div className="flex items-center gap-2 text-[#f7fdfc] font-bold text-xl">
                 <Bell size={24} className="fill-white" />
@@ -263,7 +263,7 @@ const NotificationsPage = () => {
 
           <div className="space-y-4 p-6">
             {notifications.map((notification) => (
-              <div key={notification.id} className={`p-4 rounded-2xl relative ${notification.is_read || notification.read ? "bg-[#b3cbc7]" : "bg-[#d7e6e3]"}`}>
+              <div key={notification.id} className={`p-4 rounded-2xl relative ${notification.is_read || notification.read ? "bg-[#bfd0e0]" : "bg-[#d7e6e3]"}`}>
                 <div className="flex gap-3">
                   <div className={`p-2 rounded-lg h-fit text-white ${notification.type === "message" ? "bg-purple-400" : notification.type === "success" ? "bg-yellow-500" : "bg-red-400"}`}>
                     {notification.type === "message" ? <Mail size={20} /> : notification.type === "success" ? <CheckCircle2 size={20} /> : <AlertCircle size={20} />}

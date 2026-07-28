@@ -170,7 +170,7 @@ const VerificationPage = ({
 
   return (
     <div
-      className="flex flex-col h-full bg-[#cedbd9]"
+      className="flex flex-col h-full bg-[#d6e2ee]"
       dir="rtl"
     >
       <main
@@ -196,7 +196,7 @@ const VerificationPage = ({
           <svg
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#005c4b"
+            stroke="#0b4f86"
             strokeWidth="1.5"
             className="absolute top-8 right-8 w-40 h-40"
           >
@@ -209,7 +209,7 @@ const VerificationPage = ({
           <svg
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#005c4b"
+            stroke="#0b4f86"
             strokeWidth="1.5"
             className="absolute bottom-8 left-8 w-40 h-40"
           >
@@ -222,7 +222,7 @@ const VerificationPage = ({
 
         <div
           className="
-            bg-[#005c4b]
+            bg-[#0b4f86]
             w-full
             max-w-md
             rounded-xl
@@ -249,7 +249,7 @@ const VerificationPage = ({
           >
             <Check
               size={48}
-              className="text-[#005c4b]"
+              className="text-[#0b4f86]"
               strokeWidth={4}
             />
           </div>
@@ -290,7 +290,7 @@ const VerificationPage = ({
                   text-gray-800
                   focus:outline-none
                   focus:ring-2
-                  focus:ring-[#2ab09c]
+                  focus:ring-[#2386df]
                 "
               />
             </div>
@@ -323,7 +323,7 @@ const VerificationPage = ({
                   text-gray-800
                   focus:outline-none
                   focus:ring-2
-                  focus:ring-[#2ab09c]
+                  focus:ring-[#2386df]
                 "
               />
             ))}
@@ -345,14 +345,14 @@ const VerificationPage = ({
             onClick={handleVerify}
             disabled={loading}
             className="
-              bg-[#2ab09c]
+              bg-[#2386df]
               text-white
               px-12
               py-3
               rounded-lg
               font-bold
               text-lg
-              hover:bg-[#23907f]
+              hover:bg-[#1769aa]
               disabled:opacity-50
               transition-all
               duration-300
@@ -388,7 +388,7 @@ const VerificationPage = ({
               py-2.5
               rounded-xl
               border
-              border-teal-400
+              border-blue-400
               bg-white/10
               hover:bg-white/20
               text-white

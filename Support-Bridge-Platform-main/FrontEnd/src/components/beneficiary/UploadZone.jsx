@@ -62,7 +62,7 @@ const UploadZone = ({ onUpload }) => {
   };
 
   return (
-    <div className="bg-[#d5e4e2] rounded-2xl p-4 md:p-8 border-2 border-dashed border-gray-400 flex flex-col items-center justify-center text-center h-full">
+    <div className="bg-[#deebf6] rounded-2xl p-4 md:p-8 border-2 border-dashed border-gray-400 flex flex-col items-center justify-center text-center h-full">
 
       <input
         type="file"
@@ -74,17 +74,17 @@ const UploadZone = ({ onUpload }) => {
       />
 
       <div className="bg-white/60 p-3 md:p-4 rounded-xl mb-4 md:mb-6 shadow-inner">
-        <FilePlus size={48} className="md:w-16 md:h-16 text-[#005c4b]" strokeWidth={1.5} />
+        <FilePlus size={48} className="md:w-16 md:h-16 text-[#0b4f86]" strokeWidth={1.5} />
       </div>
 
-      <h2 className="text-lg md:text-2xl font-bold text-[#005c4b] mb-1">
+      <h2 className="text-lg md:text-2xl font-bold text-[#0b4f86] mb-1">
         اسحب وأفلت ملفاتك هنا
       </h2>
-      <p className="text-base md:text-xl text-[#005c4b] mb-4 md:mb-6">أو</p>
+      <p className="text-base md:text-xl text-[#0b4f86] mb-4 md:mb-6">أو</p>
 
       <button
         onClick={() => fileInputRef.current.click()}
-        className="bg-[#24a19c] text-white px-5 md:px-8 py-2.5 md:py-3 rounded-xl font-bold text-sm md:text-lg mb-5 md:mb-8 hover:bg-[#1e8a86] transition cursor-pointer"
+        className="bg-[#0875d1] text-white px-5 md:px-8 py-2.5 md:py-3 rounded-xl font-bold text-sm md:text-lg mb-5 md:mb-8 hover:bg-[#1769aa] transition cursor-pointer"
       >
         اختيار ملف من جهازك
       </button>
@@ -93,13 +93,13 @@ const UploadZone = ({ onUpload }) => {
         <div className="w-full max-w-sm space-y-4">
           {files.map(({ id, file, progress, done, error }) => (
             <div key={id}>
-              <div className="flex justify-between text-xs md:text-sm mb-2 font-medium text-[#005c4b]">
+              <div className="flex justify-between text-xs md:text-sm mb-2 font-medium text-[#0b4f86]">
                 <span>{progress}%</span>
                 <span>{done ? 'تم رفع:' : error ? 'فشل رفع:' : 'جاري رفع:'} {file.name}</span>
               </div>
               <div className="w-full bg-gray-300 rounded-full h-2.5 md:h-3 mb-2">
                 <div
-                  className="bg-[#005c4b] h-2.5 md:h-3 rounded-full transition-all duration-100"
+                  className="bg-[#0b4f86] h-2.5 md:h-3 rounded-full transition-all duration-100"
                   style={{ width: `${progress}%` }}
                 />
               </div>

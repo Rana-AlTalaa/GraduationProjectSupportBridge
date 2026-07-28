@@ -30,7 +30,7 @@ const SectionHeader = ({
       className={`w-1.5 h-8 rounded-full ${colorClass}`}
     ></div>
 
-    <h2 className="text-xl font-bold text-[#005c4b]">
+    <h2 className="text-xl font-bold text-[#0b4f86]">
       {title}
     </h2>
   </div>
@@ -46,8 +46,8 @@ const InputField = ({
   value,
   onChange,
   placeholder,
-  icon: Icon,
   error,
+  icon: Icon,
 }) => (
   <div className="flex flex-col gap-2 w-full">
 
@@ -111,7 +111,6 @@ const InputField = ({
 // =======================================
 const UploadBox = ({
   title,
-  icon: Icon,
   file,
   onChange,
   onRemove,
@@ -121,7 +120,7 @@ const UploadBox = ({
   return (
     <label
       className="
-        bg-[#1a6b5e]
+        bg-gradient-to-br from-[#007565] to-[#18a48e]
         rounded-2xl
         p-6
         flex
@@ -130,7 +129,7 @@ const UploadBox = ({
         justify-center
         gap-3
         cursor-pointer
-        hover:bg-[#145549]
+        hover:brightness-105
         transition-all
         w-full
         md:w-52
@@ -187,7 +186,7 @@ const UploadBox = ({
       ) : (
         <span
           className="
-            bg-[#1a6b5e]
+            bg-gradient-to-br from-[#007565] to-[#18a48e]
             border
             border-white/40
             text-white
@@ -502,7 +501,7 @@ const OrgRegisterPage = () => {
       {/* Hero */}
       <div
         className="
-          bg-[#005c4b]
+          bg-[#0b4f86]
           text-white
           w-full
           py-16
@@ -789,7 +788,7 @@ const OrgRegisterPage = () => {
               type="submit"
               disabled={loading}
               className="
-                bg-[#26a69a]
+                bg-[#0875d1]
                 text-white
                 px-12
                 py-3
@@ -830,7 +829,7 @@ const OrgRegisterPage = () => {
       {/* Footer */}
       <footer
         className="
-          bg-[#005c4b]
+          bg-[#0b4f86]
           text-white
           py-4
           text-center

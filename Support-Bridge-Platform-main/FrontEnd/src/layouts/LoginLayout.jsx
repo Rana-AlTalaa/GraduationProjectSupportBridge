@@ -49,7 +49,7 @@ const LoginLayout = () => {
 
   return (
     <div
-      className="h-screen flex flex-col overflow-hidden bg-[#005c4b]"
+      className="h-screen flex flex-col overflow-hidden bg-[#0b4f86]"
       dir="rtl"
     >
 
@@ -97,7 +97,7 @@ const LoginLayout = () => {
       </main>
 
       {/* Footer */}
-      <footer className="bg-[#005c4b] py-3 md:py-4 px-4 text-center shrink-0">
+      <footer className="bg-[#0b4f86] py-3 md:py-4 px-4 text-center shrink-0">
         <p className="text-white text-xs md:text-sm">
           {layoutData.footerText}
         </p>

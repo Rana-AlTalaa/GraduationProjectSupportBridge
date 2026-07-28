@@ -22,7 +22,7 @@ const Toggle = ({ enabled, setEnabled }) => (
     type="button"
     onClick={() => setEnabled(!enabled)}
     className={`relative w-14 h-7 flex items-center rounded-full transition-colors duration-300 ${
-      enabled ? 'bg-[#005c4b]' : 'bg-gray-300'
+      enabled ? 'bg-[#0b4f86]' : 'bg-gray-300'
     }`}
   >
     <span
@@ -38,7 +38,7 @@ const Toggle = ({ enabled, setEnabled }) => (
 ========================================= */
 const Section = ({ title, children }) => (
   <section className="bg-[#cdd8d6] rounded-2xl shadow-sm overflow-hidden">
-    <div className="bg-[#005c4b] px-5 py-3">
+    <div className="bg-[#0b4f86] px-5 py-3">
       <h2 className="text-white font-bold text-lg text-right">{title}</h2>
     </div>
 
@@ -70,7 +70,7 @@ const PasswordInput = ({
           value={value}
           onChange={onChange}
           autoComplete="off"
-          className="w-full bg-[#e8f0ee] rounded-xl px-4 py-3 pl-10 outline-none focus:ring-2 focus:ring-[#005c4b] text-right"
+          className="w-full bg-[#e8f0ee] rounded-xl px-4 py-3 pl-10 outline-none focus:ring-2 focus:ring-[#0b4f86] text-right"
         />
 
         <button
@@ -296,7 +296,7 @@ export default function DelegateSettings() {
       <header className="bg-white px-4 py-3 flex items-center justify-between border-b border-gray-100" />
 
       {/* HERO */}
-      <div className="bg-[#005c4b] text-white py-10 px-4 text-center">
+      <div className="bg-[#0b4f86] text-white py-10 px-4 text-center">
         <h1 className="text-3xl font-bold mb-3">
           إعدادات الحساب
         </h1>
@@ -342,7 +342,7 @@ export default function DelegateSettings() {
               <button
                 onClick={handleUpdatePassword}
                 disabled={loading}
-                className="bg-[#24A996] text-white px-8 py-2.5 rounded-xl font-bold text-sm hover:opacity-90 transition cursor-pointer disabled:opacity-50"
+                className="bg-[#0875d1] text-white px-8 py-2.5 rounded-xl font-bold text-sm hover:opacity-90 transition cursor-pointer disabled:opacity-50"
               >
                 {loading
                   ? 'جاري التحديث...'
@@ -383,14 +383,14 @@ export default function DelegateSettings() {
 
             <button
               onClick={handleLogout}
-              className="flex-1 bg-[#24A996] text-white text-sm font-bold py-2.5 rounded-lg hover:opacity-90 transition cursor-pointer"
+              className="flex-1 bg-[#0875d1] text-white text-sm font-bold py-2.5 rounded-lg hover:opacity-90 transition cursor-pointer"
             >
               تسجيل الخروج
             </button>
 
             <button
               onClick={() => setDeleteModalOpen(true)}
-              className="flex-1 bg-white border border-[#24A996] text-[#24A996] text-sm font-bold py-2.5 rounded-lg hover:bg-[#e9f7f5] transition cursor-pointer"
+              className="flex-1 bg-white border border-[#0875d1] text-[#0875d1] text-sm font-bold py-2.5 rounded-lg hover:bg-[#e9f7f5] transition cursor-pointer"
             >
               حذف الحساب
             </button>

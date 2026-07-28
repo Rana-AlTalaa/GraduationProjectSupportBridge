@@ -5,6 +5,7 @@ import { useParams } from 'react-router-dom';
 import AdminSidebar from '../../components/admin/AdminSidebar';
 import AdminTopNav from '../../components/admin/AdminTopNav';
 import api from '../../lib/api';
+import PageState from '../../components/common/PageState';
 
 const AdminDelegateDetails = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -38,11 +39,7 @@ const AdminDelegateDetails = () => {
   }, [id]);
 
   if (loading) {
-    return (
-      <div className="h-screen flex items-center justify-center text-[#005c4b] text-xl font-bold">
-        جاري تحميل البيانات...
-      </div>
-    );
+    return <PageState title="جاري تحميل التفاصيل..." />;
   }
 
   return (
@@ -77,7 +74,7 @@ const AdminDelegateDetails = () => {
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center bg-[#0f766e] text-4xl font-bold text-white">
+                <div className="flex h-full w-full items-center justify-center bg-[#1769aa] text-4xl font-bold text-white">
                   {delegate?.name?.charAt(0) || 'م'}
                 </div>
               )}
@@ -105,10 +102,10 @@ const AdminDelegateDetails = () => {
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-6 max-w-5xl mx-auto">
 
             
-            <div className="bg-white rounded-[22px] overflow-hidden border border-[#7B8F8C]">
+            <div className="bg-white rounded-[22px] overflow-hidden border border-[#6b7f93]">
 
               {/* Header */}
-              <div className="bg-[#9DBBB6] py-3 text-center">
+              <div className="bg-[#aec5da] py-3 text-center">
                 <h3 className="font-bold text-[18px] text-black">
                   تاريخ المساعدات
                 </h3>
@@ -123,13 +120,13 @@ const AdminDelegateDetails = () => {
                     className={`
                       flex items-center justify-between
                       px-4 py-3 border-b border-[#D5D5D5]
-                      ${idx % 2 === 0 ? 'bg-[#DCE8E5]' : 'bg-white'}
+                      ${idx % 2 === 0 ? 'bg-[#e6eff8]' : 'bg-white'}
                     `}
                   >
 
                     {/* Right */}
                     <div className="text-right">
-                      <p className="font-bold text-[#005c4b] text-[17px]">
+                      <p className="font-bold text-[#0b4f86] text-[17px]">
                         {item.title}
                       </p>
 
@@ -163,24 +160,24 @@ const AdminDelegateDetails = () => {
             </div>
 
             
-            <div className="bg-white rounded-[22px] overflow-hidden border border-[#7B8F8C] h-fit">
+            <div className="bg-white rounded-[22px] overflow-hidden border border-[#6b7f93] h-fit">
 
               {/* Header */}
-              <div className="bg-[#9DBBB6] py-3 text-center">
+              <div className="bg-[#aec5da] py-3 text-center">
                 <h3 className="font-bold text-[18px] text-black">
                   تواصل
                 </h3>
               </div>
 
               {/* Email */}
-              <div className="bg-[#DCE8E5] px-4 py-5 border-b border-[#D5D5D5] flex items-center gap-3">
+              <div className="bg-[#e6eff8] px-4 py-5 border-b border-[#D5D5D5] flex items-center gap-3">
 
-                <div className="w-12 h-12 rounded-xl bg-white border border-[#E2E2E2] flex items-center justify-center text-[#005c4b] shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-white border border-[#E2E2E2] flex items-center justify-center text-[#0b4f86] shrink-0">
                   <Mail size={24} />
                 </div>
 
                 <div className="text-right">
-                  <p className="font-bold text-[#005c4b] text-[16px]">
+                  <p className="font-bold text-[#0b4f86] text-[16px]">
                     البريد الإلكتروني
                   </p>
 
@@ -194,12 +191,12 @@ const AdminDelegateDetails = () => {
               {/* Phone */}
               <div className="bg-white px-4 py-5 flex items-center gap-3">
 
-                <div className="w-12 h-12 rounded-xl bg-white border border-[#E2E2E2] flex items-center justify-center text-[#005c4b] shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-white border border-[#E2E2E2] flex items-center justify-center text-[#0b4f86] shrink-0">
                   <PhoneCall size={24} />
                 </div>
 
                 <div className="text-right">
-                  <p className="font-bold text-[#005c4b] text-[16px]">
+                  <p className="font-bold text-[#0b4f86] text-[16px]">
                     رقم التواصل
                   </p>
 
@@ -217,7 +214,7 @@ const AdminDelegateDetails = () => {
         </main>
 
         {/* Footer */}
-        <footer className="bg-[#005c4b] text-white py-3 text-center text-[15px]">
+        <footer className="bg-[#0b4f86] text-white py-3 text-center text-[15px]">
           بياناتك مشفرة ومحمية بالكامل، نحن نلتزم بأعلى مراحل معايير الخصوصية
         </footer>
 

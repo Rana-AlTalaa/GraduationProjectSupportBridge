@@ -3,7 +3,7 @@ const AdminStatCard = ({ label, value, unit, color, icon, badge }) => {
   const bgColor = color.replace("border", "bg");
   return (
     <div
-      className={`bg-white w-full min-w-0 min-h-[112px] px-4 py-3 rounded-2xl border-r-4 ${color} shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 relative flex flex-col justify-between`}
+      className={`ui-card w-full min-w-0 min-h-[112px] px-4 py-3 border-r-4 ${color} hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 relative flex flex-col justify-between`}
       dir="rtl"
 
     >

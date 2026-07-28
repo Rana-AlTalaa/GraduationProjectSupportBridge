@@ -5,7 +5,7 @@ const InputField = ({ label, placeholder }) => (
       type="text"
       placeholder={placeholder ?? label}
       dir="ltr"
-      className="w-full bg-[#c0d0ce] h-10 md:h-12 rounded-xl px-3 md:px-4 text-left text-sm md:text-base text-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-400 placeholder:text-gray-500"
+      className="ui-field h-10 px-3 text-left text-sm placeholder:text-gray-400 md:h-12 md:px-4 md:text-base"
     />
   </div>
 );

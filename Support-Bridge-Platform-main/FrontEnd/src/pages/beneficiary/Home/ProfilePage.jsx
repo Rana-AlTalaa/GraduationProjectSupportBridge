@@ -19,11 +19,11 @@ const InputField = ({
       {label}
     </label>
 
-    <div className="bg-[#ccdcd9] rounded-xl p-3 md:p-4 flex justify-between items-center">
+    <div className="bg-[#d6e2ee] rounded-xl p-3 md:p-4 flex justify-between items-center">
 
       <Pencil
         size={14}
-        className="md:w-4 md:h-4 text-[#065e52] cursor-pointer"
+        className="md:w-4 md:h-4 text-[#0b4f86] cursor-pointer"
       />
 
       <input
@@ -161,12 +161,12 @@ const ProfilePage = () => {
 
   return (
     <div
-      className="min-h-screen bg-[#f3f7f6] font-sans text-right"
+      className="min-h-screen bg-[#f3f7fc] font-sans text-right"
       dir="rtl"
     >
 
       {/* Header */}
-      <div className="text-center bg-[#065e52] text-white pt-6 md:pt-8 pb-10 md:pb-14 px-6 lg:px-20">
+      <div className="text-center bg-[#0b4f86] text-white pt-6 md:pt-8 pb-10 md:pb-14 px-6 lg:px-20">
 
         <h1 className="text-2xl md:text-4xl font-bold mb-2">
           {profileData.full_name}
@@ -184,7 +184,7 @@ const ProfilePage = () => {
               {profileData.full_name?.charAt(0) || '؟'}
             </div>
           )}
-          <label className="absolute bottom-1 left-1 bg-[#24a89a] p-1.5 rounded-full cursor-pointer">
+          <label className="absolute bottom-1 left-1 bg-[#0875d1] p-1.5 rounded-full cursor-pointer">
             <Camera size={14} />
             <input
               type="file"
@@ -220,14 +220,14 @@ const ProfilePage = () => {
 
           <button
             onClick={() => navigate('/beneficiary/profile')}
-            className="flex-1 py-3 md:py-4 text-gray-500 font-bold text-base md:text-lg hover:text-[#005c4b] border-b-4 border-[#005c4b] cursor-pointer"
+            className="flex-1 py-3 md:py-4 text-gray-500 font-bold text-base md:text-lg hover:text-[#0b4f86] border-b-4 border-[#0b4f86] cursor-pointer"
           >
             البيانات الشخصية
           </button>
 
           <button
             onClick={() => navigate('/beneficiary/family-members')}
-            className="flex-1 py-3 md:py-4 text-[#005c4b] font-bold text-base md:text-lg cursor-pointer"
+            className="flex-1 py-3 md:py-4 text-[#0b4f86] font-bold text-base md:text-lg cursor-pointer"
           >
             أفراد الأسرة
           </button>
@@ -242,9 +242,9 @@ const ProfilePage = () => {
         <section className="lg:col-span-2 space-y-4 md:space-y-6">
 
           
-          <div className="bg-[#e4ecea] rounded-2xl p-4 md:p-8">
+          <div className="bg-[#e9f1f8] rounded-2xl p-4 md:p-8">
 
-            <h3 className="text-base md:text-xl font-bold text-[#065e52] mb-5 md:mb-8">
+            <h3 className="text-base md:text-xl font-bold text-[#0b4f86] mb-5 md:mb-8">
               البيانات الشخصية
             </h3>
 
@@ -294,9 +294,9 @@ const ProfilePage = () => {
           </div>
 
           
-          <div className="bg-[#e4ecea] rounded-2xl p-4 md:p-8">
+          <div className="bg-[#e9f1f8] rounded-2xl p-4 md:p-8">
 
-            <h3 className="text-base md:text-xl font-bold text-[#065e52] mb-4 md:mb-6">
+            <h3 className="text-base md:text-xl font-bold text-[#0b4f86] mb-4 md:mb-6">
               العنوان والتواصل
             </h3>
 
@@ -304,7 +304,7 @@ const ProfilePage = () => {
 
               <Pencil
                 size={16}
-                className="text-[#065e52] mt-1 cursor-pointer flex-shrink-0"
+                className="text-[#0b4f86] mt-1 cursor-pointer flex-shrink-0"
               />
 
               <textarea
@@ -338,7 +338,7 @@ const ProfilePage = () => {
         {/* Sidebar */}
         <aside className="lg:col-span-1">
 
-          <div className="bg-[#065e52] text-white rounded-2xl p-4 md:p-8 h-fit">
+          <div className="bg-[#0b4f86] text-white rounded-2xl p-4 md:p-8 h-fit">
 
             <h3 className="text-base md:text-xl font-bold mb-4 md:mb-6">
               بيانات الأسرة
@@ -346,7 +346,7 @@ const ProfilePage = () => {
 
             <div className="mb-3 md:mb-4">
 
-              <p className="text-teal-200 text-xs md:text-sm mb-1">
+              <p className="text-blue-200 text-xs md:text-sm mb-1">
                 عدد التابعين
               </p>
 
@@ -356,7 +356,7 @@ const ProfilePage = () => {
 
             </div>
 
-            <hr className="border-teal-700 my-4 md:my-6" />
+            <hr className="border-blue-700 my-4 md:my-6" />
 
             <div className="space-y-3 md:space-y-4">
 
@@ -371,7 +371,7 @@ const ProfilePage = () => {
                     {member.full_name}
                   </span>
 
-                  <span className="text-xs md:text-sm text-teal-100">
+                  <span className="text-xs md:text-sm text-blue-100">
                     {member.relation}
                   </span>
 
@@ -383,8 +383,8 @@ const ProfilePage = () => {
 
           </div>
 
-          <div className="bg-[#e4ecea] rounded-2xl p-4 md:p-6 mt-4 md:mt-6">
-            <h3 className="text-base md:text-xl font-bold text-[#065e52] mb-4">
+          <div className="bg-[#e9f1f8] rounded-2xl p-4 md:p-6 mt-4 md:mt-6">
+            <h3 className="text-base md:text-xl font-bold text-[#0b4f86] mb-4">
               رمز QR الخاص بك
             </h3>
 
@@ -405,14 +405,14 @@ const ProfilePage = () => {
 
         <button
           onClick={handleSave}
-          className="bg-[#24a89a] text-white px-8 md:px-12 py-2.5 md:py-3 rounded-xl font-bold text-sm md:text-base shadow-lg hover:bg-[#1e8c80] transition cursor-pointer"
+          className="bg-[#0875d1] text-white px-8 md:px-12 py-2.5 md:py-3 rounded-xl font-bold text-sm md:text-base shadow-lg hover:bg-[#1769aa] transition cursor-pointer"
         >
           حفظ التغييرات
         </button>
 
         <button
           onClick={() => navigate('/beneficiary/home')}
-          className="bg-white text-[#24a89a] border-2 border-[#24a89a] px-8 md:px-12 py-2.5 md:py-3 rounded-xl font-bold text-sm md:text-base hover:bg-teal-50 transition cursor-pointer"
+          className="bg-white text-[#0875d1] border-2 border-[#0875d1] px-8 md:px-12 py-2.5 md:py-3 rounded-xl font-bold text-sm md:text-base hover:bg-blue-50 transition cursor-pointer"
         >
           إلغاء
         </button>

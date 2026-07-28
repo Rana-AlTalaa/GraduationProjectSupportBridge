@@ -150,7 +150,7 @@ const WaitingDelegatePage = () => {
       icon: <Clock size={38} strokeWidth={1.8} />,
       title:
         'في إنتظار تسجيل المندوب المكلف بالمهمة والموافقة على التنفيذ',
-      bg: 'bg-[#005c4b]',
+      bg: 'bg-[#0b4f86]',
       border: 'border-white',
     },
 
@@ -177,7 +177,7 @@ const WaitingDelegatePage = () => {
   return (
 
     <div
-      className="min-h-screen flex flex-col bg-[#dfe7e6]"
+      className="min-h-screen flex flex-col bg-[#e7eff7]"
       dir="rtl"
     >
 
@@ -191,10 +191,10 @@ const WaitingDelegatePage = () => {
 
             <Loader2
               size={40}
-              className="animate-spin text-[#005c4b]"
+              className="animate-spin text-[#0b4f86]"
             />
 
-            <p className="text-[#005c4b] font-bold">
+            <p className="text-[#0b4f86] font-bold">
               جاري تحميل حالة المشروع...
             </p>
 
@@ -249,7 +249,7 @@ const WaitingDelegatePage = () => {
                   onClick={() =>
                     navigate('/associations/notifications')
                   }
-                  className="bg-[#26a69a] hover:bg-[#208a80] transition text-white px-6 py-3 rounded-xl font-bold shadow-lg min-w-[180px]"
+                  className="bg-[#0875d1] hover:bg-[#1769aa] transition text-white px-6 py-3 rounded-xl font-bold shadow-lg min-w-[180px]"
                 >
                   مراسلة المندوب
                 </button>
@@ -274,7 +274,7 @@ const WaitingDelegatePage = () => {
 
       {/* FOOTER */}
 
-      <footer className="bg-[#005c4b] text-white text-center py-4 text-xs">
+      <footer className="bg-[#0b4f86] text-white text-center py-4 text-xs">
         بياناتك مشفرة ومحفوظة بالكامل
       </footer>
 

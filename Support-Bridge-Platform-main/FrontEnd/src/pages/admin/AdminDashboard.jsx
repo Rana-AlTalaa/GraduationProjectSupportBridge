@@ -688,7 +688,7 @@ const AdminDashboard = () => {
 
             <div className="overflow-x-auto">
 
-              <table className="w-full text-right text-sm">
+              <table className="ui-table w-full text-right text-sm">
 
                 <thead>
 
@@ -915,10 +915,10 @@ const AdminDashboard = () => {
                           [field]: event.target.files?.[0] || null,
                         }))
                       }
-                      className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 font-normal file:ml-3 file:rounded-md file:border-0 file:bg-[#0f766e] file:px-3 file:py-1.5 file:text-white"
+                      className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 font-normal file:ml-3 file:rounded-md file:border-0 file:bg-[#1769aa] file:px-3 file:py-1.5 file:text-white"
                     />
                     {institutionFiles[field] ? (
-                      <span className="mt-1 block text-xs font-normal text-[#0f766e]">
+                      <span className="mt-1 block text-xs font-normal text-[#1769aa]">
                         {institutionFiles[field].name}
                       </span>
                     ) : null}

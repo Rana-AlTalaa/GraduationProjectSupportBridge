@@ -112,7 +112,7 @@ const FeedbackPage = () => {
 
   if (pageLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-xl font-bold text-[#126458]" dir="rtl">
+      <div className="min-h-screen flex items-center justify-center text-xl font-bold text-[#0b4f86]" dir="rtl">
         جاري تحميل بيانات التقييم...
       </div>
     );
@@ -120,7 +120,7 @@ const FeedbackPage = () => {
 
   if (!aidItem) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-6 text-center text-[#126458]" dir="rtl">
+      <div className="min-h-screen flex items-center justify-center p-6 text-center text-[#0b4f86]" dir="rtl">
         لا توجد مساعدة صالحة للتقييم.
       </div>
     );
@@ -132,7 +132,7 @@ const FeedbackPage = () => {
         <button
           type="button"
           onClick={() => navigate(`/beneficiary/aid-history/${itemId}`)}
-          className="rounded-full bg-white p-2 text-[#126458] shadow-sm transition hover:bg-[#edf3f2]"
+          className="rounded-full bg-white p-2 text-[#0b4f86] shadow-sm transition hover:bg-[#edf3f2]"
         >
           <ArrowLeft size={20} />
         </button>
@@ -149,7 +149,7 @@ const FeedbackPage = () => {
       </div>
 
       <main className="max-w-4xl mx-auto px-3 md:px-4 pb-12 md:pb-20">
-        <div className="bg-[#126458] rounded-2xl p-4 md:p-8 mb-5 md:mb-8 flex items-center gap-4 md:gap-6 shadow-lg">
+        <div className="bg-[#0b4f86] rounded-2xl p-4 md:p-8 mb-5 md:mb-8 flex items-center gap-4 md:gap-6 shadow-lg">
           <div className="bg-gray-300 w-12 h-12 md:w-16 md:h-16 rounded-full flex items-center justify-center flex-shrink-0 overflow-hidden">
             {aidItem.delegate?.avatar_url ? (
               <img
@@ -180,11 +180,11 @@ const FeedbackPage = () => {
         </div>
 
         <div className="bg-white border-2 border-gray-100 rounded-3xl p-4 md:p-8 relative shadow-sm">
-          <div className="absolute top-4 left-4 md:top-6 md:left-6 text-[#126458] bg-[#d7e5e3] p-1.5 md:p-2 rounded-lg">
+          <div className="absolute top-4 left-4 md:top-6 md:left-6 text-[#0b4f86] bg-[#e2edf7] p-1.5 md:p-2 rounded-lg">
             <ShieldCheck size={24} className="md:w-8 md:h-8" />
           </div>
 
-          <h2 className="text-center text-[#126458] text-xl md:text-2xl font-bold mb-6 md:mb-10">
+          <h2 className="text-center text-[#0b4f86] text-xl md:text-2xl font-bold mb-6 md:mb-10">
             كيف كانت تجربتك؟
           </h2>
 
@@ -220,14 +220,14 @@ const FeedbackPage = () => {
                 onClick={() => toggleFeature(feature.id)}
                 className={`flex items-center justify-between p-3 md:p-4 rounded-xl border transition-all ${
                   selectedFeatures.includes(feature.id)
-                    ? 'bg-[#d7e5e3] border-[#126458] text-[#126458]'
+                    ? 'bg-[#e2edf7] border-[#0b4f86] text-[#0b4f86]'
                     : 'bg-white border-gray-200 text-gray-400'
                 }`}
               >
                 <span className="font-bold text-sm md:text-lg">{feature.label}</span>
                 <CheckCircle2
                   size={20}
-                  className={`md:w-6 md:h-6 ${selectedFeatures.includes(feature.id) ? 'fill-[#126458] text-white' : 'text-gray-200'}`}
+                  className={`md:w-6 md:h-6 ${selectedFeatures.includes(feature.id) ? 'fill-[#0b4f86] text-white' : 'text-gray-200'}`}
                 />
               </button>
             ))}
@@ -238,7 +238,7 @@ const FeedbackPage = () => {
               value={comment}
               onChange={(event) => setComment(event.target.value)}
               placeholder="ملاحظات إضافية"
-              className="w-full border-2 border-gray-200 rounded-2xl p-3 md:p-4 h-32 md:h-40 focus:outline-none focus:border-[#126458] transition-colors resize-none text-sm md:text-base"
+              className="w-full border-2 border-gray-200 rounded-2xl p-3 md:p-4 h-32 md:h-40 focus:outline-none focus:border-[#0b4f86] transition-colors resize-none text-sm md:text-base"
             />
           </div>
 
@@ -247,7 +247,7 @@ const FeedbackPage = () => {
               type="button"
               onClick={handleSubmitFeedback}
               disabled={loading || !aidItem.feedback_allowed}
-              className="bg-[#2fb29e] hover:bg-[#289c8a] text-white font-bold py-2.5 md:py-3 px-10 md:px-16 rounded-xl text-sm md:text-base transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="bg-[#2386df] hover:bg-[#289c8a] text-white font-bold py-2.5 md:py-3 px-10 md:px-16 rounded-xl text-sm md:text-base transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? 'جاري الإرسال...' : 'إرسال التقييم'}
             </button>
@@ -256,12 +256,12 @@ const FeedbackPage = () => {
 
         {selectedFeatures.length > 0 && (
           <div className="mt-6 rounded-3xl bg-white p-5 shadow-sm">
-            <h3 className="mb-3 text-lg font-bold text-[#126458]">العناصر المحددة</h3>
+            <h3 className="mb-3 text-lg font-bold text-[#0b4f86]">العناصر المحددة</h3>
             <div className="flex flex-wrap gap-2">
               {selectedFeatures.map((feature) => (
                 <span
                   key={feature}
-                  className="rounded-full bg-[#d7e5e3] px-3 py-1 text-sm font-bold text-[#126458]"
+                  className="rounded-full bg-[#e2edf7] px-3 py-1 text-sm font-bold text-[#0b4f86]"
                 >
                   {featureLabels[feature] || feature}
                 </span>
@@ -274,12 +274,12 @@ const FeedbackPage = () => {
       <footer className="bg-white pt-8 md:pt-12 pb-6 px-4 md:px-6 lg:px-24 mt-8 md:mt-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 border-b border-gray-100 pb-8 md:pb-10">
           <div className="space-y-3 md:space-y-4">
-            <h3 className="text-[#44b39d] font-bold text-base md:text-lg">منصة جسر الدعم</h3>
+            <h3 className="text-[#0875d1] font-bold text-base md:text-lg">منصة جسر الدعم</h3>
             <p className="text-gray-500 text-xs md:text-sm leading-relaxed">
               المنصة الرقمية الرائدة في المنطقة العربية لتوحيد جهود العمل الخيري وضمان وصول الأمانة إلى مستحقيها بأفضل السبل الممكنة.
             </p>
 
-            <div className="flex gap-4 text-[#44b39d]">
+            <div className="flex gap-4 text-[#0875d1]">
               <button type="button"><Share2 size={18} /></button>
               <button type="button"><Mail size={18} /></button>
               <button type="button"><Phone size={18} /></button>
@@ -287,16 +287,16 @@ const FeedbackPage = () => {
           </div>
 
           <div className="space-y-3 md:space-y-4">
-            <h3 className="text-[#44b39d] font-bold text-base md:text-lg">روابط سريعة</h3>
+            <h3 className="text-[#0875d1] font-bold text-base md:text-lg">روابط سريعة</h3>
             <ul className="text-gray-600 space-y-2 text-xs md:text-sm">
-              <li className="hover:text-[#44b39d] cursor-pointer">مزايا المنصة</li>
-              <li className="hover:text-[#44b39d] cursor-pointer">الأسئلة الشائعة</li>
-              <li className="hover:text-[#44b39d] cursor-pointer">تسجيل الدخول</li>
+              <li className="hover:text-[#0875d1] cursor-pointer">مزايا المنصة</li>
+              <li className="hover:text-[#0875d1] cursor-pointer">الأسئلة الشائعة</li>
+              <li className="hover:text-[#0875d1] cursor-pointer">تسجيل الدخول</li>
             </ul>
           </div>
 
           <div className="space-y-3 md:space-y-4">
-            <h3 className="text-[#44b39d] font-bold text-base md:text-lg">تواصل معنا</h3>
+            <h3 className="text-[#0875d1] font-bold text-base md:text-lg">تواصل معنا</h3>
             <ul className="text-gray-600 space-y-2 md:space-y-3 text-xs md:text-sm">
               <li className="flex items-center gap-2">
                 <MapPin size={14} className="text-gray-400 flex-shrink-0" />

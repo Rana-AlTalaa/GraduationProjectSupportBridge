@@ -6,6 +6,7 @@ import AdminSidebar from '../../components/admin/AdminSidebar';
 import AdminTopNav from '../../components/admin/AdminTopNav';
 import BeneficiaryDocumentsPanel from '../../components/common/BeneficiaryDocumentsPanel';
 import api from '../../lib/api';
+import PageState from '../../components/common/PageState';
 
 const AdminBeneficiaryDetails = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -65,11 +66,7 @@ const AdminBeneficiaryDetails = () => {
   };
 
   if (loading) {
-    return (
-      <div className="h-screen flex items-center justify-center text-[#005c4b] text-xl font-bold">
-        جاري تحميل البيانات...
-      </div>
-    );
+    return <PageState title="جاري تحميل التفاصيل..." />;
   }
 
   return (
@@ -104,7 +101,7 @@ const AdminBeneficiaryDetails = () => {
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <span className="text-4xl font-bold text-[#005c4b]">
+                <span className="text-4xl font-bold text-[#0b4f86]">
                   {beneficiaryInitial}
                 </span>
               )}
@@ -132,10 +129,10 @@ const AdminBeneficiaryDetails = () => {
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-6 max-w-5xl mx-auto">
 
             
-            <div className="bg-white rounded-[22px] overflow-hidden border border-[#7B8F8C]">
+            <div className="bg-white rounded-[22px] overflow-hidden border border-[#6b7f93]">
 
               {/* Header */}
-              <div className="bg-[#9DBBB6] py-3 text-center">
+              <div className="bg-[#aec5da] py-3 text-center">
                 <h3 className="font-bold text-[18px] text-black">
                   تاريخ المساعدات
                 </h3>
@@ -150,13 +147,13 @@ const AdminBeneficiaryDetails = () => {
                     className={`
                       flex items-center justify-between
                       px-4 py-3 border-b border-[#D5D5D5]
-                      ${idx % 2 === 0 ? 'bg-[#DCE8E5]' : 'bg-white'}
+                      ${idx % 2 === 0 ? 'bg-[#e6eff8]' : 'bg-white'}
                     `}
                   >
 
                     
                     <div className="text-right">
-                      <p className="font-bold text-[#005c4b] text-[17px]">
+                      <p className="font-bold text-[#0b4f86] text-[17px]">
                         {item.title}
                       </p>
 
@@ -190,10 +187,10 @@ const AdminBeneficiaryDetails = () => {
             </div>
 
             
-            <div className="bg-white rounded-[22px] overflow-hidden border border-[#7B8F8C] h-fit">
+            <div className="bg-white rounded-[22px] overflow-hidden border border-[#6b7f93] h-fit">
 
               {/* Header */}
-              <div className="bg-[#9DBBB6] py-3 text-center">
+              <div className="bg-[#aec5da] py-3 text-center">
                 <h3 className="font-bold text-[18px] text-black">
                   أفراد الأسرة
                 </h3>
@@ -207,7 +204,7 @@ const AdminBeneficiaryDetails = () => {
                     key={member.id}
                     className={`
                       px-4 py-3 border-b border-[#D5D5D5]
-                      ${idx % 2 === 0 ? 'bg-[#DCE8E5]' : 'bg-white'}
+                      ${idx % 2 === 0 ? 'bg-[#e6eff8]' : 'bg-white'}
                     `}
                   >
 
@@ -216,7 +213,7 @@ const AdminBeneficiaryDetails = () => {
                       <span>{member.subRole}</span>
                     </div>
 
-                    <p className="font-bold text-[#005c4b] text-[16px] text-right">
+                    <p className="font-bold text-[#0b4f86] text-[16px] text-right">
                       {member.name}
                     </p>
 
@@ -242,7 +239,7 @@ const AdminBeneficiaryDetails = () => {
         </main>
 
         {/* Footer */}
-        <footer className="bg-[#005c4b] text-white py-3 text-center text-[15px]">
+        <footer className="bg-[#0b4f86] text-white py-3 text-center text-[15px]">
           بياناتك مشفرة ومحمية بالكامل، نحن نلتزم بأعلى مراحل معايير الخصوصية
         </footer>
 

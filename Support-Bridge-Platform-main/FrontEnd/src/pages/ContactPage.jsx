@@ -130,7 +130,7 @@ const ContactPage = () => {
       // =========================
       // API Request
       // =========================
-      const response = await api.post(
+      await api.post(
         "/contact",
         {
           name: formData.name,
@@ -186,7 +186,7 @@ const ContactPage = () => {
       {/* Hero Section */}
       <section
         className="
-          bg-[#cbe2df]
+          bg-[#d7e7f6]
           relative
           overflow-hidden
           py-12
@@ -210,7 +210,7 @@ const ContactPage = () => {
           <svg
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#137a71"
+            stroke="#1769aa"
             strokeWidth="1"
             className="
               w-40
@@ -238,7 +238,7 @@ const ContactPage = () => {
           <svg
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#137a71"
+            stroke="#1769aa"
             strokeWidth="1"
             className="
               w-40
@@ -286,7 +286,7 @@ const ContactPage = () => {
           ].map((item, i) => (
             <div
               key={i}
-              className="absolute text-[#137a71]"
+              className="absolute text-[#1769aa]"
               style={{
                 top: item.top,
                 left: item.left,
@@ -325,7 +325,7 @@ const ContactPage = () => {
               md:text-5xl
               lg:text-6xl
               font-bold
-              text-[#137a71]
+              text-[#1769aa]
               mb-2
             "
           >
@@ -338,14 +338,14 @@ const ContactPage = () => {
               md:text-4xl
               lg:text-5xl
               font-light
-              text-[#137a71]
+              text-[#1769aa]
               mb-4
             "
           >
             والدعم الفني
           </h2>
 
-          <p className="text-[#137a71]">
+          <p className="text-[#1769aa]">
             فريقنا جاهز لمساعدتك
           </p>
 
@@ -356,7 +356,7 @@ const ContactPage = () => {
       {/* Form Section */}
       <section
         className="
-          bg-[#0e5c54]
+          bg-[#0b4f86]
           py-12
           md:py-20
           flex
@@ -370,7 +370,7 @@ const ContactPage = () => {
 
         <div
           className="
-            bg-[#e8f0ef]
+            bg-[#edf4fb]
             rounded-3xl
             p-6
             md:p-8
@@ -406,7 +406,7 @@ const ContactPage = () => {
                   md:text-base
                   focus:outline-none
                   focus:ring-2
-                  focus:ring-[#28a79a]
+                  focus:ring-[#0875d1]
                   text-right
                 "
               />
@@ -443,7 +443,7 @@ const ContactPage = () => {
                   md:text-base
                   focus:outline-none
                   focus:ring-2
-                  focus:ring-[#28a79a]
+                  focus:ring-[#0875d1]
                   text-right
                 "
               />
@@ -480,7 +480,7 @@ const ContactPage = () => {
                   md:text-base
                   focus:outline-none
                   focus:ring-2
-                  focus:ring-[#28a79a]
+                  focus:ring-[#0875d1]
                   text-right
                 "
               />
@@ -517,7 +517,7 @@ const ContactPage = () => {
                   md:text-base
                   focus:outline-none
                   focus:ring-2
-                  focus:ring-[#28a79a]
+                  focus:ring-[#0875d1]
                   resize-none
                   text-right
                 "
@@ -579,7 +579,7 @@ const ContactPage = () => {
                 type="submit"
                 disabled={loading}
                 className="
-                  bg-[#28a79a]
+                  bg-[#0875d1]
                   text-white
                   px-8
                   md:px-10
@@ -588,7 +588,7 @@ const ContactPage = () => {
                   font-bold
                   text-sm
                   md:text-base
-                  hover:bg-[#1f8b80]
+                  hover:bg-[#1769aa]
                   transition-all
                   duration-300
                   disabled:opacity-50

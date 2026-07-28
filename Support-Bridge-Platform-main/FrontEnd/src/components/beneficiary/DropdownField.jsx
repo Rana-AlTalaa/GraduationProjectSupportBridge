@@ -12,8 +12,8 @@ const DropdownField = ({ label, options, placeholder }) => {
         className="relative cursor-pointer"
         onClick={() => setIsOpen(!isOpen)}
       >
-        <div className="w-full bg-[#c0d0ce] h-10 md:h-12 rounded-xl px-3 md:px-4 flex items-center justify-between text-gray-700">
-          <ChevronDown className="text-teal-800" size={18} />
+        <div className="w-full bg-[#c9d8e6] h-10 md:h-12 rounded-xl px-3 md:px-4 flex items-center justify-between text-gray-700">
+          <ChevronDown className="text-blue-800" size={18} />
           <span className={`text-sm md:text-base ${selected ? 'text-gray-800' : 'text-gray-500'}`}>
             {selected || placeholder || ''}
           </span>
@@ -25,8 +25,8 @@ const DropdownField = ({ label, options, placeholder }) => {
               <div
                 key={i}
                 onClick={() => { setSelected(option); setIsOpen(false); }}
-                className={`px-3 md:px-4 py-2 text-right cursor-pointer hover:bg-teal-50 text-gray-700 text-sm md:text-base
-                  ${selected === option ? 'bg-teal-600 text-white hover:bg-teal-600' : ''}`}
+                className={`px-3 md:px-4 py-2 text-right cursor-pointer hover:bg-blue-50 text-gray-700 text-sm md:text-base
+                  ${selected === option ? 'bg-blue-600 text-white hover:bg-blue-600' : ''}`}
               >
                 {option}
               </div>

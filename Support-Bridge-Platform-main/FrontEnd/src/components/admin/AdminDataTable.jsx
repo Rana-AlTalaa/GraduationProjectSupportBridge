@@ -23,22 +23,22 @@ const StatusBadge = ({ status }) => {
   );
 };
 
-const AdminDataTable = ({ title, columns, rows, showActions }) => {
+const AdminDataTable = ({ title, columns, rows }) => {
   return (
-    <div className="bg-white rounded-2xl shadow-sm overflow-hidden" dir="rtl">
+    <div className="ui-card overflow-hidden" dir="rtl">
 
       {/* Header */}
-      <div className="p-3 md:p-4 border-b flex justify-between items-center bg-[#F9FAFB]">
-        <div className="flex items-center gap-2 text-[#005c4b] font-bold text-sm md:text-base">
+      <div className="flex items-center justify-between border-b border-[#d8e3ee] bg-[#f7faff] p-3 md:p-4">
+        <div className="flex items-center gap-2 text-[#0b4f86] font-bold text-sm md:text-base">
           <span>{title}</span>
         </div>
       </div>
 
       {/* Table */}
       <div className="overflow-x-auto">
-        <table className="w-full text-right border-collapse text-xs md:text-sm">
+        <table className="ui-table w-full text-right border-collapse text-xs md:text-sm">
           <thead>
-            <tr className="bg-[#005c4b] text-white">
+            <tr className="bg-gradient-to-l from-[#061f3d] to-[#0b4f86] text-white">
               {columns.map((col, i) => (
                 <th key={i} className="p-2 md:p-4 font-semibold whitespace-nowrap">{col}</th>
               ))}
@@ -91,7 +91,7 @@ const AdminDataTable = ({ title, columns, rows, showActions }) => {
           {[1, 2, 3].map(n => (
             <button
               key={n}
-              className={`px-2 md:px-3 py-1 rounded transition ${n === 1 ? 'bg-[#005c4b] text-white' : 'hover:bg-gray-100'}`}
+              className={`px-2 md:px-3 py-1 rounded transition ${n === 1 ? 'bg-gradient-to-l from-[#061f3d] to-[#0b4f86] text-white' : 'hover:bg-gray-100'}`}
             >
               {n}
             </button>

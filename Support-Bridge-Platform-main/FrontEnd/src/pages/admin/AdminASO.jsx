@@ -17,9 +17,6 @@ import {
   UserPlus,
 } from 'lucide-react';
 
-import * as XLSX from 'xlsx';
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
 
 import AdminSidebar from '../../components/admin/AdminSidebar';
 import AdminTopNav from '../../components/admin/AdminTopNav';
@@ -226,7 +223,8 @@ const AdminASO = () => {
 
   // ================= EXPORT EXCEL =================
 
-  const handleExportExcel = () => {
+  const handleExportExcel = async () => {
+    const XLSX = await import('xlsx');
 
     const excelData = filteredRows.map(
       (row) => ({
@@ -259,7 +257,9 @@ const AdminASO = () => {
 
   // ================= EXPORT PDF =================
 
-  const handleExportPDF = () => {
+  const handleExportPDF = async () => {
+    const { default: jsPDF } = await import('jspdf');
+    const { default: autoTable } = await import('jspdf-autotable');
 
     const doc = new jsPDF();
 
@@ -422,7 +422,7 @@ const AdminASO = () => {
   return (
 
     <div
-      className="flex h-screen bg-[#F4F7F6] font-sans"
+      className="flex h-screen bg-[#f5f8fc] font-sans"
       dir="rtl"
     >
 
@@ -440,7 +440,7 @@ const AdminASO = () => {
 
             <button
               onClick={openCreateModal}
-              className="flex items-center gap-2 bg-[#005c4b] hover:bg-[#01463a] text-white px-5 py-2 rounded-xl text-sm font-bold transition"
+              className="flex items-center gap-2 bg-[#0b4f86] hover:bg-[#061f3d] text-white px-5 py-2 rounded-xl text-sm font-bold transition"
             >
               <Plus size={16} />
               إضافة مؤسسة
@@ -448,7 +448,7 @@ const AdminASO = () => {
 
             <button
               onClick={handleExportPDF}
-              className="flex items-center gap-2 bg-[#1AB7A1] hover:bg-[#149684] text-white px-5 py-2 rounded-xl text-sm font-bold transition"
+              className="flex items-center gap-2 bg-[#0875d1] hover:bg-[#149684] text-white px-5 py-2 rounded-xl text-sm font-bold transition"
             >
               <FileText size={16} />
               تصدير PDF
@@ -456,7 +456,7 @@ const AdminASO = () => {
 
             <button
               onClick={handleExportExcel}
-              className="flex items-center gap-2 border border-[#1AB7A1] text-[#1AB7A1] hover:bg-[#1AB7A1] hover:text-white px-5 py-2 rounded-xl text-sm font-bold transition"
+              className="flex items-center gap-2 border border-[#0875d1] text-[#0875d1] hover:bg-[#0875d1] hover:text-white px-5 py-2 rounded-xl text-sm font-bold transition"
             >
               <FileSpreadsheet size={16} />
               تصدير Excel
@@ -509,7 +509,7 @@ const AdminASO = () => {
 
             {/* HEADER */}
 
-            <div className="bg-[#7faea2] p-4 text-white font-bold flex justify-between items-center">
+            <div className="bg-gradient-to-l from-[#007565] to-[#18a48e] p-4 text-white shadow-sm shadow-[#007565]/15 font-bold flex justify-between items-center">
 
               <span className="flex items-center gap-1">
                 🗒 قائمة المؤسسات
@@ -535,7 +535,7 @@ const AdminASO = () => {
 
             {showFilter && (
 
-              <div className="bg-[#005c4b] p-4 grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 gap-4 bg-gradient-to-l from-[#061f3d] to-[#0b4f86] p-4 sm:grid-cols-2 lg:grid-cols-4">
 
                 <label className="flex flex-col gap-1.5">
                   <span className="text-xs font-bold text-white">فلترة حسب الحالة</span>
@@ -549,7 +549,7 @@ const AdminASO = () => {
                       status: e.target.value,
                     });
                   }}
-                  className="bg-white rounded-xl px-3 py-2 text-sm"
+                  className="ui-field px-3 py-2 text-sm"
                 >
                           <option>الكل</option>
                           <option>معتمد</option>
@@ -570,7 +570,7 @@ const AdminASO = () => {
                       region: e.target.value,
                     });
                   }}
-                  className="bg-white rounded-xl px-3 py-2 text-sm"
+                  className="ui-field px-3 py-2 text-sm"
                 >
                   <option>الكل</option>
                   {regionOptions.map((region) => (
@@ -591,7 +591,7 @@ const AdminASO = () => {
                       projects: e.target.value,
                     });
                   }}
-                  className="bg-white rounded-xl px-3 py-2 text-sm"
+                  className="ui-field px-3 py-2 text-sm"
                 >
                   <option>الكل</option>
                   <option>1-3</option>
@@ -600,7 +600,7 @@ const AdminASO = () => {
                 </select>
                 </label>
 
-                <button className="bg-white text-[#005c4b] rounded-xl font-bold">
+                <button className="bg-white text-[#0b4f86] rounded-xl font-bold">
                   تطبيق الفلاتر
                 </button>
 
@@ -612,11 +612,11 @@ const AdminASO = () => {
 
             <div className="overflow-x-auto">
 
-              <table className="w-full text-right text-sm">
+              <table className="ui-table w-full text-right text-sm">
 
                 <thead>
 
-                  <tr className="bg-[#005c4b] text-white">
+                  <tr className="bg-[#0b4f86] text-white">
 
                     <th className="p-4">
                       اسم المؤسسة
@@ -811,7 +811,7 @@ const AdminASO = () => {
                       className={`px-3 py-1 rounded transition ${
                         currentPage ===
                         index + 1
-                          ? 'bg-[#005c4b] text-white'
+                          ? 'bg-[#0b4f86] text-white'
                           : 'hover:bg-gray-100'
                       }`}
                     >
@@ -843,7 +843,7 @@ const AdminASO = () => {
 
           <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
 
-            <div className="bg-[#005c4b] text-white p-4 font-bold">
+            <div className="bg-[#0b4f86] text-white p-4 font-bold">
               الصلاحيات للمؤسسات
             </div>
 
@@ -858,7 +858,7 @@ const AdminASO = () => {
                   }
                   className={`flex items-center justify-between p-4 rounded-xl border cursor-pointer transition ${
                     permission.enabled
-                      ? 'bg-[#E6F7F4] border-[#1AB7A1]'
+                      ? 'bg-[#eaf4fd] border-[#0875d1]'
                       : 'bg-gray-50 border-gray-200'
                   }`}
                 >
@@ -868,7 +868,7 @@ const AdminASO = () => {
                     <div
                       className={`w-6 h-6 rounded-md flex items-center justify-center border transition ${
                         permission.enabled
-                          ? 'bg-[#1AB7A1] border-[#1AB7A1] text-white'
+                          ? 'bg-[#0875d1] border-[#0875d1] text-white'
                           : 'bg-white border-gray-300'
                       }`}
                     >
@@ -905,7 +905,7 @@ const AdminASO = () => {
 
         </main>
 
-        <footer className="bg-[#005c4b] text-white py-2 text-center text-sm">
+        <footer className="bg-[#0b4f86] text-white py-2 text-center text-sm">
           بياناتك مشفرة ومحمية بالكامل،
           نحن نلتزم بأعلى مراحل معايير الخصوصية
         </footer>

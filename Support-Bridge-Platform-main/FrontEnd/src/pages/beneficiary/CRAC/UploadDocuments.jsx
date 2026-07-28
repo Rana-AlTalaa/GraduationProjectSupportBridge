@@ -92,7 +92,7 @@ const UploadDocuments = () => {
     <div className="h-full bg-gray-50 flex flex-col overflow-hidden" dir="rtl">
 
       {/* Title Bar */}
-      <div className="bg-[#005c4b] text-white py-4 md:py-6 px-4 text-center shrink-0">
+      <div className="bg-[#0b4f86] text-white py-4 md:py-6 px-4 text-center shrink-0">
         <h1 className="text-xl md:text-3xl font-bold mb-2">
           إدارة ورفع المستندات المطلوبة
         </h1>
@@ -134,7 +134,7 @@ const UploadDocuments = () => {
             disabled={!familySummary.can_add_more_members}
             className={`px-8 md:px-10 py-2.5 md:py-3 rounded-lg font-bold text-sm md:text-base transition ${
               familySummary.can_add_more_members
-                ? 'bg-[#005c4b] text-white hover:bg-[#004a3f]'
+                ? 'bg-[#0b4f86] text-white hover:bg-[#004a3f]'
                 : 'bg-gray-300 text-gray-600 cursor-not-allowed'
             }`}
           >
@@ -152,7 +152,7 @@ const UploadDocuments = () => {
                 },
               })
             }
-            className="border border-[#005c4b] text-[#005c4b] px-8 md:px-10 py-2.5 md:py-3 rounded-lg font-bold text-sm md:text-base bg-white hover:bg-gray-50 transition"
+            className="border border-[#0b4f86] text-[#0b4f86] px-8 md:px-10 py-2.5 md:py-3 rounded-lg font-bold text-sm md:text-base bg-white hover:bg-gray-50 transition"
           >
             تقديم طلب الإضافة
           </button>
@@ -160,7 +160,7 @@ const UploadDocuments = () => {
         </div>
 
         {!familySummary.can_add_more_members && (
-          <p className="mt-3 text-center text-sm font-semibold text-[#005c4b]">
+          <p className="mt-3 text-center text-sm font-semibold text-[#0b4f86]">
             {`اكتمل عدد أفراد الأسرة المسموح به. تم تسجيل ${familySummary.registered_family_members_count} من أصل ${familySummary.allowed_additional_members} أفراد إضافيين.`}
           </p>
         )}

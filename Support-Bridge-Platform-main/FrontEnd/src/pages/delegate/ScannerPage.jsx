@@ -77,7 +77,7 @@ const ScannerPage = () => {
           </div>
 
           <div className="text-center space-y-2">
-            <h1 className="text-2xl font-bold text-[#005c53]">
+            <h1 className="text-2xl font-bold text-[#0b4f86]">
               {confirmed
                 ? 'تم التوزيع الكامل'
                 : valid
@@ -117,7 +117,7 @@ const ScannerPage = () => {
                 <label className="block mb-2 text-sm font-bold text-gray-700">
                   إثبات صورة التسليم
                 </label>
-                <label className="border border-dashed border-[#419D8E] rounded-xl p-4 flex items-center justify-center gap-2 text-[#005c53] cursor-pointer">
+                <label className="border border-dashed border-[#2386df] rounded-xl p-4 flex items-center justify-center gap-2 text-[#0b4f86] cursor-pointer">
                   <Upload size={18} />
                   {proofPhoto?.name || 'اختيار صورة'}
                   <input
@@ -135,11 +135,11 @@ const ScannerPage = () => {
                   توقيع المستفيد
                 </label>
                 <div className="relative">
-                  <PenLine size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#419D8E]" />
+                  <PenLine size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#2386df]" />
                   <input
                     value={signature}
                     onChange={(event) => setSignature(event.target.value)}
-                    className="w-full rounded-xl border border-gray-300 px-4 py-3 text-right outline-none focus:ring-2 focus:ring-[#419D8E]"
+                    className="w-full rounded-xl border border-gray-300 px-4 py-3 text-right outline-none focus:ring-2 focus:ring-[#2386df]"
                     placeholder="اسم الموقّع أو مرجع التوقيع"
                   />
                 </div>
@@ -158,7 +158,7 @@ const ScannerPage = () => {
               <button
                 onClick={confirmDistribution}
                 disabled={confirming}
-                className="bg-[#409b8b] hover:bg-[#358778] text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 disabled:opacity-60"
+                className="bg-[#2386df] hover:bg-[#358778] text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 disabled:opacity-60"
               >
                 {confirming && <Loader2 size={18} className="animate-spin" />}
                 توزيع كامل
@@ -174,14 +174,14 @@ const ScannerPage = () => {
                   beneficiaryName: state?.beneficiaryName,
                 },
               })}
-              className="border-2 border-[#409b8b] text-[#2d5f5a] py-3 rounded-xl font-bold hover:bg-[#409b8b]/10"
+              className="border-2 border-[#2386df] text-[#2d5f5a] py-3 rounded-xl font-bold hover:bg-[#2386df]/10"
             >
               مسح جديد
             </button>
 
             <button
               onClick={() => navigate('/delegate/dashboard')}
-              className="bg-[#005c53] text-white py-3 rounded-xl font-bold sm:col-span-2"
+              className="bg-[#0b4f86] text-white py-3 rounded-xl font-bold sm:col-span-2"
             >
               العودة للوحة التحكم
             </button>

@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import api from '../../lib/api';
 
 const ContactCard = ({ icon, title, detail }) => (
-  <div className="bg-[#005c4b] text-white px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 shadow-sm">
+  <div className="bg-[#0b4f86] text-white px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 shadow-sm">
     <div className="text-right flex-1 min-w-0">
       <p className="text-[10px] opacity-80 mb-0.5">{title}</p>
       <p className="text-xs font-semibold truncate">{detail}</p>
@@ -16,24 +16,24 @@ const ContactCard = ({ icon, title, detail }) => (
 );
 
 const ProjectCard = ({ title, date, status, progress }) => (
-  <div className="bg-[#d7e1df] rounded-2xl p-4 flex items-center gap-4 shadow-sm">
-    <div className="bg-[#005c4b] p-3 rounded-2xl flex-shrink-0">
+  <div className="bg-[#e1eaf3] rounded-2xl p-4 flex items-center gap-4 shadow-sm">
+    <div className="bg-[#0b4f86] p-3 rounded-2xl flex-shrink-0">
       <ThumbsUp className="w-6 h-6 text-white" />
     </div>
     <div className="flex-1 text-right min-w-0">
-      <h3 className="text-sm font-bold text-[#2c4441]">{title}</h3>
+      <h3 className="text-sm font-bold text-[#143a5c]">{title}</h3>
       <p className="text-xs text-gray-500 mt-1">{date}</p>
 
       <div className="mt-2 flex items-center gap-3">
 
-        <span className="text-[#44b39d] font-bold text-xs whitespace-nowrap">
+        <span className="text-[#0875d1] font-bold text-xs whitespace-nowrap">
           {status}
         </span>
 
         <div className="flex-1 bg-white/60 h-2 rounded-full overflow-hidden">
 
           <div
-            className="bg-[#005c4b] h-full rounded-full"
+            className="bg-[#0b4f86] h-full rounded-full"
             style={{ width: `${progress}%` }}
           />
 
@@ -46,9 +46,9 @@ const ProjectCard = ({ title, date, status, progress }) => (
 );
 
 const StatCard = ({ title, value, borderColor }) => (
-  <div className={`bg-[#d7e1df] p-3 rounded-2xl shadow-sm border-r-4 ${borderColor} flex flex-col items-center justify-center text-center`}>
+  <div className={`bg-[#e1eaf3] p-3 rounded-2xl shadow-sm border-r-4 ${borderColor} flex flex-col items-center justify-center text-center`}>
     <p className="text-gray-600 text-xs mb-1">{title}</p>
-    <p className="text-[#2c4441] text-sm font-bold">{value}</p>
+    <p className="text-[#143a5c] text-sm font-bold">{value}</p>
   </div>
 );
 
@@ -92,7 +92,7 @@ const InstitutionDashboard = () => {
         <div className="grid grid-cols-2 gap-4 mb-8 items-stretch">
 
           {/* Profile Card — RIGHT */}
-          <div className="bg-[#d7e1df] rounded-2xl p-4 flex flex-col justify-between shadow-sm">
+          <div className="bg-[#e1eaf3] rounded-2xl p-4 flex flex-col justify-between shadow-sm">
 
             {/* Logo + name */}
             <div className="flex-1 flex flex-col justify-end">
@@ -135,7 +135,7 @@ const InstitutionDashboard = () => {
 
               <button
                 onClick={() => navigate('/delegate/notifications')}
-                className="bg-[#44b39d] hover:bg-[#259181] text-white px-5 py-1.5 rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer"
+                className="bg-[#0875d1] hover:bg-[#259181] text-white px-5 py-1.5 rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer"
               >
                 مراسلة
               </button>

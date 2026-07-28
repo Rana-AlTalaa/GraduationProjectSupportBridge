@@ -238,7 +238,7 @@ const QRScanner = () => {
               <X size={20} />
             </button>
 
-            <div className="flex items-center gap-2 text-[#0D5D51]">
+            <div className="flex items-center gap-2 text-[#0b4f86]">
               <QrCode size={24} />
               <h1 className="text-xl font-bold">مسح الباركود / QR</h1>
             </div>
@@ -262,11 +262,11 @@ const QRScanner = () => {
             value={projectId}
             onChange={(event) => setProjectId(event.target.value)}
             readOnly={Boolean(beneficiaryId)}
-            className={`w-full rounded-xl border border-gray-300 px-4 py-3 text-right outline-none focus:ring-2 focus:ring-[#419D8E] ${beneficiaryId ? 'bg-gray-100 text-gray-500' : ''}`}
+            className={`w-full rounded-xl border border-gray-300 px-4 py-3 text-right outline-none focus:ring-2 focus:ring-[#2386df] ${beneficiaryId ? 'bg-gray-100 text-gray-500' : ''}`}
             placeholder="أدخل رقم المشروع"
           />
 
-          <div className="rounded-2xl overflow-hidden bg-[#0D5D51] aspect-video flex items-center justify-center">
+          <div className="rounded-2xl overflow-hidden bg-[#0b4f86] aspect-video flex items-center justify-center">
             <video
               ref={videoRef}
               className={`w-full h-full object-cover ${cameraStatus === 'active' ? 'block' : 'hidden'}`}
@@ -284,7 +284,7 @@ const QRScanner = () => {
           <input
             value={qrToken}
             onChange={(event) => setQrToken(event.target.value)}
-            className="w-full rounded-xl border border-gray-300 px-4 py-3 text-right outline-none focus:ring-2 focus:ring-[#419D8E]"
+            className="w-full rounded-xl border border-gray-300 px-4 py-3 text-right outline-none focus:ring-2 focus:ring-[#2386df]"
             placeholder="رمز المستفيد"
           />
 
@@ -299,13 +299,13 @@ const QRScanner = () => {
               type="button"
               onClick={cameraStatus === 'active' ? stopCamera : startCamera}
               disabled={loading}
-              className="bg-[#0D5D51] text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 disabled:opacity-60"
+              className="bg-[#0b4f86] text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 disabled:opacity-60"
             >
               <Camera size={18} />
               {cameraStatus === 'active' ? 'إيقاف الكاميرا' : 'تشغيل الكاميرا'}
             </button>
 
-            <label className="border border-[#419D8E] text-[#0D5D51] py-3 rounded-xl font-bold flex items-center justify-center gap-2 cursor-pointer">
+            <label className="border border-[#2386df] text-[#0b4f86] py-3 rounded-xl font-bold flex items-center justify-center gap-2 cursor-pointer">
               <FileImage size={18} />
               رفع صورة الرمز
               <input type="file" accept="image/*" hidden onChange={handleFile} />
@@ -315,7 +315,7 @@ const QRScanner = () => {
               type="button"
               onClick={() => submitScan({ confirmDistribution: false })}
               disabled={loading}
-              className="border border-[#0D5D51] text-[#0D5D51] py-3 rounded-xl font-bold flex items-center justify-center gap-2 disabled:opacity-60"
+              className="border border-[#0b4f86] text-[#0b4f86] py-3 rounded-xl font-bold flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {loading && <Loader2 size={18} className="animate-spin" />}
               تحقق فقط
@@ -325,7 +325,7 @@ const QRScanner = () => {
               type="button"
               onClick={() => submitScan({ confirmDistribution: true })}
               disabled={loading}
-              className="bg-[#419D8E] text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 disabled:opacity-60"
+              className="bg-[#2386df] text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {loading ? <Loader2 size={18} className="animate-spin" /> : <ShieldCheck size={18} />}
               توزيع كامل

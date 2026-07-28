@@ -2,7 +2,7 @@ import { FileText } from 'lucide-react';
 
 const UploadedFileCard = ({ file }) => (
   <div>
-    <div className="bg-[#d5e4e2] p-3 md:p-4 rounded-xl flex justify-between items-center shadow-sm w-full max-w-2xl mx-auto">
+    <div className="bg-[#deebf6] p-3 md:p-4 rounded-xl flex justify-between items-center shadow-sm w-full max-w-2xl mx-auto">
       <div className="flex items-center gap-2 md:gap-4">
         <div className="bg-white p-1.5 md:p-2 rounded-lg text-blue-800 flex-shrink-0">
           <FileText size={22} className="md:w-7 md:h-7" />

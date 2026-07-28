@@ -127,28 +127,28 @@ const AdminAssociationDetails = () => {
                   </p>
 
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                    <div className="flex items-center justify-end gap-2 rounded-2xl bg-[#f3f7f6] px-4 py-3 text-sm text-slate-700">
+                    <div className="flex items-center justify-end gap-2 rounded-2xl bg-[#f3f7fc] px-4 py-3 text-sm text-slate-700">
                       <span>{associationData.address || 'لا يوجد عنوان مسجل'}</span>
                       <MapPin size={16} />
                     </div>
 
-                    <div className="flex items-center justify-end gap-2 rounded-2xl bg-[#f3f7f6] px-4 py-3 text-sm text-slate-700">
+                    <div className="flex items-center justify-end gap-2 rounded-2xl bg-[#f3f7fc] px-4 py-3 text-sm text-slate-700">
                       <span>{associationData.phone || 'لا يوجد رقم جوال'}</span>
                       <Phone size={16} />
                     </div>
 
-                    <div className="flex items-center justify-end gap-2 rounded-2xl bg-[#f3f7f6] px-4 py-3 text-sm text-slate-700 sm:col-span-2">
+                    <div className="flex items-center justify-end gap-2 rounded-2xl bg-[#f3f7fc] px-4 py-3 text-sm text-slate-700 sm:col-span-2">
                       <span>{associationData.email || 'لا يوجد بريد إلكتروني'}</span>
                       <Mail size={16} />
                     </div>
                   </div>
 
                   <div className="mt-5 flex flex-wrap items-center justify-end gap-3">
-                    <div className="rounded-2xl bg-[#DCE8E5] px-4 py-2 text-sm">
+                    <div className="rounded-2xl bg-[#e6eff8] px-4 py-2 text-sm">
                       عدد المناديب: {associationData.delegates.length}
                     </div>
 
-                    <div className="rounded-2xl bg-[#DCE8E5] px-4 py-2 text-sm">
+                    <div className="rounded-2xl bg-[#e6eff8] px-4 py-2 text-sm">
                       المساعدات المكتملة: {completedAssistance}
                     </div>
 
@@ -156,7 +156,7 @@ const AdminAssociationDetails = () => {
                       الطلبات الجارية: {pendingAssistance}
                     </div>
 
-                    <div className="rounded-2xl bg-[#0f766e] px-4 py-2 text-sm font-semibold text-white">
+                    <div className="rounded-2xl bg-[#1769aa] px-4 py-2 text-sm font-semibold text-white">
                       {associationData.status || 'غير محدد'}
                     </div>
                   </div>
@@ -171,7 +171,7 @@ const AdminAssociationDetails = () => {
                         className="h-full w-full object-contain p-2"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-[#0f766e] text-5xl font-bold text-white">
+                      <div className="flex h-full w-full items-center justify-center bg-[#1769aa] text-5xl font-bold text-white">
                         {associationInitial}
                       </div>
                     )}
@@ -181,8 +181,8 @@ const AdminAssociationDetails = () => {
             </section>
 
             <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-              <div className="rounded-[24px] border border-[#7B8F8C] bg-white overflow-hidden">
-                <div className="flex items-center justify-between bg-[#9DBBB6] px-5 py-4">
+              <div className="rounded-[24px] border border-[#6b7f93] bg-white overflow-hidden">
+                <div className="flex items-center justify-between bg-[#aec5da] px-5 py-4">
                   <h2 className="text-lg font-bold text-black">تاريخ المساعدات</h2>
                   <span className="text-sm text-[#13443E]">
                     {associationData.assistanceHistory.length} عملية
@@ -195,11 +195,11 @@ const AdminAssociationDetails = () => {
                       <div
                         key={item.id}
                         className={`flex items-center justify-between gap-4 border-b border-[#D5D5D5] px-4 py-4 ${
-                          index % 2 === 0 ? 'bg-[#DCE8E5]' : 'bg-white'
+                          index % 2 === 0 ? 'bg-[#e6eff8]' : 'bg-white'
                         }`}
                       >
                         <div className="text-right">
-                          <p className="text-[17px] font-bold text-[#005c4b]">
+                          <p className="text-[17px] font-bold text-[#0b4f86]">
                             {item.title}
                           </p>
                           <p className="text-[13px] text-[#8A8A8A]">
@@ -233,8 +233,8 @@ const AdminAssociationDetails = () => {
               </div>
 
               <div className="space-y-6">
-                <section className="overflow-hidden rounded-[24px] border border-[#7B8F8C] bg-white">
-                  <div className="bg-[#9DBBB6] py-4 text-center">
+                <section className="overflow-hidden rounded-[24px] border border-[#6b7f93] bg-white">
+                  <div className="bg-[#aec5da] py-4 text-center">
                     <h2 className="text-lg font-bold text-black">المستندات</h2>
                   </div>
 
@@ -244,7 +244,7 @@ const AdminAssociationDetails = () => {
                         <div
                           key={document.id}
                           className={`border-b border-[#D5D5D5] px-4 py-4 ${
-                            index % 2 === 0 ? 'bg-[#f7fbfa]' : 'bg-white'
+                            index % 2 === 0 ? 'bg-[#f7faff]' : 'bg-white'
                           }`}
                         >
                           <div className="flex items-start justify-between gap-3">
@@ -252,7 +252,7 @@ const AdminAssociationDetails = () => {
                               href={document.file_url}
                               target="_blank"
                               rel="noreferrer"
-                              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#DCE8E5] text-[#005c4b] transition hover:bg-[#cfe0dc]"
+                              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#e6eff8] text-[#0b4f86] transition hover:bg-[#cfe0dc]"
                               title="فتح المستند"
                             >
                               {document.is_image ? <ImageIcon size={18} /> : <FileText size={18} />}
@@ -273,7 +273,7 @@ const AdminAssociationDetails = () => {
                                   href={document.file_url}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#0f766e] hover:text-[#115e59]"
+                                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#1769aa] hover:text-[#115e59]"
                                 >
                                   <ExternalLink size={14} />
                                   فتح
@@ -291,8 +291,8 @@ const AdminAssociationDetails = () => {
                   </div>
                 </section>
 
-                <section className="overflow-hidden rounded-[24px] border border-[#7B8F8C] bg-white">
-                  <div className="bg-[#9DBBB6] py-4 text-center">
+                <section className="overflow-hidden rounded-[24px] border border-[#6b7f93] bg-white">
+                  <div className="bg-[#aec5da] py-4 text-center">
                     <h2 className="text-lg font-bold text-black">المناديب</h2>
                   </div>
 
@@ -304,7 +304,7 @@ const AdminAssociationDetails = () => {
                           type="button"
                           onClick={() => navigate(`/admin/delegates/${delegate.id}`)}
                           className={`flex w-full items-center gap-3 border-b border-[#D5D5D5] px-4 py-3 text-right transition hover:bg-[#CFE0DC] ${
-                            index % 2 === 0 ? 'bg-[#DCE8E5]' : 'bg-white'
+                            index % 2 === 0 ? 'bg-[#e6eff8]' : 'bg-white'
                           }`}
                         >
                           <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-gray-200">
@@ -315,7 +315,7 @@ const AdminAssociationDetails = () => {
                                 className="h-full w-full object-cover"
                               />
                             ) : (
-                              <div className="flex h-full w-full items-center justify-center bg-[#0f766e] text-lg font-bold text-white">
+                              <div className="flex h-full w-full items-center justify-center bg-[#1769aa] text-lg font-bold text-white">
                                 {delegate.name?.charAt(0) || 'م'}
                               </div>
                             )}
@@ -325,7 +325,7 @@ const AdminAssociationDetails = () => {
                             <p className="text-[11px] text-[#8A8A8A]">
                               تاريخ الانضمام: {delegate.date}
                             </p>
-                            <p className="my-0.5 text-[16px] font-bold text-[#005c4b]">
+                            <p className="my-0.5 text-[16px] font-bold text-[#0b4f86]">
                               {delegate.name}
                             </p>
                             <p className="text-[12px] text-[#8A8A8A]">
@@ -345,9 +345,9 @@ const AdminAssociationDetails = () => {
             </section>
           </div>
 
-          <div className="max-w-6xl mx-auto mt-6 bg-white rounded-[22px] overflow-hidden border border-[#7B8F8C]">
+          <div className="max-w-6xl mx-auto mt-6 bg-white rounded-[22px] overflow-hidden border border-[#6b7f93]">
 
-            <div className="bg-[#9DBBB6] py-4 px-5">
+            <div className="bg-[#aec5da] py-4 px-5">
               <h3 className="font-bold text-[18px] text-black">
                 صور تسجيل المؤسسة
               </h3>
@@ -362,7 +362,7 @@ const AdminAssociationDetails = () => {
                     href={item.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="block rounded-2xl border border-[#D5D5D5] bg-[#F7FAF9] overflow-hidden hover:border-[#005c4b] transition"
+                    className="block rounded-2xl border border-[#D5D5D5] bg-[#F7FAF9] overflow-hidden hover:border-[#0b4f86] transition"
                   >
                     <div className="aspect-[4/3] bg-white">
                       <img
@@ -372,7 +372,7 @@ const AdminAssociationDetails = () => {
                       />
                     </div>
 
-                    <div className="px-4 py-3 text-right font-bold text-[#005c4b]">
+                    <div className="px-4 py-3 text-right font-bold text-[#0b4f86]">
                       {item.label}
                     </div>
                   </a>
@@ -389,7 +389,7 @@ const AdminAssociationDetails = () => {
 
         </main>
 
-        <footer className="bg-[#005c4b] py-3 text-center text-[15px] text-white">
+        <footer className="bg-[#0b4f86] py-3 text-center text-[15px] text-white">
           بياناتك مشفرة ومحمية بالكامل، نحن نلتزم بأعلى مراحل معايير الخصوصية
         </footer>
       </div>

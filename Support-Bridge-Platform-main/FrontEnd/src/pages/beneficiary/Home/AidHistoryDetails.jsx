@@ -15,6 +15,7 @@ import {
 import { useNavigate, useParams } from 'react-router-dom';
 
 import api from '../../../lib/api';
+import PageState from '../../../components/common/PageState';
 
 const deliveryStatusMeta = (item) => (
   item?.delivery_status === 'received'
@@ -23,12 +24,12 @@ const deliveryStatusMeta = (item) => (
 );
 
 const InfoCard = ({ icon, label, value }) => (
-  <div className="rounded-2xl bg-[#d6e2df] px-4 py-4 text-right shadow-sm">
-    <div className="mb-2 flex items-center gap-2 text-[#0b5c4b]">
+  <div className="rounded-2xl bg-[#dfebf5] px-4 py-4 text-right shadow-sm">
+    <div className="mb-2 flex items-center gap-2 text-[#0b4f86]">
       {icon}
       <span className="text-sm font-bold">{label}</span>
     </div>
-    <p className="text-base font-semibold text-[#163b37]">{value || '-'}</p>
+    <p className="text-base font-semibold text-[#143a5c]">{value || '-'}</p>
   </div>
 );
 
@@ -54,19 +55,11 @@ const AidHistoryDetails = () => {
   }, [itemId]);
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center text-xl font-bold text-[#0b5c4b]" dir="rtl">
-        جاري تحميل التفاصيل...
-      </div>
-    );
+    return <PageState title="جاري تحميل تفاصيل المساعدة..." />;
   }
 
   if (!item) {
-    return (
-      <div className="min-h-screen flex items-center justify-center p-6 text-center text-[#0b5c4b]" dir="rtl">
-        {error || 'لم يتم العثور على المساعدة المطلوبة.'}
-      </div>
-    );
+    return <PageState type="error" title="تعذر عرض المساعدة" description={error || 'لم يتم العثور على المساعدة المطلوبة.'} actionLabel="العودة للسجل" onAction={() => navigate('/beneficiary/aid-history')} />;
   }
 
   const statusMeta = deliveryStatusMeta(item);
@@ -78,12 +71,12 @@ const AidHistoryDetails = () => {
           <button
             type="button"
             onClick={() => navigate('/beneficiary/aid-history')}
-            className="rounded-full bg-white p-2 text-[#0b5c4b] shadow-sm transition hover:bg-[#e6efed]"
+            className="rounded-full bg-white p-2 text-[#0b4f86] shadow-sm transition hover:bg-[#e6efed]"
           >
             <ArrowLeft size={20} />
           </button>
 
-          <h1 className="text-2xl font-bold text-[#0b5c4b]">تفاصيل المساعدة</h1>
+          <h1 className="text-2xl font-bold text-[#0b4f86]">تفاصيل المساعدة</h1>
         </div>
 
         {error && (
@@ -92,7 +85,7 @@ const AidHistoryDetails = () => {
           </div>
         )}
 
-        <section className="rounded-[28px] bg-[#0b5c4b] px-6 py-7 text-white shadow-lg">
+        <section className="rounded-[28px] bg-[#0b4f86] px-6 py-7 text-white shadow-lg">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="text-right">
               <p className="text-sm text-white/70">مرجع المساعدة</p>
@@ -118,7 +111,7 @@ const AidHistoryDetails = () => {
                 onClick={() => navigate(`/beneficiary/aid-history/${item.id}/feedback`)}
                 className={`rounded-2xl px-5 py-2.5 text-sm font-bold transition ${
                   item.feedback_allowed
-                    ? 'bg-[#2fb29e] text-white hover:bg-[#259989]'
+                    ? 'bg-[#2386df] text-white hover:bg-[#259989]'
                     : 'cursor-not-allowed bg-white/10 text-white/50'
                 }`}
               >
@@ -141,21 +134,21 @@ const AidHistoryDetails = () => {
 
         <section className="grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_0.9fr]">
           <div className="rounded-[28px] bg-white p-6 shadow-sm">
-            <h3 className="mb-4 text-xl font-bold text-[#0b5c4b]">وصف المساعدة</h3>
+            <h3 className="mb-4 text-xl font-bold text-[#0b4f86]">وصف المساعدة</h3>
             <p className="leading-8 text-[#36504c]">
               {item.description || 'لا يوجد وصف إضافي لهذه المساعدة.'}
             </p>
           </div>
 
-          <div className="rounded-[28px] bg-[#d6e2df] p-6 shadow-sm">
-            <div className="mb-5 flex items-center gap-2 text-[#0b5c4b]">
+          <div className="rounded-[28px] bg-[#dfebf5] p-6 shadow-sm">
+            <div className="mb-5 flex items-center gap-2 text-[#0b4f86]">
               <User size={18} />
               <h3 className="text-xl font-bold">المندوب المسؤول</h3>
             </div>
 
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <div className="h-16 w-16 overflow-hidden rounded-2xl bg-[#0b5c4b] text-white flex items-center justify-center text-2xl font-bold">
+                <div className="h-16 w-16 overflow-hidden rounded-2xl bg-[#0b4f86] text-white flex items-center justify-center text-2xl font-bold">
                   {item.delegate?.avatar_url ? (
                     <img
                       src={item.delegate.avatar_url}
@@ -168,8 +161,8 @@ const AidHistoryDetails = () => {
                 </div>
 
                 <div className="text-right">
-                  <p className="text-lg font-bold text-[#163b37]">{item.delegate?.name || '-'}</p>
-                  <p className="text-sm text-[#5d7772]">{item.delegate?.institution_name || '-'}</p>
+                  <p className="text-lg font-bold text-[#143a5c]">{item.delegate?.name || '-'}</p>
+                  <p className="text-sm text-[#60758a]">{item.delegate?.institution_name || '-'}</p>
                 </div>
               </div>
 
@@ -181,16 +174,16 @@ const AidHistoryDetails = () => {
         </section>
 
         <section className="rounded-[28px] bg-white p-6 shadow-sm">
-          <div className="mb-4 flex items-center gap-2 text-[#0b5c4b]">
+          <div className="mb-4 flex items-center gap-2 text-[#0b4f86]">
             <Star size={18} />
             <h3 className="text-xl font-bold">التقييم الحالي</h3>
           </div>
 
           {item.feedback ? (
             <div className="space-y-4">
-              <div className="rounded-2xl bg-[#f5faf9] px-4 py-4 text-[#163b37]">
+              <div className="rounded-2xl bg-[#f5faf9] px-4 py-4 text-[#143a5c]">
                 <p className="font-bold">النجوم: {item.feedback.rating} / 5</p>
-                <p className="mt-2 text-sm text-[#5d7772]">
+                <p className="mt-2 text-sm text-[#60758a]">
                   {item.feedback.comment || 'لا توجد ملاحظات مكتوبة.'}
                 </p>
               </div>
@@ -200,7 +193,7 @@ const AidHistoryDetails = () => {
                   {item.feedback.features.map((feature) => (
                     <span
                       key={feature}
-                      className="rounded-full bg-[#d6e2df] px-3 py-1 text-sm font-bold text-[#0b5c4b]"
+                      className="rounded-full bg-[#dfebf5] px-3 py-1 text-sm font-bold text-[#0b4f86]"
                     >
                       {feature}
                     </span>
@@ -209,7 +202,7 @@ const AidHistoryDetails = () => {
               )}
             </div>
           ) : (
-            <div className="rounded-2xl bg-[#f5faf9] px-4 py-6 text-center text-sm font-semibold text-[#5d7772]">
+            <div className="rounded-2xl bg-[#f5faf9] px-4 py-6 text-center text-sm font-semibold text-[#60758a]">
               لم يتم إرسال تقييم لهذه المساعدة بعد.
             </div>
           )}

@@ -9,6 +9,7 @@ import {
 
 import { useNavigate } from 'react-router-dom';
 import api from '../../../lib/api';
+import PageState from '../../../components/common/PageState';
 
 const FamilyMembers = () => {
   const navigate = useNavigate();
@@ -81,14 +82,7 @@ const FamilyMembers = () => {
   // LOADING
   // =========================
   if (loading) {
-    return (
-      <div
-        className="min-h-screen flex items-center justify-center text-[#005c4b] text-xl font-bold"
-        dir="rtl"
-      >
-        جاري تحميل البيانات...
-      </div>
-    );
+    return <PageState title="جاري تحميل أفراد العائلة..." />;
   }
 
   const addMemberDisabled = !profileData.can_add_more_members;
@@ -99,7 +93,7 @@ const FamilyMembers = () => {
       {/* ========================= */}
       {/* HEADER */}
       {/* ========================= */}
-      <div className="bg-[#005c4b] text-white pt-6 md:pt-8 pb-10 md:pb-12 px-6 text-center">
+      <div className="bg-[#0b4f86] text-white pt-6 md:pt-8 pb-10 md:pb-12 px-6 text-center">
 
         <h1 className="text-2xl md:text-4xl font-bold mb-2 md:mb-3">
           {profileData.full_name}
@@ -124,14 +118,14 @@ const FamilyMembers = () => {
 
           <button
             onClick={() => navigate('/beneficiary/profile')}
-            className="flex-1 py-3 md:py-4 text-gray-500 font-bold text-base md:text-lg hover:text-[#005c4b] cursor-pointer"
+            className="flex-1 py-3 md:py-4 text-gray-500 font-bold text-base md:text-lg hover:text-[#0b4f86] cursor-pointer"
           >
             البيانات الشخصية
           </button>
 
           <button
             onClick={() => navigate('/beneficiary/family-members')}
-            className="flex-1 py-3 md:py-4 text-[#005c4b] font-bold text-base md:text-lg border-b-4 border-[#005c4b] cursor-pointer"
+            className="flex-1 py-3 md:py-4 text-[#0b4f86] font-bold text-base md:text-lg border-b-4 border-[#0b4f86] cursor-pointer"
           >
             أفراد الأسرة
           </button>
@@ -151,7 +145,7 @@ const FamilyMembers = () => {
         <div className="grid grid-cols-3 gap-3 md:gap-4 mb-5 md:mb-8">
 
           {/* TOTAL MEMBERS */}
-          <div className="col-span-2 bg-[#005c4b] text-white p-4 md:p-6 rounded-xl flex justify-between items-center shadow-lg overflow-hidden relative">
+          <div className="col-span-2 bg-[#0b4f86] text-white p-4 md:p-6 rounded-xl flex justify-between items-center shadow-lg overflow-hidden relative">
 
             <div className="absolute left-4 opacity-30">
 
@@ -178,7 +172,7 @@ const FamilyMembers = () => {
           </div>
 
           {/* SPECIAL CASES */}
-          <div className="bg-[#005c4b] text-white p-3 md:p-6 rounded-xl flex flex-col items-center justify-center shadow-lg">
+          <div className="bg-[#0b4f86] text-white p-3 md:p-6 rounded-xl flex flex-col items-center justify-center shadow-lg">
 
             <BriefcaseMedical
               className="w-8 h-8 md:w-12 md:h-12 mb-2 md:mb-4"
@@ -197,7 +191,7 @@ const FamilyMembers = () => {
 
         </div>
 
-        <div className="mb-5 md:mb-8 rounded-xl bg-white border border-[#A8D1CD] px-4 py-3 text-right text-sm text-[#005c4b] shadow-sm">
+        <div className="mb-5 md:mb-8 rounded-xl bg-white border border-[#bdd7f0] px-4 py-3 text-right text-sm text-[#0b4f86] shadow-sm">
           {`تمت إضافة ${profileData.registered_family_members_count} من أصل ${profileData.allowed_additional_members} أفراد إضافيين. المتبقي ${profileData.remaining_member_slots}.`}
         </div>
 
@@ -209,11 +203,11 @@ const FamilyMembers = () => {
           {members.map((member) => (
             <div
               key={member.id}
-              className="bg-[#E6F2F1] rounded-xl overflow-hidden border border-[#A8D1CD] shadow-sm"
+              className="bg-[#eaf4fd] rounded-xl overflow-hidden border border-[#bdd7f0] shadow-sm"
             >
 
               {/* HEADER */}
-              <div className="bg-[#005c4b] text-white p-3 md:p-4 flex justify-between items-start">
+              <div className="bg-[#0b4f86] text-white p-3 md:p-4 flex justify-between items-start">
 
                 <div className="text-left">
 
@@ -252,11 +246,11 @@ const FamilyMembers = () => {
               {/* BODY */}
               <div className="p-3 md:p-4 text-right flex flex-col gap-1.5 md:gap-2">
 
-                <div className="text-[#005c4b] font-medium text-sm md:text-base">
+                <div className="text-[#0b4f86] font-medium text-sm md:text-base">
                   العمر: {member.age}
                 </div>
 
-                <div className="text-[#005c4b] font-medium text-sm md:text-base">
+                <div className="text-[#0b4f86] font-medium text-sm md:text-base">
                   الحالة الصحية: {member.health_status}
                 </div>
 
@@ -289,7 +283,7 @@ const FamilyMembers = () => {
             className={`px-8 py-3 rounded-xl font-bold transition ${
               addMemberDisabled
                 ? 'bg-gray-300 text-gray-600 cursor-not-allowed'
-                : 'bg-[#005c4b] text-white hover:bg-[#004b43]'
+                : 'bg-[#0b4f86] text-white hover:bg-[#004b43]'
             }`}
           >
             إضافة فرد جديد

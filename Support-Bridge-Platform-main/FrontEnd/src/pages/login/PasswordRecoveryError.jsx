@@ -120,7 +120,7 @@ const PasswordErrorState = () => {
           top-0
           right-0
           opacity-10
-          text-[#005c4b]
+          text-[#0b4f86]
           pointer-events-none
         "
       >
@@ -133,7 +133,7 @@ const PasswordErrorState = () => {
           bottom-0
           left-0
           opacity-10
-          text-[#005c4b]
+          text-[#0b4f86]
           pointer-events-none
         "
       >
@@ -153,7 +153,7 @@ const PasswordErrorState = () => {
       >
         <div
           className="
-            bg-[#005c4b]
+            bg-[#0b4f86]
             text-white
             p-10
             rounded-2xl
@@ -270,8 +270,8 @@ const PasswordErrorState = () => {
             onClick={handleSubmit}
             disabled={loading}
             className="
-              bg-[#44b39d]
-              hover:bg-[#389482]
+              bg-[#0875d1]
+              hover:bg-[#2386df]
               disabled:opacity-50
               transition-all
               duration-300
@@ -315,7 +315,7 @@ const PasswordErrorState = () => {
               py-2.5
               rounded-xl
               border
-              border-teal-400
+              border-blue-400
               bg-white/10
               hover:bg-white/20
               text-white

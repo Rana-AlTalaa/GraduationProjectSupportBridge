@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   Settings, MapPin, ClipboardCheck,
-  Clock, Filter, QrCode, ChevronLeft,
+  Clock, Filter, QrCode, ChevronLeft, RotateCcw,
   LogOut,
 } from 'lucide-react';
 import { ArrowLeft } from 'lucide-react';
@@ -10,6 +10,7 @@ import logo from '../../assets/lego.png';
 import {  useEffect } from 'react';
 import api from '../../lib/api';
 import NotificationBellButton from '../../components/NotificationBellButton';
+import Modal from '../../components/common/Modal';
 import useAuthStore from '../../stores/useAuthStore';
 
 const DelegateDashboard = () => {
@@ -43,6 +44,14 @@ const DelegateDashboard = () => {
     setFiltered(result);
     setBeneficiaryPage(1);
   };
+
+  const clearFilters = () => {
+    setIdFilter('');
+    setAreaFilter('');
+    setFamilyFilter('');
+    setFiltered(beneficiaries);
+    setBeneficiaryPage(1);
+  };
 const [stats, setStats] = useState(null);
 
 useEffect(() => {
@@ -67,7 +76,7 @@ const pagedBeneficiaries = filtered.slice((beneficiaryPage - 1) * pageSize, bene
 const pagedAssistance = assistance.slice((assistancePage - 1) * pageSize, assistancePage * pageSize);
 
 const renderPagination = (page, totalPages, setPage) => (
-  <div className="p-2 bg-[#83ada7] flex justify-center gap-2 text-white text-xs">
+  <div className="p-2 bg-[#9dbbd7] flex justify-center gap-2 text-white text-xs">
     <button
       disabled={page === 1}
       onClick={() => setPage((current) => Math.max(1, current - 1))}
@@ -134,17 +143,17 @@ const openBeneficiaryScanner = (beneficiary, event) => {
   return (
     <div className="min-h-screen bg-gray-100 font-sans text-right flex flex-col" dir="rtl">
 
-      <header className="flex justify-between bg-[#005c4b] items-center px-4 py-3 md:px-8 md:py-4 lg:px-16 lg:py-4" dir="ltr">
+      <header className="flex justify-between bg-[#0b4f86] items-center px-4 py-3 md:px-8 md:py-4 lg:px-16 lg:py-4" dir="ltr">
         <div className="flex gap-3 md:gap-4 items-center text-[#f4f4f4]">
           <button onClick={() => navigate(-1)} className="hover:opacity-70 transition-opacity cursor-pointer">
             <ArrowLeft size={22} className="md:w-6 md:h-6 lg:w-7 lg:h-7" />
           </button>
           <NotificationBellButton
             onClick={() => navigate("/delegate/notifications")}
-            className="bg-[#0c4a44] text-white p-3 rounded-lg hover:bg-[#083934] transition cursor-pointer"
+            className="bg-[#061f3d] text-white p-3 rounded-lg hover:bg-[#061f3d] transition cursor-pointer"
             iconClassName="md:w-6 md:h-6 lg:w-7 lg:h-7"
           />
-          <button onClick={() => navigate("/delegate/settings")} className="bg-[#0c4a44] text-white p-3 rounded-lg hover:bg-[#083934] transition cursor-pointer">
+          <button onClick={() => navigate("/delegate/settings")} className="bg-[#061f3d] text-white p-3 rounded-lg hover:bg-[#061f3d] transition cursor-pointer">
             <Settings size={22} className="md:w-6 md:h-6 lg:w-7 lg:h-7" />
           </button>
           <button
@@ -152,7 +161,7 @@ const openBeneficiaryScanner = (beneficiary, event) => {
               clearAuth();
               navigate('/login');
             }}
-            className="bg-[#0c4a44] text-white p-3 rounded-lg hover:bg-[#083934] transition cursor-pointer"
+            className="bg-[#061f3d] text-white p-3 rounded-lg hover:bg-[#061f3d] transition cursor-pointer"
             title="تسجيل خروج"
           >
             <LogOut size={22} className="md:w-6 md:h-6 lg:w-7 lg:h-7" />
@@ -175,7 +184,7 @@ const openBeneficiaryScanner = (beneficiary, event) => {
             <button
               type="button"
               onClick={() => navigate('/delegate/profile')}
-              className="text-[#066457] cursor-pointer bg-transparent border-none p-0"
+              className="text-[#0b4f86] cursor-pointer bg-transparent border-none p-0"
             >
               {representative.name}
             </button>
@@ -186,7 +195,7 @@ const openBeneficiaryScanner = (beneficiary, event) => {
             <button
               type="button"
               onClick={() => navigate('/delegate/institution')}
-              className="text-2xl font-normal text-[#066457] mr-2 cursor-pointer bg-transparent border-none p-0"
+              className="text-2xl font-normal text-[#0b4f86] mr-2 cursor-pointer bg-transparent border-none p-0"
             >
               {representative.institution}
             </button>
@@ -197,7 +206,7 @@ const openBeneficiaryScanner = (beneficiary, event) => {
 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
 
   
-  <div className="bg-gradient-to-br from-[#96bdb8] to-[#6d9b95] p-6 rounded-2xl text-white shadow-sm flex flex-col justify-between">
+  <div className="bg-gradient-to-br from-[#007565] to-[#18a48e] p-6 rounded-2xl text-white shadow-sm flex flex-col justify-between">
     <h3 className="text-xl opacity-90">إجمالي المستفيدين</h3>
 
     <div className="mt-4">
@@ -213,7 +222,7 @@ const openBeneficiaryScanner = (beneficiary, event) => {
   </div>
 
   
-  <div className="bg-[#066457] p-6 rounded-2xl text-white shadow-sm">
+  <div className="bg-[#0b4f86] p-6 rounded-2xl text-white shadow-sm">
     <div className="flex justify-between items-start mb-4">
       <h3 className="text-xl opacity-90">مساعدات مسلمة</h3>
       <ClipboardCheck size={24} />
@@ -234,7 +243,7 @@ const openBeneficiaryScanner = (beneficiary, event) => {
   </div>
 
   
-  <div className="bg-[#066457] p-6 rounded-2xl text-white shadow-sm">
+  <div className="bg-[#0b4f86] p-6 rounded-2xl text-white shadow-sm">
     <div className="flex justify-between items-start mb-4">
       <h3 className="text-xl opacity-90">مساعدات معلقة</h3>
       <Clock size={24} />
@@ -244,30 +253,30 @@ const openBeneficiaryScanner = (beneficiary, event) => {
       {stats?.pendingAid ?? 0}
     </span>
 
-    <p className="text-xs text-[#96bdb8] mt-4">
+    <p className="mt-4 text-xs text-emerald-100/85">
       تحتاج متابعة فورية
     </p>
   </div>
 </div>
 
         {/* Filter Row */}
-        <div className="bg-[#066457] rounded-2xl p-4 flex items-center gap-4 mb-8">
-          <div className="flex-1 flex flex-col gap-1">
+        <div className="mb-8 grid grid-cols-1 gap-4 rounded-2xl bg-gradient-to-l from-[#061f3d] to-[#0b4f86] p-4 sm:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_auto]">
+          <div className="flex min-w-0 flex-col gap-1.5">
             <label className="text-white text-xs text-right">فلترة حسب رقم الهوية</label>
             <input
               type="number"
               value={idFilter}
               onChange={(e) => setIdFilter(e.target.value)}
-              className="bg-[#066457] border border-white/30 rounded-lg py-2 px-3 text-white text-sm focus:outline-none focus:border-white placeholder-white/50 text-right"
+              className="bg-[#0b4f86] border border-white/30 rounded-lg py-2 px-3 text-white text-sm focus:outline-none focus:border-white placeholder-white/50 text-right"
             />
           </div>
-          <div className="flex-1 flex flex-col gap-1">
+          <div className="flex min-w-0 flex-col gap-1.5">
             <label className="text-white text-xs text-right">فلترة حسب المنطقة الجغرافية</label>
             <div className="relative">
               <select
                 value={areaFilter}
                 onChange={(e) => setAreaFilter(e.target.value)}
-                className="w-full bg-[#066457] border border-white/30 rounded-lg py-2 px-3 text-white text-sm focus:outline-none focus:border-white appearance-none text-right"
+                className="w-full bg-[#0b4f86] border border-white/30 rounded-lg py-2 px-3 text-white text-sm focus:outline-none focus:border-white appearance-none text-right"
               >
                 <option value="">الكل</option>
                 {[...new Set(beneficiaries.map((beneficiary) => beneficiary.area).filter(Boolean))].map((area) => (
@@ -278,13 +287,13 @@ const openBeneficiaryScanner = (beneficiary, event) => {
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-white pointer-events-none">▾</span>
             </div>
           </div>
-          <div className="flex-1 flex flex-col gap-1">
+          <div className="flex min-w-0 flex-col gap-1.5">
             <label className="text-white text-xs text-right">فلترة حسب عدد أفراد الأسرة</label>
             <div className="relative">
               <select
                 value={familyFilter}
                 onChange={(e) => setFamilyFilter(e.target.value)}
-                className="w-full bg-[#066457] border border-white/30 rounded-lg py-2 px-3 text-white text-sm focus:outline-none focus:border-white appearance-none text-right"
+                className="w-full bg-[#0b4f86] border border-white/30 rounded-lg py-2 px-3 text-white text-sm focus:outline-none focus:border-white appearance-none text-right"
               >
                 <option value="">الكل</option>
                 <option value="1">1</option>
@@ -294,13 +303,23 @@ const openBeneficiaryScanner = (beneficiary, event) => {
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-white pointer-events-none">▾</span>
             </div>
           </div>
-          <div className="flex flex-col justify-end pt-5">
+          <div className="flex flex-col justify-end gap-2 sm:flex-row sm:items-end xl:flex-col xl:items-stretch">
             <button
+              type="button"
               onClick={handleFilter}
-              className="bg-white text-[#066457] px-5 py-2 rounded-lg font-bold text-sm flex items-center gap-2 hover:bg-gray-100 transition-colors cursor-pointer"
+              className="ui-btn bg-white px-4 py-2 text-sm text-[#0b4f86] hover:bg-[#eaf4fd]"
             >
               <Filter size={16} />
               <span>تطبيق الفلتر</span>
+            </button>
+            <button
+              type="button"
+              onClick={clearFilters}
+              disabled={!idFilter && !areaFilter && !familyFilter}
+              className="ui-btn border border-white/30 bg-white/10 px-4 py-2 text-sm text-white hover:bg-white/20 disabled:opacity-40"
+            >
+              <RotateCcw size={16} />
+              <span>مسح الفلاتر</span>
             </button>
           </div>
         </div>
@@ -308,14 +327,14 @@ const openBeneficiaryScanner = (beneficiary, event) => {
         {/* Beneficiary Table */}
         <section className="bg-slate-200 rounded-2xl p-1 mb-8">
           <div className="bg-white rounded-2xl overflow-hidden">
-            <div className="p-4 bg-slate-200 text-[#066457] font-bold text-right">قائمة المستفيدين</div>
+            <div className="flex items-center justify-between gap-3 bg-slate-200 p-4 text-[#0b4f86]"><span className="font-bold">قائمة المستفيدين</span><span className="rounded-full bg-white px-3 py-1 text-xs font-bold">{filtered.length} نتيجة</span></div>
             {scanMessage && (
               <div className="mx-4 mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-700">
                 {scanMessage}
               </div>
             )}
-            <table className="w-full text-right">
-              <thead className="bg-[#83ada7] text-white">
+            <table className="ui-table w-full text-right">
+              <thead className="bg-[#9dbbd7] text-white">
                 <tr>
                   <th className="p-4 font-medium">المستفيد</th>
                   <th className="p-4 font-medium">رقم الهوية</th>
@@ -346,12 +365,12 @@ const openBeneficiaryScanner = (beneficiary, event) => {
                       <button
                         type="button"
                         onClick={(event) => openBeneficiaryScanner(b, event)}
-                        className="rounded-full p-2 text-[#066457] hover:bg-[#066457]/10"
+                        className="rounded-full p-2 text-[#0b4f86] hover:bg-[#0b4f86]/10"
                         title={`مسح باركود ${b.name}`}
                       >
                         <QrCode size={20} />
                       </button>
-                      <ChevronLeft size={20} className="text-[#066457]" />
+                      <ChevronLeft size={20} className="text-[#0b4f86]" />
                     </td>
                   </tr>
                 )) : (
@@ -365,58 +384,36 @@ const openBeneficiaryScanner = (beneficiary, event) => {
           </div>
         </section>
 
-        {scanPicker.beneficiary && (
-          <div className="fixed inset-0 z-50 bg-black/35 flex items-center justify-center px-4">
-            <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl space-y-4">
-              <div className="text-right">
-                <h2 className="text-xl font-bold text-[#066457]">
-                  اختر المشروع لمسح باركود {scanPicker.beneficiary.name}
-                </h2>
-                <p className="mt-1 text-sm text-gray-500">
-                  المستفيد مرتبط بأكثر من مشروع فعال عند هذا المندوب.
-                </p>
-              </div>
-
-              <div className="space-y-3">
-                {scanPicker.projects.map((project) => (
-                  <button
-                    key={project.id}
-                    type="button"
-                    onClick={() => {
-                      startScanForProject(scanPicker.beneficiary, project);
-                      closeScanPicker();
-                    }}
-                    className="w-full rounded-xl border border-[#066457]/20 px-4 py-3 text-right hover:bg-[#066457]/5"
-                  >
-                    <span className="block font-bold text-[#066457]">
-                      {project.name || project.code}
-                    </span>
-                    <span className="block mt-1 text-sm text-gray-500">
-                      {project.label || project.code}
-                    </span>
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex justify-start">
-                <button
-                  type="button"
-                  onClick={closeScanPicker}
-                  className="rounded-xl border border-gray-300 px-4 py-2 text-sm font-bold text-gray-600 hover:bg-gray-50"
-                >
-                  إلغاء
-                </button>
-              </div>
-            </div>
+        <Modal
+          open={Boolean(scanPicker.beneficiary)}
+          title={scanPicker.beneficiary ? `اختر المشروع لمسح باركود ${scanPicker.beneficiary.name}` : ''}
+          description="المستفيد مرتبط بأكثر من مشروع فعال عند هذا المندوب."
+          onClose={closeScanPicker}
+          size="md"
+        >
+          <div className="space-y-3">
+            {scanPicker.projects.map((project) => (
+              <button
+                key={project.id}
+                type="button"
+                onClick={() => {
+                  startScanForProject(scanPicker.beneficiary, project);
+                  closeScanPicker();
+                }}
+                className="w-full rounded-xl border border-[#d8e3ee] bg-white px-4 py-3 text-right transition hover:border-[#0875d1] hover:bg-[#eaf4fd]"
+              >
+                <span className="block font-bold text-[#0b4f86]">{project.name || project.code}</span>
+                <span className="mt-1 block text-sm text-[#60758a]">{project.label || project.code}</span>
+              </button>
+            ))}
           </div>
-        )}
-
+        </Modal>
         {/* Assistance Table */}
         <section className="bg-slate-200 rounded-2xl p-1 mb-8">
           <div className="bg-white rounded-2xl overflow-hidden">
-            <div className="p-4 bg-slate-200 text-[#066457] font-bold text-right">قائمة المساعدات</div>
-            <table className="w-full text-right text-sm">
-              <thead className="bg-[#83ada7] text-white">
+            <div className="p-4 bg-slate-200 text-[#0b4f86] font-bold text-right">قائمة المساعدات</div>
+            <table className="ui-table w-full text-right text-sm">
+              <thead className="bg-[#9dbbd7] text-white">
                 <tr>
                   <th className="p-4 font-medium">الجهة المانحة</th>
                   <th className="p-4 font-medium text-center">كود المساعدة</th>
@@ -437,7 +434,7 @@ const openBeneficiaryScanner = (beneficiary, event) => {
                         onClick={() => navigate('/delegate/scanner', {
                           state: { projectId: a.id, projectLabel: `${a.provider || ''} - ${a.code || ''}` },
                         })}
-                        className="bg-[#2fb29e] text-white px-3 py-1 rounded-md text-xs flex items-center gap-1 mx-auto cursor-pointer"
+                        className="bg-[#2386df] text-white px-3 py-1 rounded-md text-xs flex items-center gap-1 mx-auto cursor-pointer"
                       >
                         <QrCode size={12} />
                         مسح QR
@@ -447,7 +444,7 @@ const openBeneficiaryScanner = (beneficiary, event) => {
                     <td className="p-4 text-center">
                       <button
                         onClick={() => navigate('/delegate/report', { state: { assistance: a, projectId: a.id } })}
-                        className="bg-[#2fb29e] text-white px-3 py-1 rounded-md text-xs cursor-pointer"
+                        className="bg-[#2386df] text-white px-3 py-1 rounded-md text-xs cursor-pointer"
                       >
                         إصدار تقرير
                       </button>
@@ -485,7 +482,7 @@ const openBeneficiaryScanner = (beneficiary, event) => {
 
       </main>
 
-      <footer className="bg-[#005c4b] text-white py-3 md:py-4 text-center text-xs md:text-sm mt-auto">
+      <footer className="bg-[#0b4f86] text-white py-3 md:py-4 text-center text-xs md:text-sm mt-auto">
         بياناتك مشفرة ومحمية بالكامل. نحن نلتزم بأعلى مراحل معايير الخصوصية
       </footer>
     </div>

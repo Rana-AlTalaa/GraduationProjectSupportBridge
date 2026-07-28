@@ -141,7 +141,7 @@ const DashboardPage = () => {
 
       {/* HEADER */}
 
-      <header className="flex justify-between bg-[#005c4b] items-center px-4 py-3 md:px-8 md:py-4 lg:px-16 lg:py-4" dir="ltr">
+      <header className="flex justify-between bg-[#0b4f86] items-center px-4 py-3 md:px-8 md:py-4 lg:px-16 lg:py-4" dir="ltr">
 
         <div className="flex gap-3 md:gap-4 items-center text-[#f4f4f4]">
 
@@ -151,13 +151,13 @@ const DashboardPage = () => {
 
           <NotificationBellButton
             onClick={() => navigate('/associations/notifications')}
-            className="bg-[#0c4a44] text-white p-3 rounded-lg hover:bg-[#083934] transition cursor-pointer"
+            className="bg-[#061f3d] text-white p-3 rounded-lg hover:bg-[#061f3d] transition cursor-pointer"
             iconClassName="md:w-6 md:h-6 lg:w-7 lg:h-7"
           />
 
           <button
             onClick={() => navigate('/associations/settings')}
-            className="bg-[#0c4a44] text-white p-3 rounded-lg hover:bg-[#083934] transition cursor-pointer"
+            className="bg-[#061f3d] text-white p-3 rounded-lg hover:bg-[#061f3d] transition cursor-pointer"
           >
             <Settings size={22} className="md:w-6 md:h-6 lg:w-7 lg:h-7" />
           </button>
@@ -191,7 +191,7 @@ const DashboardPage = () => {
               clearAuth();
               navigate('/login');
             }}
-            className="bg-[#2bb3a3] hover:bg-[#249989] transition text-white px-14 py-3 rounded-3xl text-xl shadow-sm cursor-pointer"
+            className="bg-[#2386df] hover:bg-[#1769aa] transition text-white px-14 py-3 rounded-3xl text-xl shadow-sm cursor-pointer"
           >
             تسجيل خروج
           </button>
@@ -206,7 +206,7 @@ const DashboardPage = () => {
 
           <div className="bg-[#b8d0cb] rounded-[22px] overflow-hidden flex flex-col">
 
-            <div className="bg-[#7caea5] px-5 py-4 flex-1">
+            <div className="bg-[#8fb4d7] px-5 py-4 flex-1">
 
               {[
                 { label:'رقم الترخيص', value:dashboard.association.license_number },
@@ -240,7 +240,7 @@ const DashboardPage = () => {
                 {dashboard.association.logo ? (
                   <img src={dashboard.association.logo} alt={dashboard.association.name} className="w-full h-full object-contain p-1" />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-[#0f766e] text-3xl font-bold text-white">
+                  <div className="flex h-full w-full items-center justify-center bg-[#1769aa] text-3xl font-bold text-white">
                     {associationInitial}
                   </div>
                 )}
@@ -260,24 +260,24 @@ const DashboardPage = () => {
 
           {/* PROJECTS */}
 
-          <div className="bg-[#8fb4ad] rounded-[22px] p-5">
+          <div className="rounded-[22px] bg-gradient-to-br from-[#007565] to-[#18a48e] p-5 text-white shadow-lg shadow-[#007565]/15">
 
             <div className="flex justify-between items-start mb-5">
 
               <div className="flex flex-col gap-2 items-start">
 
                 <div className="flex gap-1.5 items-center">
-                  <span className="w-10 h-1.5 rounded-full bg-[#005c4b]" />
-                  <span className="w-5 h-1.5 rounded-full bg-[#7caea5]" />
+                  <span className="w-10 h-1.5 rounded-full bg-[#0b4f86]" />
+                  <span className="w-5 h-1.5 rounded-full bg-[#8fb4d7]" />
                 </div>
 
-                <button onClick={() => navigate('/associations/create-project')} className="bg-[#2bb3a3] hover:bg-[#249989] transition text-white px-4 py-1.5 rounded-2xl text-sm font-bold cursor-pointer">
+                <button onClick={() => navigate('/associations/create-project')} className="bg-[#2386df] hover:bg-[#1769aa] transition text-white px-4 py-1.5 rounded-2xl text-sm font-bold cursor-pointer">
                   مساعدة جديدة
                 </button>
 
               </div>
 
-              <h2 className="text-[22px] font-bold text-black">
+              <h2 className="text-[22px] font-bold text-white">
                 المشاريع النشطة
               </h2>
 
@@ -293,11 +293,11 @@ const DashboardPage = () => {
                   className="bg-[#c8d9d5] rounded-[18px] px-3 py-3 flex items-center gap-3 cursor-pointer hover:bg-[#b8ceca] transition-all"
                 >
 
-                  <div className="w-[68px] h-[68px] rounded-[12px] overflow-hidden flex-shrink-0 bg-[#9bbab4] flex items-center justify-center">
+                  <div className="w-[68px] h-[68px] rounded-[12px] overflow-hidden flex-shrink-0 bg-[#aec5da] flex items-center justify-center">
                     {project.img ? (
                       <img src={project.img} alt={project.title} className="w-full h-full object-cover" />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-[#0f766e] text-2xl font-bold text-white">
+                      <div className="flex h-full w-full items-center justify-center bg-[#1769aa] text-2xl font-bold text-white">
                         {project.imageFallback.trim().charAt(0)}
                       </div>
                     )}
@@ -313,7 +313,7 @@ const DashboardPage = () => {
                       {project.region}
                     </p>
 
-                    <div className="w-full h-[5px] bg-[#9bbab4] rounded-full overflow-hidden">
+                    <div className="w-full h-[5px] bg-[#aec5da] rounded-full overflow-hidden">
 
                       <div
                         className={`${progressColor(project.progress)} h-full rounded-full`}
@@ -342,7 +342,7 @@ const DashboardPage = () => {
 
         <div className="bg-[#d7e3e0] rounded-[22px] overflow-hidden shadow-sm">
 
-          <div className="bg-[#7caea5] px-8 py-5 flex justify-between items-center">
+          <div className="bg-[#8fb4d7] px-8 py-5 flex justify-between items-center">
 
             <h2 className="text-3xl font-bold text-black">
               المندوبين الميدانيين
@@ -352,12 +352,12 @@ const DashboardPage = () => {
 
               <button
                 onClick={() => navigate('/associations/add-delegate')}
-                className="bg-[#2bb3a3] hover:bg-[#249989] transition text-white px-4 py-1.5 rounded-2xl text-sm font-bold flex items-center gap-1 cursor-pointer"
+                className="bg-[#2386df] hover:bg-[#1769aa] transition text-white px-4 py-1.5 rounded-2xl text-sm font-bold flex items-center gap-1 cursor-pointer"
               >
                 + إضافة مندوب
               </button>
 
-              <span className="text-[#005c4b] text-xl font-bold">
+              <span className="text-[#0b4f86] text-xl font-bold">
                 على رأس العمل : {dashboard.delegates.length}
               </span>
 
@@ -379,7 +379,7 @@ const DashboardPage = () => {
                   {delegate.img ? (
                     <img src={delegate.img} alt={delegate.name} className="w-full h-full object-cover object-top" />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-[#9bbab4] text-4xl font-bold text-white">
+                    <div className="flex h-full w-full items-center justify-center bg-[#aec5da] text-4xl font-bold text-white">
                       {delegate.name?.charAt(0) || 'م'}
                     </div>
                   )}
@@ -415,7 +415,7 @@ const DashboardPage = () => {
 
           {metrics.map((m,i) => (
 
-            <div key={i} className="bg-[#005c4b] rounded-[20px] flex items-center overflow-hidden shadow-sm">
+            <div key={i} className="bg-[#0b4f86] rounded-[20px] flex items-center overflow-hidden shadow-sm">
 
               <div className="p-5">
 

@@ -34,6 +34,8 @@ const AddDelegatePage = () => {
 
   useEffect(() => {
     fetchDelegates();
+    // Initial page load only; the function updates local collections after the request.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const mapRepresentative = (representative) => ({
@@ -65,7 +67,7 @@ const AddDelegatePage = () => {
           ...rows.map((representative) => representative.region),
         ].filter(Boolean)),
       ]);
-    } catch (error) {
+    } catch {
       setDelegates([]);
     } finally {
       setLoadingDelegates(false);
@@ -209,7 +211,7 @@ const AddDelegatePage = () => {
 
   return (
     <div className="min-h-screen bg-[#dee8e7] flex flex-col font-sans" dir="rtl">
-      <div className="bg-[#005c4b] text-white py-6 md:py-8 text-center">
+      <div className="bg-[#0b4f86] text-white py-6 md:py-8 text-center">
         <h1 className="text-2xl md:text-3xl font-bold">
           إدارة مناديب المؤسسة
         </h1>
@@ -219,56 +221,56 @@ const AddDelegatePage = () => {
         <div className="bg-[#b9ccc9] w-full max-w-5xl rounded-2xl shadow-2xl flex flex-col md:flex-row overflow-hidden">
           <div className="w-full md:w-3/5 p-5 md:p-8 flex flex-col border-b md:border-b-0 md:border-l border-gray-300">
             <div className="flex justify-end mb-4 md:mb-6">
-              <UserPlus className="text-[#005c4b]" size={24} />
+              <UserPlus className="text-[#0b4f86]" size={24} />
             </div>
 
             <div className="space-y-4 md:space-y-6">
               {message && (
-                <div className="rounded-xl bg-white/60 px-4 py-3 text-sm text-[#005c4b]">
+                <div className="rounded-xl bg-white/60 px-4 py-3 text-sm text-[#0b4f86]">
                   {message}
                 </div>
               )}
 
               <div className="space-y-1 md:space-y-2">
-                <label className="text-[#005c4b] font-bold block text-base md:text-lg">
+                <label className="text-[#0b4f86] font-bold block text-base md:text-lg">
                   الإسم كامل
                 </label>
                 <input
                   type="text"
                   value={formData.full_name}
                   onChange={(e) => handleChange('full_name', e.target.value)}
-                  className="w-full bg-[#c8d8d6] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#005c4b] text-right text-sm md:text-base"
+                  className="w-full bg-[#d2deea] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#0b4f86] text-right text-sm md:text-base"
                 />
                 {errors.full_name && <p className="text-red-500 text-xs">{errors.full_name}</p>}
               </div>
 
               <div className="space-y-1 md:space-y-2">
-                <label className="text-[#005c4b] font-bold block text-base md:text-lg">
+                <label className="text-[#0b4f86] font-bold block text-base md:text-lg">
                   البريد الإلكتروني
                 </label>
                 <input
                   type="email"
                   value={formData.email}
                   onChange={(e) => handleChange('email', e.target.value)}
-                  className="w-full bg-[#c8d8d6] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#005c4b] text-right text-sm md:text-base"
+                  className="w-full bg-[#d2deea] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#0b4f86] text-right text-sm md:text-base"
                 />
                 {errors.email && <p className="text-red-500 text-xs">{errors.email}</p>}
               </div>
 
               <div className="space-y-1 md:space-y-2">
-                <label className="text-[#005c4b] font-bold block text-base md:text-lg">
+                <label className="text-[#0b4f86] font-bold block text-base md:text-lg">
                   رقم التواصل
                 </label>
                 <input
                   type="tel"
                   value={formData.phone}
                   onChange={(e) => handleChange('phone', e.target.value)}
-                  className="w-full bg-[#c8d8d6] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#005c4b] text-right text-sm md:text-base"
+                  className="w-full bg-[#d2deea] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#0b4f86] text-right text-sm md:text-base"
                 />
               </div>
 
               <div className="space-y-1 md:space-y-2">
-                <label className="text-[#005c4b] font-bold block text-base md:text-lg">
+                <label className="text-[#0b4f86] font-bold block text-base md:text-lg">
                   {editingId ? 'كلمة مرور جديدة' : 'كلمة المرور المؤقتة'}
                 </label>
                 <input
@@ -276,26 +278,26 @@ const AddDelegatePage = () => {
                   value={formData.password}
                   onChange={(e) => handleChange('password', e.target.value)}
                   placeholder={editingId ? 'اتركها فارغة إذا لم ترغب بتغييرها' : ''}
-                  className="w-full bg-[#c8d8d6] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#005c4b] text-right text-sm md:text-base"
+                  className="w-full bg-[#d2deea] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#0b4f86] text-right text-sm md:text-base"
                 />
                 {errors.password && <p className="text-red-500 text-xs">{errors.password}</p>}
               </div>
 
               <div className="space-y-1 md:space-y-2 relative">
-                <label className="text-[#005c4b] font-bold block text-base md:text-lg">
+                <label className="text-[#0b4f86] font-bold block text-base md:text-lg">
                   المنطقة المخصصة
                 </label>
                 <div
                   onClick={() => setShowDropdown(!showDropdown)}
-                  className="w-full bg-[#c8d8d6] border border-gray-400/30 rounded-xl p-3 md:p-4 flex justify-between items-center cursor-pointer text-sm md:text-base"
+                  className="w-full bg-[#d2deea] border border-gray-400/30 rounded-xl p-3 md:p-4 flex justify-between items-center cursor-pointer text-sm md:text-base"
                 >
                   <span className="text-gray-700">
                     {formData.region || 'اختر المنطقة'}
                   </span>
                   {showDropdown ? (
-                    <ChevronUp className="text-[#005c4b]" size={18} />
+                    <ChevronUp className="text-[#0b4f86]" size={18} />
                   ) : (
-                    <ChevronDown className="text-[#005c4b]" size={18} />
+                    <ChevronDown className="text-[#0b4f86]" size={18} />
                   )}
                 </div>
                 <input
@@ -303,7 +305,7 @@ const AddDelegatePage = () => {
                   value={formData.region}
                   onChange={(e) => handleChange('region', e.target.value)}
                   placeholder="أو أدخل منطقة مخصصة"
-                  className="w-full bg-[#c8d8d6] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#005c4b] text-right text-sm md:text-base"
+                  className="w-full bg-[#d2deea] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#0b4f86] text-right text-sm md:text-base"
                 />
                 {showDropdown && (
                   <div className="bg-[#b9ccc9] w-full rounded-2xl shadow-2xl flex flex-col overflow-visible">
@@ -316,7 +318,7 @@ const AddDelegatePage = () => {
                           setShowDropdown(false);
                         }}
                         className={`py-3 px-4 cursor-pointer text-sm text-right hover:bg-gray-100 transition ${
-                          formData.region === region ? 'bg-[#005c4b] text-white' : ''
+                          formData.region === region ? 'bg-[#0b4f86] text-white' : ''
                         }`}
                       >
                         {region}
@@ -328,13 +330,13 @@ const AddDelegatePage = () => {
               </div>
 
               <div className="space-y-1 md:space-y-2">
-                <label className="text-[#005c4b] font-bold block text-base md:text-lg">
+                <label className="text-[#0b4f86] font-bold block text-base md:text-lg">
                   حالة المندوب
                 </label>
                 <select
                   value={formData.status}
                   onChange={(e) => handleChange('status', e.target.value)}
-                  className="w-full bg-[#c8d8d6] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#005c4b] text-right text-sm md:text-base"
+                  className="w-full bg-[#d2deea] border border-gray-400/30 rounded-xl p-3 md:p-4 focus:outline-none focus:ring-2 focus:ring-[#0b4f86] text-right text-sm md:text-base"
                 >
                   <option value="available">متفرغ</option>
                   <option value="busy">في مهمة</option>
@@ -363,7 +365,7 @@ const AddDelegatePage = () => {
                 <button
                   onClick={resetForm}
                   disabled={sending}
-                  className="bg-white/70 text-[#005c4b] px-6 md:px-10 py-2.5 md:py-3 rounded-xl font-bold text-sm md:text-lg hover:bg-white transition shadow-lg disabled:opacity-50"
+                  className="bg-white/70 text-[#0b4f86] px-6 md:px-10 py-2.5 md:py-3 rounded-xl font-bold text-sm md:text-lg hover:bg-white transition shadow-lg disabled:opacity-50"
                 >
                   إلغاء التعديل
                 </button>
@@ -372,13 +374,13 @@ const AddDelegatePage = () => {
           </div>
 
           <div className="w-full md:w-2/5 p-5 md:p-8">
-            <h2 className="text-[#005c4b] font-bold text-base md:text-xl mb-4 md:mb-6 text-right">
+            <h2 className="text-[#0b4f86] font-bold text-base md:text-xl mb-4 md:mb-6 text-right">
               المناديب الملتحقين بالمؤسسة
             </h2>
 
             {loadingDelegates ? (
               <div className="flex justify-center py-10">
-                <Loader2 className="animate-spin text-[#005c4b]" size={30} />
+                <Loader2 className="animate-spin text-[#0b4f86]" size={30} />
               </div>
             ) : (
               <div className="space-y-3 md:space-y-4">
@@ -393,7 +395,7 @@ const AddDelegatePage = () => {
 
                   return (
                     <div key={delegate.id}>
-                      <div className="flex items-center gap-2 md:gap-3 bg-[#c8d8d6] p-3 md:p-4 rounded-xl shadow-sm hover:bg-white/20 transition">
+                      <div className="flex items-center gap-2 md:gap-3 bg-[#d2deea] p-3 md:p-4 rounded-xl shadow-sm hover:bg-white/20 transition">
                         <div className="w-11 h-11 md:w-14 md:h-14 rounded-full overflow-hidden border-2 border-white shadow-md flex-shrink-0">
                           {delegate.avatar_url ? (
                             <img
@@ -402,7 +404,7 @@ const AddDelegatePage = () => {
                               className="w-full h-full object-cover"
                             />
                           ) : (
-                          <div className="w-full h-full bg-[#005c4b] text-white flex items-center justify-center font-bold">
+                          <div className="w-full h-full bg-[#0b4f86] text-white flex items-center justify-center font-bold">
                             {delegate.full_name?.charAt(0) || 'م'}
                           </div>
                           )}
@@ -427,7 +429,7 @@ const AddDelegatePage = () => {
                           <button
                             type="button"
                             onClick={() => startEdit(delegate)}
-                            className="p-2 rounded-lg bg-white/70 text-[#005c4b] hover:bg-white transition"
+                            className="p-2 rounded-lg bg-white/70 text-[#0b4f86] hover:bg-white transition"
                             title="تعديل المندوب"
                             aria-label="تعديل المندوب"
                           >

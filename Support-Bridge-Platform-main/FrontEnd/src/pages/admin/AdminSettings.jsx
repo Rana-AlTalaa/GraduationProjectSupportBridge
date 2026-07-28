@@ -21,7 +21,7 @@ const InputField = ({
   name,
 }) => (
   <div className="space-y-1 text-right">
-    <label className="text-[10px] font-bold text-[#004d40] opacity-80">
+    <label className="text-[10px] font-bold text-[#061f3d] opacity-80">
       {label}
     </label>
     <input
@@ -29,7 +29,7 @@ const InputField = ({
       name={name}
       value={value || ''}
       onChange={onChange}
-      className="w-full bg-[#8fb6b1]/40 border-none rounded-xl py-3 px-4 text-sm text-[#004d40] text-right outline-none"
+      className="w-full bg-[#8fb6b1]/40 border-none rounded-xl py-3 px-4 text-sm text-[#061f3d] text-right outline-none"
     />
   </div>
 );
@@ -37,14 +37,14 @@ const InputField = ({
 const Checkbox = ({ label, checked, onChange }) => (
   <label className="flex items-center justify-between w-full cursor-pointer">
     <span className="text-xs text-right">{label}</span>
-    <input type="checkbox" checked={checked} onChange={onChange} className="w-4 h-4 accent-[#26a69a]" />
+    <input type="checkbox" checked={checked} onChange={onChange} className="w-4 h-4 accent-[#0875d1]" />
   </label>
 );
 
 const Toggle = ({ checked, onChange }) => (
   <label className="relative inline-flex items-center cursor-pointer">
     <input type="checkbox" checked={checked} onChange={onChange} className="sr-only peer" />
-    <div className="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#004d40]"></div>
+    <div className="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#061f3d]"></div>
   </label>
 );
 
@@ -234,7 +234,7 @@ const AdminSettings = () => {
   }
 
   return (
-    <div className="flex h-screen bg-[#F4F7F6] font-sans" dir="rtl">
+    <div className="flex h-screen bg-[#f5f8fc] font-sans" dir="rtl">
       <AdminSidebar mobileOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       <div className="flex-1 flex flex-col overflow-hidden">
@@ -251,16 +251,16 @@ const AdminSettings = () => {
                     {profileImage && !profileImageFailed ? (
                       <img src={profileImage} alt="profile" className="w-full h-full object-cover" onError={() => setProfileImageFailed(true)} />
                     ) : (
-                      <span className="text-3xl font-bold text-[#004d40]">{formData.fullName?.charAt(0) || 'A'}</span>
+                      <span className="text-3xl font-bold text-[#061f3d]">{formData.fullName?.charAt(0) || 'A'}</span>
                     )}
                   </div>
-                  <label className="absolute -bottom-2 -left-2 bg-[#26a69a] text-white p-1.5 rounded-full border-2 border-white cursor-pointer">
+                  <label className="absolute -bottom-2 -left-2 bg-[#0875d1] text-white p-1.5 rounded-full border-2 border-white cursor-pointer">
                     <Camera size={14} />
                     <input type="file" hidden accept=".jpg,.jpeg,.png,.webp" onChange={handleImageUpload} />
                   </label>
                 </div>
                 <div className="text-right">
-                  <h2 className="text-xl font-bold text-[#004d40]">{formData.fullName}</h2>
+                  <h2 className="text-xl font-bold text-[#061f3d]">{formData.fullName}</h2>
                   <p className="text-[11px] text-gray-500 mt-1">عضو بالنظام</p>
                 </div>
               </div>
@@ -269,12 +269,12 @@ const AdminSettings = () => {
                 <InputField label="الاسم الكامل" name="fullName" value={formData.fullName} onChange={handleChange} />
                 <InputField label="البريد الإلكتروني" name="email" value={formData.email} onChange={handleChange} />
                 <div className="col-span-2 text-right">
-                  <label className="text-xs font-bold text-[#004d40] mb-2 block">السيرة الذاتية</label>
+                  <label className="text-xs font-bold text-[#061f3d] mb-2 block">السيرة الذاتية</label>
                   <textarea
                     name="bio"
                     value={formData.bio}
                     onChange={handleChange}
-                    className="w-full bg-[#8fb6b1]/40 border-none rounded-xl p-4 text-sm text-[#004d40] min-h-[100px] text-right outline-none"
+                    className="w-full bg-[#8fb6b1]/40 border-none rounded-xl p-4 text-sm text-[#061f3d] min-h-[100px] text-right outline-none"
                   />
                 </div>
               </div>
@@ -282,7 +282,7 @@ const AdminSettings = () => {
 
             {/* LEFT */}
             <div className="col-span-4 space-y-6">
-              <div className="bg-[#004d40] text-white p-6 rounded-3xl shadow-sm">
+              <div className="bg-[#061f3d] text-white p-6 rounded-3xl shadow-sm">
                 <div className="mb-6 text-right"><h3 className="font-bold">التنبيهات</h3></div>
                 <div className="space-y-4">
                   <Checkbox label="البريد الإلكتروني" checked={formData.notifications.email} onChange={() => handleNotificationChange('email')} />
@@ -291,7 +291,7 @@ const AdminSettings = () => {
                 </div>
               </div>
 
-              <div className="bg-[#004d40] text-white p-6 rounded-3xl shadow-sm">
+              <div className="bg-[#061f3d] text-white p-6 rounded-3xl shadow-sm">
                 <div className="flex items-center gap-2 mb-6 text-right">
                   <h3 className="font-bold">تفضيلات النظام</h3>
                   <Globe size={20} className="text-[#4db6ac]" />
@@ -326,7 +326,7 @@ const AdminSettings = () => {
             <div className="col-span-12 bg-[#e0f2f1] p-8 rounded-3xl shadow-sm border border-white">
               <div className="flex items-center gap-2 mb-8">
                 <ShieldCheck size={20} className="text-yellow-600" />
-                <h3 className="font-bold text-[#004d40]">أمان الحساب</h3>
+                <h3 className="font-bold text-[#061f3d]">أمان الحساب</h3>
               </div>
               <div className="grid grid-cols-2 gap-8 items-end">
                 <InputField label="كلمة المرور الحالية" name="currentPassword" value={formData.currentPassword} onChange={handleChange} type="password" />
@@ -334,7 +334,7 @@ const AdminSettings = () => {
                 <div className="col-span-2 flex flex-row-reverse justify-between items-center bg-white/30 p-4 rounded-xl">
                   <Toggle checked={formData.twoFactorEnabled} onChange={() => setFormData((prev) => ({ ...prev, twoFactorEnabled: !prev.twoFactorEnabled }))} />
                   <div className="text-right">
-                    <p className="text-xs font-bold text-[#004d40]">المصادقة الثنائية</p>
+                    <p className="text-xs font-bold text-[#061f3d]">المصادقة الثنائية</p>
                     <p className="text-[10px] text-gray-500">أضف طبقة إضافية من الأمان</p>
                   </div>
                 </div>
@@ -348,7 +348,7 @@ const AdminSettings = () => {
             <button
               onClick={handleSave}
               disabled={saving}
-              className="bg-[#26a69a] text-white px-16 py-3 rounded-xl font-bold hover:bg-[#1f8a80] transition-colors shadow-lg disabled:opacity-50"
+              className="bg-[#0875d1] text-white px-16 py-3 rounded-xl font-bold hover:bg-[#1f8a80] transition-colors shadow-lg disabled:opacity-50"
             >
               {saving ? 'جاري الحفظ...' : 'حفظ التغييرات'}
             </button>
@@ -356,7 +356,7 @@ const AdminSettings = () => {
 
         </main>
 
-        <footer className="bg-[#005c4b] text-white py-2 text-center text-sm">
+        <footer className="bg-[#0b4f86] text-white py-2 text-center text-sm">
           بياناتك مشفرة ومحمية بالكامل، نحن نلتزم بأعلى مراحل معايير الخصوصية
         </footer>
 

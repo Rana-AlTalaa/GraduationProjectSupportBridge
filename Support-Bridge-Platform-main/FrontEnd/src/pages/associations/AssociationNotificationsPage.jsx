@@ -26,7 +26,7 @@ const AvatarBadge = ({
   label,
   className = 'w-10 h-10',
   imageClassName = 'w-full h-full object-cover',
-  fallbackClassName = 'bg-[#0f766e] text-white',
+  fallbackClassName = 'bg-[#1769aa] text-white',
 }) => (
   <div className={`${className} overflow-hidden rounded-full flex items-center justify-center ${fallbackClassName}`}>
     {src ? (
@@ -59,7 +59,7 @@ const NotificationItem = ({ item }) => {
       </div>
 
       <div className="flex-grow text-right">
-        <h5 className="font-bold text-[#005c4b] text-sm mb-1">{item.title}</h5>
+        <h5 className="font-bold text-[#0b4f86] text-sm mb-1">{item.title}</h5>
         <p className="text-xs text-gray-500 mb-2">{item.subtitle || item.text}</p>
         <span className="text-[10px] text-gray-400">{item.time}</span>
       </div>
@@ -174,7 +174,7 @@ const AssociationNotificationsPage = () => {
 
   return (
     <div className="min-h-screen bg-[#d8e3e1] flex flex-col" dir="rtl">
-      <header className="bg-[#005c4b] text-white px-6 py-4 flex justify-between items-center" dir="ltr">
+      <header className="bg-[#0b4f86] text-white px-6 py-4 flex justify-between items-center" dir="ltr">
         <button onClick={() => navigate(-1)}>
           <ArrowLeft size={24} />
         </button>
@@ -188,7 +188,7 @@ const AssociationNotificationsPage = () => {
       <main className="max-w-7xl mx-auto w-full flex-grow p-6 grid lg:grid-cols-12 gap-6">
         <div className="lg:col-span-4 space-y-6">
           <section className="bg-[#aac0ba]/50 rounded-3xl overflow-hidden">
-            <div className="bg-[#005c4b] text-white p-5 flex items-center gap-2">
+            <div className="bg-[#0b4f86] text-white p-5 flex items-center gap-2">
               <Users size={22} />
               <span className="font-bold text-xl">المندوبون</span>
             </div>
@@ -207,7 +207,7 @@ const AssociationNotificationsPage = () => {
                   onClick={() => setSelectedRepresentativeId(contact.id)}
                   className={`w-full rounded-2xl p-4 text-right transition border ${
                     selectedRepresentativeId === contact.id
-                      ? 'bg-white/40 border-[#0f766e]'
+                      ? 'bg-white/40 border-[#1769aa]'
                       : 'bg-white/20 border-transparent hover:bg-white/30'
                   }`}
                 >
@@ -221,9 +221,9 @@ const AssociationNotificationsPage = () => {
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">
-                        <h4 className="font-bold text-[#005c4b] truncate">{contact.name}</h4>
+                        <h4 className="font-bold text-[#0b4f86] truncate">{contact.name}</h4>
                         {contact.unread_count > 0 && (
-                          <span className="rounded-full bg-[#0f766e] px-2 py-0.5 text-[11px] font-bold text-white">
+                          <span className="rounded-full bg-[#1769aa] px-2 py-0.5 text-[11px] font-bold text-white">
                             {contact.unread_count}
                           </span>
                         )}
@@ -248,7 +248,7 @@ const AssociationNotificationsPage = () => {
           </section>
 
           <section className="bg-[#aac0ba]/50 rounded-3xl overflow-hidden">
-            <div className="bg-[#005c4b] text-white p-5 flex justify-between items-center">
+            <div className="bg-[#0b4f86] text-white p-5 flex justify-between items-center">
               <div className="flex items-center gap-2 font-bold text-xl">
                 <Bell size={24} />
                 <span>الإشعارات</span>
@@ -268,7 +268,7 @@ const AssociationNotificationsPage = () => {
         </div>
 
         <div className="lg:col-span-8 bg-[#aac0ba]/50 rounded-3xl overflow-hidden flex flex-col">
-          <div className="bg-[#005c4b] p-4 flex items-center gap-3 text-white">
+          <div className="bg-[#0b4f86] p-4 flex items-center gap-3 text-white">
             {pageData.chatTarget ? (
               <>
                 <AvatarBadge
@@ -296,7 +296,7 @@ const AssociationNotificationsPage = () => {
 
           <div className="flex-grow p-5 space-y-6 overflow-y-auto">
             <div className="flex justify-center">
-              <span className="bg-white/30 text-[#005c4b] px-4 py-1 rounded-full text-xs font-bold">
+              <span className="bg-white/30 text-[#0b4f86] px-4 py-1 rounded-full text-xs font-bold">
                 محادثة المؤسسة مع المندوب
               </span>
             </div>
@@ -319,7 +319,7 @@ const AssociationNotificationsPage = () => {
                   )}
 
                   <div className={`max-w-xs p-4 rounded-2xl ${
-                    isOwn ? 'bg-[#005c4b] text-white' : 'bg-white/40'
+                    isOwn ? 'bg-[#0b4f86] text-white' : 'bg-white/40'
                   }`}>
                     {msg.text && (!msg.file || msg.text !== msg.file) && (
                       <h4 className="font-bold mb-2">{msg.text}</h4>
@@ -385,13 +385,13 @@ const AssociationNotificationsPage = () => {
             <button
               onClick={sendMessage}
               disabled={!selectedRepresentativeId || sending}
-              className="bg-[#005c4b] text-white p-2 rounded-full disabled:opacity-60"
+              className="bg-[#0b4f86] text-white p-2 rounded-full disabled:opacity-60"
             >
               <ArrowLeft size={18} />
             </button>
 
             <button onClick={() => setShowEmoji((prev) => !prev)}>
-              <Smile size={22} className="text-[#005c4b]" />
+              <Smile size={22} className="text-[#0b4f86]" />
             </button>
 
             <label className="cursor-pointer">
@@ -401,7 +401,7 @@ const AssociationNotificationsPage = () => {
                 ref={fileRef}
                 onChange={(event) => setSelectedFile(event.target.files?.[0] || null)}
               />
-              <Paperclip size={22} className="text-[#005c4b]" />
+              <Paperclip size={22} className="text-[#0b4f86]" />
             </label>
 
             <input
@@ -434,7 +434,7 @@ const AssociationNotificationsPage = () => {
         </div>
       </main>
 
-      <footer className="bg-[#005c4b] text-white py-4 text-center text-xs">
+      <footer className="bg-[#0b4f86] text-white py-4 text-center text-xs">
         جميع الحقوق محفوظة لمنصة جسر الدعم.
       </footer>
     </div>
