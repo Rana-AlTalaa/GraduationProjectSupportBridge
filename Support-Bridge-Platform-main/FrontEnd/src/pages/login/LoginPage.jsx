@@ -3,6 +3,7 @@ import { motion as Motion } from 'framer-motion';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../lib/api';
+import { getHomeForRole, setSession } from '../../lib/auth';
 
 const LoginPage = () => {
   const navigate = useNavigate();
@@ -74,6 +75,11 @@ const LoginPage = () => {
 
       const data = response.data;
 
+      if (data.token && data.user) {
+        setSession({ token: data.token, user: data.user });
+        navigate(getHomeForRole(data.user.role), { replace: true });
+        return;
+      }
       if (data.requires_otp) {
         navigate('/login/verify', {
           state: {

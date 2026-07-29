@@ -210,6 +210,23 @@ class AuthController extends Controller
             return response()->json(['message' => 'الحساب غير فعال.'], 403);
         }
 
+        $isSeededUser = app()->environment('local') && str_ends_with(strtolower($user->email), '.local');
+
+        if ($isSeededUser) {
+            $user->loadMissing([
+                'institution.documents',
+                'representative.institution.documents',
+                'beneficiary.household',
+            ]);
+
+            Audit::record($request, 'auth.login', $user, ['otp_bypassed' => true, 'seeded_user' => true]);
+
+            return response()->json([
+                'user' => $this->userPayload($request, $user),
+                'token' => $user->createToken('api')->plainTextToken,
+                'requires_otp' => false,
+            ]);
+        }
         OtpVerification::query()
             ->where('user_id', $user->id)
             ->where('purpose', 'login')
