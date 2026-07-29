@@ -22,8 +22,31 @@ class RepresentativeController extends Controller
             $query->where('institution_id', $request->user()->institution_id);
         }
 
+        if ($request->filled('search')) {
+            $search = trim($request->string('search')->toString());
+            $query->where(function ($condition) use ($search): void {
+                $condition
+                    ->where('national_id', 'like', '%'.$search.'%')
+                    ->orWhere('region', 'like', '%'.$search.'%')
+                    ->orWhereHas('user', function ($userQuery) use ($search): void {
+                        $userQuery
+                            ->where('name', 'like', '%'.$search.'%')
+                            ->orWhere('email', 'like', '%'.$search.'%')
+                            ->orWhere('phone', 'like', '%'.$search.'%');
+                    });
+            });
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->string('status'));
+        }
+
+        if ($request->filled('region')) {
+            $query->where('region', $request->string('region'));
+        }
+
         return response()->json(
-            $query->paginate($request->integer('per_page', 15))
+            $query->latest()->paginate($request->integer('per_page', 15))->withQueryString()
         );
     }
 

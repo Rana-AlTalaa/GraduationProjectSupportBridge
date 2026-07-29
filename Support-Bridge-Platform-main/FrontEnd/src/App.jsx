@@ -30,6 +30,9 @@ const AidHistoryDetails = lazy(() => import('./pages/beneficiary/Home/AidHistory
 const FeedbackPage = lazy(() => import('./pages/beneficiary/Home/FeedbackPage'));
 const DelegateLayout = lazy(() => import('./layouts/DelegateLayout'));
 const DelegateDashboard = lazy(() => import('./pages/delegate/DelegateDashboard'));
+const DelegateBeneficiariesPage = lazy(() => import('./pages/delegate/DelegateBeneficiariesPage'));
+const DelegateProjectsPage = lazy(() => import('./pages/delegate/DelegateProjectsPage'));
+const DelegateProjectBeneficiariesPage = lazy(() => import('./pages/delegate/DelegateProjectBeneficiariesPage'));
 const DelegateMessagesPage = lazy(() => import('./pages/delegate/NotificationsPage'));
 const LoginLayout = lazy(() => import('./layouts/LoginLayout'));
 const ReportIssuancePage = lazy(() => import('./pages/delegate/ReportIssuancePage'));
@@ -51,6 +54,8 @@ const AssociationBeneficiaryDetailsPage = lazy(() => import('./pages/association
 const WaitingDelegatePage = lazy(() => import('./pages/associations/WaitingDelegatePage'));
 const AddDelegatePage = lazy(() => import('./pages/associations/AddDelegatePage'));
 const AidManagement = lazy(() => import('./pages/associations/AidManagement'));
+const AssociationDelegatesPage = lazy(() => import('./pages/associations/AssociationDelegatesPage'));
+const AssociationProjectsPage = lazy(() => import('./pages/associations/AssociationProjectsPage'));
 
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
 const AdminBeneficiaries = lazy(() => import('./pages/admin/AdminBeneficiaries'));
@@ -139,8 +144,11 @@ export default function App() {
         </Route>
 
         <Route element={<ProtectedRoute allowedRoles={['delegate', 'representative']} />}>
-          <Route path="/delegate/dashboard" element={<DelegateDashboard />} />
           <Route element={<DelegateLayout />}>
+            <Route path="/delegate/dashboard" element={<DelegateDashboard />} />
+            <Route path="/delegate/beneficiaries" element={<DelegateBeneficiariesPage />} />
+            <Route path="/delegate/projects" element={<DelegateProjectsPage />} />
+            <Route path="/delegate/project/:id/beneficiaries" element={<DelegateProjectBeneficiariesPage />} />
             <Route path="/delegate/scanner" element={<QRScanner />} />
             <Route path="/delegate/scanner-result" element={<ScannerPage />} />
             <Route path="/delegate/notifications" element={<NotificationsCenterPage />} />
@@ -163,9 +171,9 @@ export default function App() {
             <Route path="/associations/notifications" element={<NotificationsCenterPage />} />
             <Route path="/associations/messages" element={<AssociationMessagesPage />} />
             <Route path="/associations/settings" element={<AssociationSettingsPage />} />
-            <Route path="/associations/projects" element={<AidManagement />} />
+            <Route path="/associations/projects" element={<AssociationProjectsPage />} />
             <Route path="/associations/aid-management" element={<AidManagement />} />
-            <Route path="/associations/delegates" element={<AddDelegatePage />} />
+            <Route path="/associations/delegates" element={<AssociationDelegatesPage />} />
             <Route path="/associations/add-delegate" element={<AddDelegatePage />} />
             <Route path="/associations/project/:id" element={<AssociationProjectDetailsPage />} />
             <Route path="/associations/project/:id/edit" element={<CreateProjectPage />} />

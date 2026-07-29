@@ -67,13 +67,13 @@ api.interceptors.response.use(
         '/',
         '/login',
         '/associations/register',
-        '/beneficiary/register',
+        '/beneficiary/create-account',
         '/contact',
       ];
       const isPublicPage =
         publicPaths.includes(currentPath) ||
         currentPath.startsWith('/login/') ||
-        currentPath.startsWith('/beneficiary/register/');
+        currentPath.startsWith('/beneficiary/create-account/');
 
       if (!isPublicPage) {
         window.location.assign('/login');

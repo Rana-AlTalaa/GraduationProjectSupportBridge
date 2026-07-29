@@ -271,7 +271,6 @@ class DashboardController extends Controller
             ->where('representative_id', $representative->id)
             ->get();
         $beneficiaries = $projects->flatMap->assignments->pluck('beneficiary')->filter()->unique('id')->values();
-        $activeProjects = $projects->where('status', 'active')->values();
         $distributionsByBeneficiary = $projects
             ->flatMap->distributions
             ->filter(fn (AidDistribution $distribution): bool => $distribution->status === 'confirmed' && $distribution->beneficiary_id !== null)
@@ -295,7 +294,7 @@ class DashboardController extends Controller
                 'completedPercentage' => round(($completedAid / $totalAssignments) * 100),
                 'pendingAid' => max($totalAssignments - $completedAid, 0),
             ],
-            'beneficiaries' => $beneficiaries->map(function (Beneficiary $beneficiary) use ($activeProjects, $distributionsByBeneficiary): array {
+            'beneficiaries' => $beneficiaries->map(function (Beneficiary $beneficiary) use ($projects, $distributionsByBeneficiary): array {
                 /** @var AidDistribution|null $distribution */
                 $distribution = $distributionsByBeneficiary->get($beneficiary->id);
 
@@ -308,14 +307,24 @@ class DashboardController extends Controller
                     'received' => $distribution !== null,
                     'delivery_status' => $distribution ? 'received' : 'not_received',
                     'deliveredAt' => $distribution?->delivered_at?->toIso8601String(),
-                    'projects' => $activeProjects
+                    'projects' => $projects
                         ->filter(fn (AidProject $project): bool => $project->assignments->contains('beneficiary_id', $beneficiary->id))
-                        ->map(fn (AidProject $project): array => [
-                            'id' => $project->id,
-                            'name' => $project->name,
-                            'code' => $project->code,
-                            'label' => trim(($project->institution?->name ? $project->institution->name.' - ' : '').$project->code),
-                        ])
+                        ->map(function (AidProject $project) use ($beneficiary): array {
+                            $projectDistribution = $project->distributions
+                                ->first(fn (AidDistribution $item): bool =>
+                                    $item->beneficiary_id === $beneficiary->id && $item->status === 'confirmed'
+                                );
+
+                            return [
+                                'id' => $project->id,
+                                'name' => $project->name,
+                                'code' => $project->code,
+                                'status' => $project->status,
+                                'received' => $projectDistribution !== null,
+                                'deliveredAt' => $projectDistribution?->delivered_at?->toIso8601String(),
+                                'label' => trim(($project->institution?->name ? $project->institution->name.' - ' : '').$project->code),
+                            ];
+                        })
                         ->values(),
                 ];
             }),

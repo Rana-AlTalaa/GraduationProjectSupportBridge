@@ -2,7 +2,6 @@ import { ArrowLeft } from 'lucide-react';
 import { Outlet, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import api from '../lib/api';
-import { goBackOrHome } from '../lib/auth';
 
 import logo from '../assets/lego.png';
 
@@ -62,7 +61,7 @@ const LoginLayout = () => {
         
         <div className="flex gap-3 md:gap-4 items-center text-[#fafafa]">
           <button
-            onClick={() => goBackOrHome(navigate, '/')}
+            onClick={() => navigate('/')}
             className="hover:opacity-70 transition-opacity cursor-pointer"
           >
             <ArrowLeft

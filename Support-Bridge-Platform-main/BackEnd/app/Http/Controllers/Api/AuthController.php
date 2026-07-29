@@ -11,6 +11,7 @@ use App\Models\Institution;
 use App\Models\OtpVerification;
 use App\Models\User;
 use App\Support\Audit;
+use App\Support\OtpCodeResolver;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -189,7 +190,7 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        $user = User::where('email', $validated['email'])->first();
+        $user = User::whereRaw('LOWER(email) = ?', [strtolower($validated['email'])])->first();
 
         if (! $user || ! Hash::check($validated['password'], $user->password)) {
             Audit::record($request, 'auth.login_failed', $user, [
@@ -209,16 +210,48 @@ class AuthController extends Controller
             return response()->json(['message' => 'الحساب غير فعال.'], 403);
         }
 
-        Audit::record($request, 'auth.login');
+        OtpVerification::query()
+            ->where('user_id', $user->id)
+            ->where('purpose', 'login')
+            ->whereNull('verified_at')
+            ->update(['verified_at' => now()]);
 
-        $user->loadMissing(['institution', 'representative.institution', 'beneficiary.household']);
+        $isLocalDemo = app()->environment('local') && str_ends_with(strtolower($user->email), '.local');
+        $code = $isLocalDemo
+            ? OtpCodeResolver::forUserEmail($user->email)
+            : str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+        $verification = OtpVerification::create([
+            'user_id' => $user->id,
+            'email' => $user->email,
+            'phone' => $user->phone,
+            'code' => Hash::make($code),
+            'purpose' => 'login',
+            'expires_at' => now()->addMinutes(10),
+        ]);
+
+        if (! $isLocalDemo) {
+            try {
+                Mail::to($user->email)->send(new OtpCodeMail($code, 'login'));
+            } catch (\Throwable $exception) {
+                $verification->delete();
+                report($exception);
+
+                return response()->json([
+                    'message' => 'تعذر إرسال رمز التحقق إلى البريد الإلكتروني. حاول مرة أخرى.',
+                ], 503);
+            }
+        }
+
+        Audit::record($request, 'auth.otp_sent', $user, ['purpose' => 'login']);
 
         return response()->json([
-            'user' => $this->userPayload($request, $user),
-            'token' => $user->createToken('api')->plainTextToken,
+            'message' => 'تم إرسال رمز التحقق إلى بريدك الإلكتروني.',
+            'requires_otp' => true,
+            'email' => $user->email,
+            'expires_in' => 600,
+            'demo_otp' => $isLocalDemo ? $code : null,
         ]);
     }
-
     public function forgotPassword(Request $request)
     {
         $validated = $request->validate([
@@ -342,6 +375,7 @@ class AuthController extends Controller
         ]);
 
         $purpose = $validated['purpose'] ?? 'login';
+        $demoCode = null;
         $user = User::whereRaw('LOWER(email) = ?', [strtolower($validated['email'])])->first();
 
         if ($user && $user->status === 'active') {
@@ -351,7 +385,11 @@ class AuthController extends Controller
                 ->whereNull('verified_at')
                 ->update(['verified_at' => now()]);
 
-            $code = str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+            $isLocalDemo = app()->environment('local') && str_ends_with(strtolower($user->email), '.local');
+            $code = $isLocalDemo
+                ? OtpCodeResolver::forUserEmail($user->email)
+                : str_pad((string) random_int(0, 99999), 5, '0', STR_PAD_LEFT);
+            $demoCode = $isLocalDemo ? $code : null;
             $verification = OtpVerification::create([
                 'user_id' => $user->id,
                 'email' => $user->email,
@@ -372,6 +410,7 @@ class AuthController extends Controller
         }
 
         return response()->json([
+            ...($demoCode ? ['demo_otp' => $demoCode] : []),
             'message' => 'إذا كان الحساب موجودًا، فقد تم إرسال رمز التحقق.',
         ]);
     }
@@ -397,13 +436,27 @@ class AuthController extends Controller
             'name' => ['sometimes', 'string', 'max:255'],
             'email' => ['sometimes', 'email', 'unique:users,email,'.$user->id],
             'bio' => ['nullable', 'string'],
-            'current_password' => ['nullable', 'string'],
-            'new_password' => ['nullable', 'string', 'min:8'],
+            'current_password' => ['required_with:new_password', 'string'],
+            'new_password' => ['nullable', 'string', 'min:8', 'confirmed'],
         ]);
 
         if (! empty($validated['current_password']) && ! empty($validated['new_password'])) {
             if (! Hash::check($validated['current_password'], $user->password)) {
-                return response()->json(['message' => 'كلمة المرور الحالية غير صحيحة.'], 422);
+                throw ValidationException::withMessages([
+                    'current_password' => ['كلمة المرور الحالية غير صحيحة.'],
+                ]);
+            }
+
+            if (Hash::check($validated['new_password'], $user->password)) {
+                throw ValidationException::withMessages([
+                    'new_password' => ['يجب أن تكون كلمة المرور الجديدة مختلفة عن الحالية.'],
+                ]);
+            }
+
+            if (Hash::check($validated['new_password'], $user->password)) {
+                throw ValidationException::withMessages([
+                    'new_password' => ['يجب أن تكون كلمة المرور الجديدة مختلفة عن الحالية.'],
+                ]);
             }
             $user->password = Hash::make($validated['new_password']);
             $user->must_change_password = false;

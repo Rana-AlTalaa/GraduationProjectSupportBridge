@@ -30,6 +30,7 @@ const VerificationPage = ({
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [resendLoading, setResendLoading] = useState(false);
+  const demoOtp = location.state?.demoOtp || '';
 
   const inputRefs = useRef([]);
 
@@ -158,6 +159,7 @@ const VerificationPage = ({
 
       await api.post("/auth/resend-otp", {
         email,
+        purpose: purpose || 'login',
       });
 
       setSuccess("تم إعادة إرسال الكود بنجاح");
@@ -335,6 +337,11 @@ const VerificationPage = ({
             </p>
           )}
 
+          {demoOtp && (
+            <div className="mb-4 w-full rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-800">
+              رمز التحقق التجريبي: <span dir="ltr" className="font-mono text-lg">{demoOtp}</span>
+            </div>
+          )}
           {success && (
             <p className="text-green-300 text-sm mb-4">
               {success}

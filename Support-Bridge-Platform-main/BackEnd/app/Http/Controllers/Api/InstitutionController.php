@@ -119,6 +119,44 @@ class InstitutionController extends Controller
         return response()->json($institution);
     }
 
+    public function updateOwn(Request $request)
+    {
+        $institution = Institution::with('owner')->findOrFail($request->user()->institution_id);
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'established_at' => ['nullable', 'date', 'before_or_equal:today'],
+            'description' => ['nullable', 'string', 'max:3000'],
+            'work_fields' => ['nullable', 'array', 'max:20'],
+            'work_fields.*' => ['string', 'max:100'],
+            'email' => ['nullable', 'email', 'max:255', Rule::unique('users', 'email')->ignore($institution->owner_user_id)],
+            'phone' => ['nullable', 'string', 'max:50'],
+            'alternative_phone' => ['nullable', 'string', 'max:50', 'different:phone'],
+            'website' => ['nullable', 'url', 'max:255'],
+            'social_links' => ['nullable', 'array'],
+            'social_links.*' => ['nullable', 'string', 'max:255'],
+            'governorate' => ['nullable', 'string', 'max:100'],
+            'city' => ['nullable', 'string', 'max:100'],
+            'district' => ['nullable', 'string', 'max:150'],
+            'street' => ['nullable', 'string', 'max:255'],
+            'address' => ['nullable', 'string', 'max:1000'],
+            'latitude' => ['nullable', 'numeric', 'between:-90,90'],
+            'longitude' => ['nullable', 'numeric', 'between:-180,180'],
+            'logo_image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+        ]);
+        DB::transaction(function () use ($request, $institution, $validated): void {
+            $institution->update(collect($validated)->except('logo_image')->all());
+            $institution->owner?->update([
+                'email' => $validated['email'] ?? $institution->owner->email,
+                'phone' => $validated['phone'] ?? $institution->owner->phone,
+            ]);
+            $this->storeInstitutionDocument($institution, $request->file('logo_image'), 'institution_logo');
+            Audit::record($request, 'institution.profile_updated', $institution);
+        });
+        return response()->json([
+            'message' => 'تم تحديث إعدادات المؤسسة بنجاح.',
+            'institution' => $institution->fresh(['owner', 'documents']),
+        ]);
+    }
     public function destroy(Request $request, Institution $institution)
     {
         DB::transaction(function () use ($request, $institution): void {

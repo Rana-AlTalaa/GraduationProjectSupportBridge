@@ -25,6 +25,8 @@ Route::middleware(['auth:sanctum', 'password.changed'])->group(function () {
     Route::get('/auth/me', [AuthController::class, 'me']);
     Route::put('/auth/update-profile', [AuthController::class, 'updateProfile'])
         ->middleware('role:platform_admin,institution_admin,representative,beneficiary');
+    Route::post('/institution/profile', [InstitutionController::class, 'updateOwn'])
+        ->middleware('role:institution_admin');
     Route::post('/auth/change-initial-password', [AuthController::class, 'changeInitialPassword'])
         ->middleware('role:representative');
     Route::post('/auth/logout', [AuthController::class, 'logout']);

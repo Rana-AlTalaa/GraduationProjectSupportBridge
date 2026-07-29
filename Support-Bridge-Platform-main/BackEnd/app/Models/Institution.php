@@ -10,6 +10,18 @@ class Institution extends Model
 
     protected $appends = ['logo_url'];
 
+    protected function casts(): array
+    {
+        return [
+            'established_at' => 'date',
+            'work_fields' => 'array',
+            'social_links' => 'array',
+            'latitude' => 'decimal:7',
+            'longitude' => 'decimal:7',
+            'approved_at' => 'datetime',
+        ];
+    }
+
     public function owner()
     {
         return $this->belongsTo(User::class, 'owner_user_id');

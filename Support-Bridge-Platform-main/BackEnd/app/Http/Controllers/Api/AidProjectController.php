@@ -27,7 +27,35 @@ class AidProjectController extends Controller
             $query->where('representative_id', $request->user()->representative?->id);
         }
 
-        return response()->json($query->paginate($request->integer('per_page', 15)));
+        if ($request->filled('search')) {
+            $search = trim($request->string('search')->toString());
+            $query->where(function ($condition) use ($search): void {
+                $condition
+                    ->where('name', 'like', '%'.$search.'%')
+                    ->orWhere('code', 'like', '%'.$search.'%')
+                    ->orWhere('description', 'like', '%'.$search.'%');
+            });
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->string('status'));
+        }
+
+        if ($request->filled('type')) {
+            $query->where('type', $request->string('type'));
+        }
+
+        if ($request->filled('region')) {
+            $query->where('target_region', $request->string('region'));
+        }
+
+        if ($request->filled('representative_id')) {
+            $query->where('representative_id', $request->integer('representative_id'));
+        }
+
+        return response()->json(
+            $query->latest()->paginate($request->integer('per_page', 15))->withQueryString()
+        );
     }
 
     public function store(Request $request)

@@ -144,6 +144,14 @@ class BeneficiaryController extends Controller
             abort(403);
         }
 
+        if ($request->user()->role === User::ROLE_REPRESENTATIVE) {
+            $representativeId = $request->user()->representative?->id;
+            $isAssigned = $beneficiary->assignments()
+                ->whereHas('project', fn ($query) => $query->where('representative_id', $representativeId))
+                ->exists();
+
+            abort_unless($representativeId && $isAssigned, 403);
+        }
         $beneficiary->load(['user', 'household', 'documents', 'qrCode', 'assignments']);
 
         $payload = $beneficiary->toArray();

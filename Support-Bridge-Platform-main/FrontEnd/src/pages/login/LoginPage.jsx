@@ -3,7 +3,6 @@ import { motion as Motion } from 'framer-motion';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../lib/api';
-import { getHomeForRole, setSession } from '../../lib/auth';
 
 const LoginPage = () => {
   const navigate = useNavigate();
@@ -75,13 +74,18 @@ const LoginPage = () => {
 
       const data = response.data;
 
-      setSession({
-        token: data.token,
-        user: data.user,
-      });
+      if (data.requires_otp) {
+        navigate('/login/verify', {
+          state: {
+            email: data.email || formData.email.trim().toLowerCase(),
+            purpose: 'login',
+            demoOtp: data.demo_otp || '',
+          },
+        });
+        return;
+      }
 
-      navigate(data.user.must_change_password ? '/login/change-initial-password' : getHomeForRole(data.user.role));
-
+      setErrors({ api: 'تعذر بدء التحقق بخطوتين. حاول مرة أخرى.' });
     } catch (error) {
       console.log(error);
 
