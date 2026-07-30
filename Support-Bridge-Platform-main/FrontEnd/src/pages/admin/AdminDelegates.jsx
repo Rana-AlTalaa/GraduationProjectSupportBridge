@@ -626,7 +626,7 @@ const AdminDelegates = () => {
                       prev > 1 ? prev - 1 : prev
                     )
                   }
-                  className="px-3 py-1 rounded border bg-white hover:bg-gray-100 text-sm"
+                  className="rounded-lg border border-white/60 bg-white px-3 py-1.5 text-sm font-bold text-[#0b4f86] shadow-sm transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   السابق
                 </button>
@@ -650,7 +650,7 @@ const AdminDelegates = () => {
                       currentPerformerPage ===
                       index + 1
                         ? 'bg-[#0b4f86] text-white'
-                        : 'bg-white hover:bg-gray-100'
+                        : 'border border-white/60 bg-white text-[#0b4f86] hover:bg-blue-50'
                     }`}
                   >
                     {index + 1}
@@ -670,7 +670,7 @@ const AdminDelegates = () => {
                         : prev
                     )
                   }
-                  className="px-3 py-1 rounded border bg-white hover:bg-gray-100 text-sm"
+                  className="rounded-lg border border-white/60 bg-white px-3 py-1.5 text-sm font-bold text-[#0b4f86] shadow-sm transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   التالي
                 </button>

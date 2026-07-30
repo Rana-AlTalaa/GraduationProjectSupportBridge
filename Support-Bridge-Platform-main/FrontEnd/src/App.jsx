@@ -73,6 +73,8 @@ const BeneficiaryHomePage = lazy(() => import('./pages/beneficiary/Home/Benefici
 const BeneficiaryReport = lazy(() => import('./pages/delegate/BeneficiaryReport'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const NotificationsCenterPage = lazy(() => import('./pages/notifications/NotificationsCenterPage'));
+const AccessDeniedPage = lazy(() => import('./pages/AccessDeniedPage'));
+const AdminSupportRequests = lazy(() => import('./pages/admin/AdminSupportRequests'));
 import ProtectedRoute from './components/common/ProtectedRoute';
 import PageState from './components/common/PageState';
 const AdminLayout = lazy(() => import('./layouts/AdminLayout'));
@@ -98,6 +100,7 @@ export default function App() {
         />
 
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/access-denied" element={<AccessDeniedPage />} />
         
         <Route element={<LoginLayout />}>
           <Route path="/associations/login" element={<Navigate replace to="/login" />} />
@@ -194,6 +197,7 @@ export default function App() {
             <Route path="/admin/delegates" element={<AdminDelegates />} />
             <Route path="/admin/settings" element={<AdminSettings />} />
             <Route path="/admin/notifications" element={<NotificationsCenterPage />} />
+            <Route path="/admin/support-requests" element={<AdminSupportRequests />} />
             <Route path="/admin/beneficiaries/:id" element={<AdminBeneficiaryDetails />} />
             <Route path="/admin/associations/:id" element={<AdminAssociationDetails />} />
             <Route path="/admin/delegates/:id" element={<AdminDelegateDetails />} />

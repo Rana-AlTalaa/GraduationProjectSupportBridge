@@ -903,31 +903,7 @@ const AdminDashboard = () => {
                   </select>
                 </label>
 
-                {[
-                  ["logo_image", "شعار المؤسسة"],
-                  ["work_license_image", "رخصة العمل"],
-                  ["commercial_register_image", "السجل التجاري"],
-                ].map(([field, label]) => (
-                  <label key={field} className="text-sm font-bold text-gray-700">
-                    {label}
-                    <input
-                      type="file"
-                      accept={field === "logo_image" ? ".jpg,.jpeg,.png,.webp" : ".jpg,.jpeg,.png,.webp,.pdf"}
-                      onChange={(event) =>
-                        setInstitutionFiles((current) => ({
-                          ...current,
-                          [field]: event.target.files?.[0] || null,
-                        }))
-                      }
-                      className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 font-normal file:ml-3 file:rounded-md file:border-0 file:bg-[#1769aa] file:px-3 file:py-1.5 file:text-white"
-                    />
-                    {institutionFiles[field] ? (
-                      <span className="mt-1 block text-xs font-normal text-[#1769aa]">
-                        {institutionFiles[field].name}
-                      </span>
-                    ) : null}
-                  </label>
-                ))}
+
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -978,6 +954,31 @@ const AdminDashboard = () => {
                     className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 font-normal"
                   />
                 </label>
+                {[
+                  ["logo_image", "شعار المؤسسة"],
+                  ["work_license_image", "رخصة العمل"],
+                  ["commercial_register_image", "السجل التجاري"],
+                ].map(([field, label]) => (
+                  <label key={field} className="text-sm font-bold text-gray-700">
+                    {label}
+                    <input
+                      type="file"
+                      accept={field === "logo_image" ? ".jpg,.jpeg,.png,.webp" : ".jpg,.jpeg,.png,.webp,.pdf"}
+                      onChange={(event) =>
+                        setInstitutionFiles((current) => ({
+                          ...current,
+                          [field]: event.target.files?.[0] || null,
+                        }))
+                      }
+                      className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 font-normal file:ml-3 file:rounded-md file:border-0 file:bg-[#1769aa] file:px-3 file:py-1.5 file:text-white"
+                    />
+                    {institutionFiles[field] ? (
+                      <span className="mt-1 block text-xs font-normal text-[#1769aa]">
+                        {institutionFiles[field].name}
+                      </span>
+                    ) : null}
+                  </label>
+                ))}
               </div>
             )}
           </div>

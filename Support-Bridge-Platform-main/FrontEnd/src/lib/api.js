@@ -59,7 +59,7 @@ api.interceptors.response.use(
   (error) => {
     const status = error.response?.status;
 
-    if (status === 401 || status === 403) {
+    if (status === 401) {
       clearSession();
 
       const currentPath = window.location.pathname;
@@ -78,6 +78,10 @@ api.interceptors.response.use(
       if (!isPublicPage) {
         window.location.assign('/login');
       }
+    }
+
+    if (status === 403 && window.location.pathname !== '/access-denied') {
+      window.location.assign('/access-denied');
     }
 
     return Promise.reject(localizeApiError(error));

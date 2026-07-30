@@ -1,4 +1,4 @@
-import { LayoutGrid, Users, Building2, UserCheck, Settings, LogOut, Menu, X, RotateCcw, Bell } from 'lucide-react';
+import { LayoutGrid, Users, Building2, UserCheck, Settings, LogOut, Menu, X, RotateCcw, Bell, Headphones } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 import useAuthStore from '../../stores/useAuthStore';
@@ -33,6 +33,7 @@ const AdminSidebar = () => {
     { label: 'المناديب',   icon: <UserCheck size={20} />,  path: '/admin/delegates' },
     { label: 'الإشعارات',  icon: <Bell size={20} />,       path: '/admin/notifications' },
     { label: 'الإعدادات',  icon: <Settings size={20} />,   path: '/admin/settings' },
+    { label: 'طلبات الدعم الفني', icon: <Headphones size={20} />, path: '/admin/support-requests' },
   ];
 
   const SidebarContent = ({ onClose }) => (

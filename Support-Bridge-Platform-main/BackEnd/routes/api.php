@@ -91,6 +91,10 @@ Route::middleware(['auth:sanctum', 'password.changed'])->group(function () {
         ->middleware('role:platform_admin');
     Route::get('/admin/search', [DashboardController::class, 'adminSearch'])
         ->middleware('role:platform_admin');
+    Route::get('/admin/support-requests', [SupportRequestController::class, 'index'])->middleware('role:platform_admin');
+    Route::get('/admin/support-requests/{supportRequest}', [SupportRequestController::class, 'show'])->middleware('role:platform_admin');
+    Route::patch('/admin/support-requests/{supportRequest}/status', [SupportRequestController::class, 'updateStatus'])->middleware('role:platform_admin');
+    Route::post('/admin/support-requests/{supportRequest}/reply', [SupportRequestController::class, 'reply'])->middleware('role:platform_admin');
     Route::get('/admin/permissions/{scope}', [DashboardController::class, 'adminPermissions'])
         ->middleware('role:platform_admin');
     Route::patch('/admin/permissions/{scope}/{permissionId}', [DashboardController::class, 'updateAdminPermission'])
